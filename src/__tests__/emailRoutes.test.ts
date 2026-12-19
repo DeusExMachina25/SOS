@@ -11,12 +11,16 @@ vi.mock("next/server", async (importOriginal) => ({
 vi.mock("@/utils/supabase/server", () => ({ createSupabaseServerClient: vi.fn() }));
 vi.mock("@/lib/email/notifyBookingPaid", () => ({ notifySessionPaid: vi.fn() }));
 vi.mock("@/lib/email/reminders", () => ({ sendSessionReminders: vi.fn(async () => ({ due: 1, sent: 2 })) }));
-vi.mock("@/lib/email/send", () => ({ emailConfigured: vi.fn(() => true) }));
+vi.mock("@/lib/email/adminDigest", () => ({ sendAdminDigest: vi.fn(async () => ({ digest: "sent" })) }));
+vi.mock("@/lib/email/send", () => ({ emailConfigured: vi.fn(() => true), sendEmail: vi.fn(async () => true) }));
 
 import { NextRequest } from "next/server";
 import { createSupabaseServerClient } from "@/utils/supabase/server";
 import { notifySessionPaid } from "@/lib/email/notifyBookingPaid";
 import { sendSessionReminders } from "@/lib/email/reminders";
+import { sendAdminDigest } from "@/lib/email/adminDigest";
+import { sendEmail } from "@/lib/email/send";
+import { POST as inquiry } from "@/app/api/inquiries/route";
 import { POST as confirmed } from "@/app/api/payments/confirmed/route";
 import { GET as reminders } from "@/app/api/cron/reminders/route";
 
@@ -72,8 +76,16 @@ describe("GET /api/cron/reminders", () => {
   it("runs the job for the scheduler's secret", async () => {
     const res = await call("Bearer s3cret-value-for-tests");
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ due: 1, sent: 2 });
+    expect(await res.json()).toEqual({ reminders: { due: 1, sent: 2 }, digest: { digest: "sent" } });
     expect(sendSessionReminders).toHaveBeenCalledOnce();
+    expect(sendAdminDigest).toHaveBeenCalledOnce();
+  });
+
+  it("still sends the admin digest when reminders fail, and reports the failure", async () => {
+    vi.mocked(sendSessionReminders).mockRejectedValueOnce(new Error("db down"));
+    const res = await call("Bearer s3cret-value-for-tests");
+    expect(res.status).toBe(500);
+    expect(sendAdminDigest).toHaveBeenCalledOnce();
   });
 
   it("refuses a missing or wrong secret", async () => {
@@ -86,5 +98,64 @@ describe("GET /api/cron/reminders", () => {
     vi.stubEnv("CRON_SECRET", "");
     expect((await call("Bearer ")).status).toBe(401);
     expect(sendSessionReminders).not.toHaveBeenCalled();
+  });
+});
+
+describe("POST /api/inquiries", () => {
+  const inserted: unknown[] = [];
+  const send = (body: unknown, ip = "1.2.3.4") =>
+    inquiry(
+      new NextRequest("http://localhost/api/inquiries", {
+        method: "POST",
+        body: JSON.stringify(body),
+        headers: { "x-forwarded-for": ip },
+      })
+    );
+  const lead = {
+    source: "quote_check",
+    full_name: "Asha",
+    email: "asha@example.com",
+    phone: "98765 43210",
+    city: "Pune",
+    utm_source: "instagram",
+  };
+
+  beforeEach(() => {
+    inserted.length = 0;
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "http://db.test");
+    vi.stubEnv("ADMIN_EMAIL", "admin@sos.test");
+    vi.mocked(createSupabaseServerClient).mockResolvedValue({
+      from: () => ({ insert: async (row: unknown) => (inserted.push(row), { error: null }) }),
+    } as never);
+  });
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("saves a quote-check lead and emails the admin inbox", async () => {
+    const res = await send(lead, "10.0.0.1");
+    expect(res.status).toBe(200);
+    expect(inserted).toHaveLength(1);
+    expect(inserted[0]).toMatchObject({ source: "quote_check", phone: "98765 43210", utm_source: "instagram", city: "Pune" });
+    expect(vi.mocked(sendEmail).mock.calls[0][0]).toMatchObject({ to: "admin@sos.test" });
+    expect(vi.mocked(sendEmail).mock.calls[0][0].subject).toMatch(/^New lead: Asha, Pune/);
+  });
+
+  it("rejects a quote-check lead with no phone number", async () => {
+    const res = await send({ ...lead, phone: "" }, "10.0.0.2");
+    expect(res.status).toBe(400);
+    expect(inserted).toHaveLength(0);
+  });
+
+  it("pretends to accept a bot (honeypot filled) but stores nothing", async () => {
+    const res = await send({ ...lead, website: "spam.example" }, "10.0.0.3");
+    expect(res.status).toBe(200);
+    expect(inserted).toHaveLength(0);
+    expect(sendEmail).not.toHaveBeenCalled();
+  });
+
+  it("slows down a visitor who sends too many in a row", async () => {
+    const codes = [];
+    for (let i = 0; i < 7; i++) codes.push((await send(lead, "10.0.0.4")).status);
+    expect(codes.slice(0, 5).every((c) => c === 200)).toBe(true);
+    expect(codes[6]).toBe(429);
   });
 });
