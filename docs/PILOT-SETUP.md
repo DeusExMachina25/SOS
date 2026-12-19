@@ -16,21 +16,21 @@ In the Supabase SQL editor, run `supabase/deploy/all_migrations.sql` again (ever
 or run just the newer files in order: `0022_plans.sql`, `0023_email_log.sql`, `0024_leads_and_feedback.sql`
 if the project predates them.
 
-## 2. Mailboxes: one admin inbox and one per expert
-Sending (sign-in links, booking emails, alerts) already goes through Resend. Resend can't *receive* mail, so the
-team needs inboxes too. Pick one:
+## 2. Mailboxes and a free support helpdesk
+Sending (sign-in links, booking emails, alerts) goes through Resend, which can't *receive* mail. For receiving:
 
-| Option | Cost | What you get |
-|---|---|---|
-| **Forwarding only** (Cloudflare Email Routing, or your domain registrar's forwarding) | Free | `admin@`, `shravani@`, `sudhamshu@your-domain` forward to your existing Gmail. Replies go out from Gmail unless you add "Send mail as" through Resend SMTP. Simplest for a pilot. |
-| **Zoho Mail** | Free plan for a few users on a custom domain (check current limits on zoho.com/mail/pricing) | Real inboxes with their own login and app. |
-| **Google Workspace** | Paid per user per month | Gmail on your domain. Most familiar, costs the most. |
+- **Cloudflare Email Routing** (free; the domain's DNS must be on Cloudflare): forwards `admin@`, `shravani@` and
+  `sudhamshu@` to each person's Gmail.
+- **Zoho Desk Free** (free for up to 3 agents, one support address, web form and help centre): `support@` becomes a
+  shared ticket inbox both partners answer from. In Zoho Desk, add `support@your-domain` as the support email and
+  follow its steps to forward that address into Desk (a Cloudflare routing rule pointing at the Desk address works).
+- Freshdesk's free program is hidden and time-limited, so it isn't recommended.
 
-Recommended for now: forwarding. Create these addresses:
-- `admin@your-domain` → both of you. Set `ADMIN_EMAIL=admin@your-domain` in Vercel. New-lead alerts and the daily digest go here.
-- `hello@your-domain` → both of you. Set `NEXT_PUBLIC_CONTACT_EMAIL=hello@your-domain` (shown on the site, used as reply-to).
-- `shravani@your-domain` → Shravani's personal inbox.
-- `sudhamshu@your-domain` → Sudhamshu's personal inbox.
+Addresses and settings:
+- `support@your-domain` → Zoho Desk. Set `NEXT_PUBLIC_CONTACT_EMAIL=support@your-domain`. It's shown on the site
+  and is the reply-to on every booking email, so client replies become tickets.
+- `admin@your-domain` → both partners' Gmail. Set `ADMIN_EMAIL=admin@your-domain` (new-lead alerts, daily digest).
+- `shravani@your-domain`, `sudhamshu@your-domain` → personal Gmail; used for the expert logins.
 
 ## 3. Expert and admin logins
 1. Sign in once on the site as yourself with `admin@your-domain`, then in the Supabase SQL editor:
