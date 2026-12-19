@@ -22,6 +22,24 @@ const FONTS = [
   "'Russo One', sans-serif", "'Bangers', cursive"
 ];
 
+/** Display fonts only this logo uses; loaded on demand so other pages stay light. */
+const EXTRA_FONTS_HREF =
+  "https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alfa+Slab+One&family=Anton&family=Bebas+Neue&family=Merriweather&family=Oswald&family=Righteous" +
+  "&family=Bungee&family=Shrikhand&family=VT323&family=Creepster&family=Rampart+One&family=Monoton&family=Cinzel:wght@400;700&family=Unbounded:wght@700;900" +
+  "&family=Megrim&family=Ewert&family=Bungee+Hairline&family=Teko:wght@400;700&family=Archivo+Black&family=Kanit:wght@400;700&family=Titan+One" +
+  "&family=Staatliches&family=Russo+One&family=Bangers&display=swap";
+
+function useExtraFonts() {
+  useEffect(() => {
+    if (document.getElementById("sos-logo-fonts")) return;
+    const link = document.createElement("link");
+    link.id = "sos-logo-fonts";
+    link.rel = "stylesheet";
+    link.href = EXTRA_FONTS_HREF;
+    document.head.appendChild(link);
+  }, []);
+}
+
 const COLORS = [
   "var(--color-primary)",
   "var(--color-orange)",
@@ -36,6 +54,7 @@ interface MorphingLogoProps {
 }
 
 export default function MorphingLogo({ variant = "main", text = "SOS" }: MorphingLogoProps) {
+  useExtraFonts();
   const chars = text.split('');
 
   const [fontStyles, setFontStyles] = useState<{ [key: string]: { fontFamily: string; transform: string; color: string } }>(() => {

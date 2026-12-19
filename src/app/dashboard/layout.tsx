@@ -21,7 +21,8 @@ import {
   Check,
   ShieldCheck,
   Wallet,
-  Receipt
+  Receipt,
+  Inbox
 } from "lucide-react";
 import { getMyExpertProfile, getMyProfile, setMyUpiId, setMyTimezone, setMyDisplayName } from "@/lib/data/queries";
 import { COMMON_TIME_ZONES, describeTimeZone, resolveTimeZone, viewerTimeZone } from "@/lib/data/slots";
@@ -216,6 +217,7 @@ export default function DashboardLayout({
       label: "Admin",
       items: [
         { name: "Overview", icon: LayoutDashboard, path: basePath },
+        { name: "Leads", icon: Inbox, path: `${basePath}/leads` },
         { name: "Experts", icon: ShieldCheck, path: `${basePath}/experts` },
         { name: "Payouts", icon: Wallet, path: `${basePath}/payouts` },
         { name: "Sessions", icon: Receipt, path: `${basePath}/sessions` },

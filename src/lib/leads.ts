@@ -115,3 +115,11 @@ export function createRateLimiter({ limit, windowMs }: { limit: number; windowMs
     return entry.count <= limit;
   };
 }
+
+/** WhatsApp click-to-chat link for an Indian or international number, or null. */
+export function whatsappLink(phone: string | null | undefined): string | null {
+  if (!phone) return null;
+  let digits = phone.replace(/\D/g, "");
+  if (digits.length === 10) digits = `91${digits}`; // a bare Indian mobile number
+  return digits.length >= 8 ? `https://wa.me/${digits}` : null;
+}

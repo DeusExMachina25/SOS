@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { SITE } from "@/lib/site";
 
 const LINKS = [
+  { href: "/quote-check", label: "Quote check" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
   { href: "/refunds", label: "Refunds" },
@@ -31,6 +32,16 @@ export default function SiteFooter() {
               {l.label}
             </Link>
           ))}
+          {SITE.whatsapp && (
+            <a
+              href={`https://wa.me/${SITE.whatsapp}`}
+              target="_blank"
+              rel="noopener"
+              className="font-mono-sos text-xs tracking-widest uppercase text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors py-2"
+            >
+              WhatsApp
+            </a>
+          )}
           <a
             href={`mailto:${SITE.contactEmail}`}
             className="font-mono-sos text-xs tracking-widest uppercase text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors py-2"

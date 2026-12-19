@@ -85,3 +85,17 @@ describe("admin emails", () => {
     expect(email?.text).toContain("Ravi with Shravani Reddy: Kitchen");
   });
 });
+
+import { canRate } from "@/lib/data/feedback";
+
+describe("canRate", () => {
+  const now = Date.parse("2026-12-19T10:00:00Z");
+  it("allows completed sessions and ones whose end time has passed", () => {
+    expect(canRate({ status: "completed", endsAt: null }, now)).toBe(true);
+    expect(canRate({ status: "scheduled", endsAt: "2026-12-19T09:00:00Z" }, now)).toBe(true);
+  });
+  it("refuses upcoming and cancelled sessions", () => {
+    expect(canRate({ status: "scheduled", endsAt: "2026-12-19T11:00:00Z" }, now)).toBe(false);
+    expect(canRate({ status: "cancelled", endsAt: "2026-12-01T09:00:00Z" }, now)).toBe(false);
+  });
+});

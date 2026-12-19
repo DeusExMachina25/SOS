@@ -16,7 +16,7 @@ export default function TermsPage() {
     >
       <Section title="1. About these terms">
         <p>
-          These terms are an agreement between you and {SITE.legalName} (&ldquo;{SITE.name}&rdquo;).
+          These terms are an agreement between you and {SITE.legalName} (&ldquo;{SITE.name}&rdquo;){SITE.legalForm ? `, ${SITE.legalForm}` : ""}.
           By creating an account or booking a session you accept them, together with our{" "}
           <Link href="/privacy">Privacy Policy</Link> and <Link href="/refunds">Cancellation &amp; Refund Policy</Link>.
           You must be 18 or older.

@@ -217,3 +217,75 @@ export async function newInviteLink(expertId: string): Promise<string> {
 export async function cancelInvite(expertId: string): Promise<void> {
   await inviteApi({ action: "revoke", expertId });
 }
+
+// --- Leads (contact and quote-check forms) -----------------------------------
+
+export type LeadStatus = "new" | "contacted" | "booked" | "closed";
+export const LEAD_STATUSES: LeadStatus[] = ["new", "contacted", "booked", "closed"];
+
+export interface AdminLead {
+  id: string;
+  fullName: string;
+  email: string;
+  phone: string | null;
+  city: string | null;
+  projectStage: string | null;
+  budgetBand: string | null;
+  livesAbroad: boolean;
+  message: string;
+  source: string;
+  campaign: string | null;
+  utmContent: string | null;
+  status: LeadStatus;
+  adminNote: string | null;
+  createdAt: string;
+}
+
+export async function listLeads(): Promise<AdminLead[]> {
+  const sb = requireClient();
+  const { data, error } = await sb
+    .from("inquiries")
+    .select("id, full_name, email, phone, city, project_stage, budget_band, lives_abroad, message, source, utm_source, utm_medium, utm_campaign, utm_content, status, admin_note, created_at")
+    .order("created_at", { ascending: false })
+    .limit(500);
+  if (error) throw new Error(`Failed to load leads: ${error.message}`);
+  return (data ?? []).map((r) => ({
+    id: r.id,
+    fullName: r.full_name,
+    email: r.email,
+    phone: r.phone,
+    city: r.city,
+    projectStage: r.project_stage,
+    budgetBand: r.budget_band,
+    livesAbroad: !!r.lives_abroad,
+    message: r.message,
+    source: r.source,
+    campaign: [r.utm_source, r.utm_medium, r.utm_campaign].filter(Boolean).join(" / ") || null,
+    utmContent: r.utm_content,
+    status: (r.status ?? "new") as LeadStatus,
+    adminNote: r.admin_note,
+    createdAt: r.created_at,
+  }));
+}
+
+export async function updateLead(id: string, patch: { status?: LeadStatus; adminNote?: string }): Promise<void> {
+  const sb = requireClient();
+  const row: Record<string, unknown> = {};
+  if (patch.status) row.status = patch.status;
+  if (patch.adminNote !== undefined) row.admin_note = patch.adminNote.trim().slice(0, 2000) || null;
+  const { error } = await sb.from("inquiries").update(row).eq("id", id);
+  if (error) throw new Error(`Could not update lead: ${error.message}`);
+}
+
+/** Leads per ad campaign and how many became bookings, to see which ads pay. */
+export function leadsByCampaign(leads: Pick<AdminLead, "campaign" | "status">[]) {
+  const out = new Map<string, { leads: number; booked: number }>();
+  for (const l of leads) {
+    const key = l.campaign ?? "No campaign (direct or word of mouth)";
+    const row = out.get(key) ?? { leads: 0, booked: 0 };
+    row.leads += 1;
+    if (l.status === "booked") row.booked += 1;
+    out.set(key, row);
+  }
+  return [...out.entries()].map(([campaign, v]) => ({ campaign, ...v })).sort((a, b) => b.leads - a.leads);
+}

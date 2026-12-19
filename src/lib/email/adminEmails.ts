@@ -5,7 +5,9 @@
  */
 import { BUDGET_BANDS, PROJECT_STAGES, labelFor } from "@/config/offers";
 import { formatInr } from "@/lib/data/format";
-import type { Lead } from "@/lib/leads";
+import { whatsappLink, type Lead } from "@/lib/leads";
+
+export { whatsappLink };
 import type { Email } from "./send";
 
 /** The central admin inbox. Falls back to the public contact address. */
@@ -31,14 +33,6 @@ function rows(pairs: [string, string | null | undefined][]) {
         .join("") +
       `</table>`,
   };
-}
-
-/** WhatsApp click-to-chat link for an Indian or international number, or null. */
-export function whatsappLink(phone: string | null | undefined): string | null {
-  if (!phone) return null;
-  let digits = phone.replace(/\D/g, "");
-  if (digits.length === 10) digits = `91${digits}`; // a bare Indian mobile number
-  return digits.length >= 8 ? `https://wa.me/${digits}` : null;
 }
 
 const SOURCE_LABEL: Record<Lead["source"], string> = {

@@ -12,6 +12,8 @@ import { useConfirm } from "@/components/ui/ConfirmDialog";
 import Panel from "@/components/dashboard/Panel";
 import MonthlyBarChart from "@/components/dashboard/MonthlyBarChart";
 import { lastMonths } from "@/components/dashboard/metrics";
+import FeedbackPrompt from "@/components/dashboard/FeedbackPrompt";
+import { canRate, getMyFeedback, type SessionFeedback } from "@/lib/data/feedback";
 
 export default function ClientSessionsPage() {
   const confirm = useConfirm();
@@ -25,12 +27,17 @@ export default function ClientSessionsPage() {
 
   const [payingSession, setPayingSession] = useState<Session | null>(null);
   const [payingExpertUpiId, setPayingExpertUpiId] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<Map<string, SessionFeedback>>(new Map());
 
   useEffect(() => {
     Promise.all([getMySessions(), getMyPayments()])
       .then(([sess, payments]) => {
         setSessions(sess);
         setPaymentsBySession(new Map(payments.map((p) => [p.sessionId, p])));
+        // Feedback is a nice-to-have: if it fails to load, the sessions still show.
+        getMyFeedback(sess.filter((s) => canRate(s)).map((s) => s.id))
+          .then(setFeedback)
+          .catch((err) => console.error(err));
       })
       .catch((err) => setError(err instanceof Error ? err.message : "Failed to load sessions"))
       .finally(() => setLoading(false));
@@ -217,6 +224,15 @@ export default function ClientSessionsPage() {
                     </Link>
                   )}
                 </div>
+
+                {canRate(session) && session.paymentStatus !== "unpaid" && (
+                  <FeedbackPrompt
+                    sessionId={session.id}
+                    clientId={session.clientId}
+                    existing={feedback.get(session.id)}
+                    onSent={(f) => setFeedback((prev) => new Map(prev).set(f.sessionId, f))}
+                  />
+                )}
               </div>
             );
           })}
