@@ -4,6 +4,7 @@ Newest first. One line per merged change. Add an entry with every PR.
 
 | Date | PR | Change |
 |---|---|---|
+| 2026-12-19 | (this PR) | Homeowner pilot: `/quote-check` ad landing page with utm tracking, server-side lead route with rate limit and admin alerts, daily admin digest, Admin → Leads, post-session feedback, migration 0024, DPDP grievance lines, lighter font loading, public smoke test, pilot setup and ad launch docs. Includes #10 to #13 |
 | 2026-11-23 | (this PR) | Add `docs/HANDOFF.md` and this changelog; README migration range no longer hard-coded |
 | 2026-11-09 | #9 | Home, Us and Platter built from reorderable blocks; floorplan sketch on home; sketcher at `/sketch` |
 | 2026-11-09 | #8 | Plainer site copy |

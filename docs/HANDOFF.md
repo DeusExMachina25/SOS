@@ -2,7 +2,7 @@
 
 Read this first if you are picking up SOS work (human or agent). Update it after every big change.
 
-_Last updated: 2026-11-23_
+_Last updated: 2026-12-19_
 
 ## What SOS is
 An expert second-opinion marketplace for home design: clients book paid video sessions with independent
@@ -20,27 +20,35 @@ Realtime), LiveKit video, Razorpay and direct UPI payments, Resend email, Sentry
 | `supabase/migrations/` | Ordered, idempotent SQL; `supabase/deploy/all_migrations.sql` is the combined file CI checks |
 | `docs/LAUNCH-SETUP.md` | Dashboard steps only the owner can do (domain, email, keys) |
 | `docs/QA-CHECKLIST.md` | Manual and automated checks before launch |
+| `docs/PILOT-SETUP.md` | Homeowner pilot: mailboxes, expert/admin logins, new env vars, daily routine |
+| `docs/marketing/ad-launch-kit.md` | Ad links with utm tags, audiences, messages, budget, what to measure |
+| `src/config/offers.ts` | Quote Check price, length and what's included (one place) |
 
-## Current state (2026-11-23)
-- `main` passes CI: lint, typecheck, 332 unit tests, database rule tests, production build.
-- Runs on Vercel previews only. No production domain yet.
-- The SOS Supabase project the owner's `.env.local` pointed to no longer resolves (seen 2026-11-15); a working
-  database must be set up before any end-to-end test.
-- Goal: invite-only paid pilot by 2026-11-28. Plan: https://claude.ai/artifact/LP7cUaGv5og1684TQLUVgS
+## Current state (2026-12-19)
+Owner decisions (2026-12-19): homeowners first (Quote Check), advertise before taking paid sessions, pilot experts
+Shravani Reddy and Sudhamshu Reddy, business run as an unregistered partnership of the two, reuse the existing SOS
+Supabase project (it isn't on the Supabase account the Claude connector sees, so migrations must be run by the owner
+or the connector pointed at that org).
 
-## Open PRs (as of 2026-11-23)
-| PR | Status |
-|---|---|
-| #10 Booking emails (UPI confirmations, reminders, migration 0023) | Merge first. Needs `CRON_SECRET` |
-| #11 Dashboard Overview redesign | Merge second |
-| #12 Sketch tab redesign | Merge third |
-| #6 How SOS works (draft) | Superseded; conflicts with `main`. Close |
+Branch `claude/project-thread-q1p8c5` (PR "Finish pilot weak spots for homeowners") stacks the four open PRs
+#10, #11, #12, #13 and adds:
+- `/quote-check` landing page for ads, with a lead form that records utm tags (`src/components/leads/QuoteCheckForm.tsx`)
+- `POST /api/inquiries`: validation (`src/lib/leads.ts`), per-instance rate limit, instant admin alert email
+- Daily cron now also sends an admin digest: new leads and UPI payments unconfirmed for a day (`src/lib/email/adminDigest.ts`)
+- Admin → Leads page: status (new/contacted/booked/closed), notes, leads per campaign
+- Post-session feedback with testimonial permission on the client Sessions page
+- Migration 0024: lead columns, `session_feedback` table, RLS, db tests
+- Privacy: lead/ad-tag data, consent withdrawal, grievance officer; Terms: legal form; footer WhatsApp link
+- Only the fonts the site's CSS uses load on every page; the home logo loads its extra fonts itself
+- `e2e/public-smoke.spec.ts` (runs against any URL with `PLAYWRIGHT_BASE_URL`)
 
-#10, #11 and #12 were test-merged together on 2026-11-23 with no conflicts and all checks green.
+Merging that PR merges #10 to #13 too; close those after. #6 is still superseded.
 
 ## Next steps
-See the plan linked above. In short: working Supabase project, domain, Resend, Vercel Pro, env vars, start
-Razorpay KYC, merge #10 to #12, rehearse the full booking flow on the live domain, invite pilot users.
+1. Owner: `docs/LAUNCH-SETUP.md` (domain, Resend, Vercel env) then `docs/PILOT-SETUP.md` (mailboxes, logins, new env vars, run migrations to 0024).
+2. Owner: start free channels and a small paid test per `docs/marketing/ad-launch-kit.md`.
+3. Razorpay KYC in parallel; until then payment is direct UPI.
+4. Later: invoices, Razorpay Route split, rate limiting at the edge (Vercel firewall) if spam appears.
 
 ## Habits
 - Work on a branch, open a PR, let CI go green, then merge. Never push straight to `main`.
