@@ -10,7 +10,7 @@ const envPrice = Number(process.env.NEXT_PUBLIC_QUOTE_CHECK_PRICE_INR);
 export const QUOTE_CHECK = {
   name: "Quote Check",
   /** Pilot price in rupees for one homeowner quote check. */
-  priceInr: Number.isFinite(envPrice) && envPrice > 0 ? envPrice : 999,
+  priceInr: Number.isFinite(envPrice) && envPrice > 0 ? envPrice : 2499,
   minutes: 45,
   /** How soon we promise to get back to a new lead. */
   replyWithinHours: 24,

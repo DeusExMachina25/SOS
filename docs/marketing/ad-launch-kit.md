@@ -1,6 +1,6 @@
 # Ad launch kit: Quote Check for homeowners
 
-Goal: find out, for a small fixed spend, whether homeowners will pay ₹999 for an architect to check their quote,
+Goal: find out, for a small fixed spend, whether homeowners will pay ₹2,499 for an architect to check their quote,
 and which audience and message brings the cheapest *booked* session (not the cheapest click).
 
 Every ad links to `/quote-check` with tags, so each lead in **Admin → Leads** shows which ad brought it.
@@ -26,7 +26,7 @@ Keep names lower-case with hyphens so they group cleanly on the Leads page.
 ## Three messages to test
 | Variant (`utm_content`) | Headline | Line |
 |---|---|---|
-| `overpriced` | Is your interior quote overpriced? | An architect reads it line by line and tells you in 45 minutes. ₹999. |
+| `overpriced` | Is your interior quote overpriced? | An architect reads it line by line and tells you in 45 minutes. ₹2,499. |
 | `before-you-sign` | Don't sign that quote yet. | Get it checked by an architect first: what's vague, what's missing, what's inflated. |
 | `nri` | Building back home from abroad? | Have an architect check your contractor's quote on a video call, in your time zone. |
 

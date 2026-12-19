@@ -6,6 +6,7 @@ Decided by the owners on 2026-12-19:
 - **Experts:** Shravani Reddy and Sudhamshu Reddy.
 - **Business:** not registered yet; run as a partnership of Shravani Reddy and Sudhamshu Reddy.
 - **Database:** the existing SOS Supabase project (not a new one).
+- **Price:** Quote Check at ₹2,499 (set in `src/config/offers.ts`).
 
 Do `docs/LAUNCH-SETUP.md` first (database, domain, Resend email). This file covers what's new for the pilot.
 
@@ -37,7 +38,7 @@ Recommended for now: forwarding. Create these addresses:
 2. Dashboard → **Admin → Experts → Invite**: invite `shravani@your-domain` and `sudhamshu@your-domain`.
    Each opens the email, fills in the expert profile (title, bio, session rate, **UPI ID**) and submits.
 3. Back in **Admin → Experts**, approve both. They then appear on Platter and can take bookings.
-4. Set each expert's session rate to the quote-check price (₹999 unless you changed it in `src/config/offers.ts`).
+4. Set each expert's session rate to the quote-check price (₹2,499 unless you changed it in `src/config/offers.ts`).
 
 Keep the admin account separate from the expert accounts: one person, two logins, so the admin console and the
 expert dashboard don't mix.
@@ -65,7 +66,7 @@ they make Razorpay KYC and a later GST registration easier. Ask a CA; this isn't
 ### First reply to a new lead (WhatsApp)
 > Hi {name}, this is {Shravani/Sudhamshu} from SOS. Thanks for asking for a quote check. Could you send the quote
 > (photo or PDF is fine) and tell me roughly when you need to decide? I'll suggest a time for a 45-minute call.
-> It's ₹999, paid by UPI once we've fixed the time.
+> It's ₹2,499, paid by UPI once we've fixed the time.
 
 ### After they agree a time
 Ask them to sign up at `your-domain/login` with their email, book the agreed slot with the expert, and pay by UPI
