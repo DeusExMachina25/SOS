@@ -39,7 +39,10 @@ Clients can also sign in with a phone number. That needs an SMS provider:
 2. Texts to Indian numbers fall under TRAI's DLT rules. Either register your business, a sender ID and the code message template on a DLT portal (often a few days), or choose a provider that handles DLT for you.
 3. Until this is set up, phone sign-in shows an error and email sign-in still works. The form accepts Indian (+91) numbers only, so clients abroad should use email.
 
-## 5. Razorpay live keys
+## 5. Razorpay live keys (skip: not used)
+Clients pay experts directly by UPI, so launch needs no Razorpay account. Instead, check that **every approved expert has a UPI ID** (Admin → Experts flags anyone without one).
+The steps below only matter if you later turn on `onlineCheckout` in `src/config/payments.ts`.
+
 Live mode needs business KYC. Have ready: PAN (personal for a proprietorship, or the entity's), a bank account in the business name (or yours for a proprietorship), GST number if registered, and the website live with Terms, Privacy and Refund pages (already built).
 
 1. Razorpay dashboard → **Activate account** → submit KYC. Approval usually takes 2 to 7 working days.

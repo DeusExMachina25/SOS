@@ -1,6 +1,6 @@
 # SOS
 
-A two-sided marketplace for architecture & design experts and their clients: booked consulting sessions with LiveKit video, a secure file vault, chat, and Razorpay payments. Next.js 16 (App Router) + Supabase (Postgres/RLS, Auth, Storage, Realtime).
+A two-sided marketplace for architecture & design experts and their clients: booked consulting sessions with LiveKit video, a secure file vault, chat, and direct UPI payments. Next.js 16 (App Router) + Supabase (Postgres/RLS, Auth, Storage, Realtime).
 
 > This is a modified Next.js 16. Read `node_modules/next/dist/docs/` before touching routing, the proxy (`src/proxy.ts`, formerly middleware) or route handlers.
 
@@ -25,7 +25,7 @@ Dev-only login shortcuts (`test@sos.com`, phone `0000000000` / OTP `123456`) are
 
 ## Deploying (Vercel + Supabase)
 
-For a step-by-step launch checklist (domain, email, live Razorpay and LiveKit keys, Sentry, experts), see [`docs/LAUNCH-SETUP.md`](docs/LAUNCH-SETUP.md).
+For a step-by-step launch checklist (domain, email, LiveKit keys, Sentry, experts), see [`docs/LAUNCH-SETUP.md`](docs/LAUNCH-SETUP.md).
 
 ### 1. Supabase
 1. Create a project. In **Authentication → Providers** enable Email and Phone (OTP) as needed; set **Site URL** and **Redirect URLs** to your production domain.
@@ -41,17 +41,16 @@ For a step-by-step launch checklist (domain, email, live Razorpay and LiveKit ke
 ### 2. Environment variables (Vercel → Project → Settings → Environment Variables)
 See `.env.example`. `SUPABASE_SERVICE_ROLE_KEY`, `LIVEKIT_API_SECRET`, `RAZORPAY_KEY_SECRET` and `RAZORPAY_WEBHOOK_SECRET` are server-only; never prefix them with `NEXT_PUBLIC_`.
 
-### 3. Razorpay
-- Use **live** keys in production (test keys while verifying).
-- Dashboard → Webhooks → add `https://<domain>/api/payments/razorpay/webhook`, events `payment.captured`, `order.paid`, `payment.failed`, secret = `RAZORPAY_WEBHOOK_SECRET`.
-- Money flow today: the client pays into **your** Razorpay account; the server verifies the signature, marks the session `escrow_held`, and writes two `payment_transfers` rows (60% booking / 40% completion, status `pending`). **Payouts to experts are manual** until Razorpay Route is approved: pay the expert, then mark the transfer `transferred`. Confirm with your accountant/Razorpay that collecting on behalf of experts fits your account type.
-- Direct-UPI path: the client sends money straight to the expert's UPI ID; only the expert can confirm receipt.
+### 3. Payments
+Clients pay the expert **directly by UPI**. SOS never collects or holds the fee: the client sends it to the expert's UPI ID and says so, and only the expert can confirm it arrived, which marks the session paid and sends both sides the booking email. Every expert therefore needs a UPI ID on their profile before they take bookings.
+
+The older Razorpay route (SOS collects, then pays the expert) is still in the code but switched off in `src/config/payments.ts`, on the pay screen and on the server. Before turning it on, change the Terms, Privacy and Refunds pages to match, then see `docs/LAUNCH-SETUP.md` section 5 for the keys and webhook. Internal status names such as `escrow_held` belong to that route and are never shown to anyone.
 
 ### 4. LiveKit
 Create a project, set `NEXT_PUBLIC_LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`. Rooms are derived from the session id server-side; a user can only join their own paid, non-cancelled session, from 15 min before start to 60 min after end.
 
 ### 5. Smoke test after deploy
-Sign up as a client → book an approved expert → pay (small real amount) → session shows *Escrow Held* → expert sees it → join the call from both accounts → upload a vault file → send a chat message.
+Sign up as a client → book an approved expert → pay the expert's UPI ID (a small real amount) and tap "I've sent the payment" → the expert confirms it arrived → session shows *Paid* for both → join the call from both accounts → upload a vault file → send a chat message.
 
 ## Admin console
 `/dashboard/admin` (admins only; the route guard and the database both enforce it):
@@ -60,8 +59,8 @@ Sign up as a client → book an approved expert → pay (small real amount) → 
   2. They open the link (it lands on `/auth/accept`), choose a password, and complete their profile at `/dashboard/expert/onboarding`. Submitting moves them to **Needs review**.
   3. You review and approve. The database refuses to approve an invitation that has no submitted profile.
   An open invitation can be given a **new sign-in link** or **cancelled** (only while nobody has signed in to it). An existing account is never converted into an expert through an invitation. Sign-in links work once; send them privately.
-- **Payouts**: money collected through Razorpay is held by you until you pay the expert. Each booking has a 60% and a 40% payout; send the money yourself (UPI shown), then "Mark as sent" with a reference. The 40% share stays locked until the session is completed.
-- **Sessions**: every booking on the platform, with "Record refund" for paid sessions. A refund is recorded atomically (payment refunded, unsent payouts cancelled, session cancelled) but **does not move money**: refund the client in Razorpay yourself. It is refused if part of the payment was already paid out.
+- **Payouts** (only for the switched-off Razorpay route; empty while payment is direct): money collected through Razorpay is held by you until you pay the expert. Each booking has a 60% and a 40% payout; send the money yourself (UPI shown), then "Mark as sent" with a reference. The 40% share stays locked until the session is completed.
+- **Sessions**: every booking on the platform, with "Record refund" for paid sessions. A refund is recorded atomically (payment refunded, unsent payouts cancelled, session cancelled) but **does not move money**: the expert refunds the client by UPI. It is refused if part of the payment was already paid out.
 Migration `0019` adds what this needs (admins can read payments; the two money actions are single database functions).
 
 ## Security model (what the database enforces)
@@ -71,22 +70,32 @@ Enforced by Postgres triggers/RLS (see `0014`, `0015`), independent of the UI:
 - `profiles.role` cannot be changed by the user; emails are not readable through the API
 - double-booking is blocked; only the expert can complete a session
 
-## Expert photos
-Until a real portrait exists, each expert shows a monogram. To add one:
-1. Put the image in `public/experts/` (portrait crop, about 1200 x 1500, JPG or WebP, under 300 KB).
-2. Add it to `EXPERT_PHOTOS` at the top of `src/app/platter/page.tsx`, e.g. `"shravani reddy": "/experts/shravani-reddy.jpg"`.
+## Editing the public pages
+| To change | Edit |
+|---|---|
+| Publish an article | `src/config/articles.ts`: add `date` and paste the text into `body`. It gets a page, a link and a sitemap entry |
+| Which blocks show on Us and The Platter, and their order | `src/config/pageLayout.ts` |
+| How long each part of the home story lasts | `src/config/homeStory.ts` |
+| Home wording | `src/components/home/HomeStory.tsx` |
+| The three session steps | `src/config/bookingSteps.ts` |
+| Expert text shown when the database has none | `src/components/blocks/experts/expertsData.ts` |
 
-A photo stored on the expert in the database (`expert_profiles.avatar_url`) takes priority over that list. It appears on the Platter profile card and on the pie's expert cards.
+## Expert photos
+Until a real portrait exists, The Platter shows the expert without one. To add one:
+1. Put the image in `public/experts/` (portrait crop, about 1200 x 1500, JPG or WebP, under 300 KB).
+2. Add it to `EXPERT_PHOTOS` in `src/components/blocks/experts/expertsData.ts`, e.g. `"shravani reddy": "/experts/shravani-reddy.jpg"`.
+
+A photo stored on the expert in the database (`expert_profiles.avatar_url`) takes priority over that list. It appears above the expert's name on The Platter on larger screens.
 
 ## Emails and error tracking
-- **Booking emails** (`src/lib/email/`): the client and the expert each get a confirmation with a calendar invite when a Razorpay payment is recorded or the expert confirms a direct UPI payment, and a reminder the day before. Off until `RESEND_API_KEY` and `EMAIL_FROM` are set. Each email is claimed in `email_log` before sending, so it goes out once.
+- **Booking emails** (`src/lib/email/`): the client and the expert each get a confirmation with a calendar invite when the expert confirms the UPI payment, and a reminder the day before. Off until `RESEND_API_KEY` and `EMAIL_FROM` are set. Each email is claimed in `email_log` before sending, so it goes out once.
 - **Reminder job:** `vercel.json` calls `/api/cron/reminders` daily at 02:30 UTC (08:00 IST). It needs `CRON_SECRET`; it reminds both sides of paid, scheduled sessions starting in the next 26 hours. A session booked after a run that starts before the next run gets only the confirmation.
 - **Sign-in email wording:** `supabase/templates/` holds the Magic Link, Confirm signup and Invite emails to paste into Supabase (see `docs/LAUNCH-SETUP.md`).
 - **Error tracking:** Sentry captures browser, server and edge errors once `NEXT_PUBLIC_SENTRY_DSN` is set (`src/instrumentation*.ts`, `src/sentry.shared.ts`).
 - **CI:** `.github/workflows/ci.yml` runs lint, typecheck, unit and database tests, and a production build on every pull request.
 
 ## Known limitations
-- Expert payouts are manual (see Razorpay above).
+- SOS's own share isn't collected automatically: clients pay experts directly (see Payments above and `docs/PILOT-SETUP.md`).
 - Phone sign-in accepts Indian (+91) numbers only and needs an SMS provider in Supabase; clients abroad sign in by email.
 - No rate limiting on the public contact form beyond length checks; add Vercel/WAF rules if spam appears.
-- The marketing pages load many Google Fonts families; trimming them would improve first paint.
+- The three story pages load a few extra Google Fonts for the morphing letters.

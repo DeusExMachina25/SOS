@@ -19,32 +19,25 @@ export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [visible, setVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const [overImage, setOverImage] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    let last = window.scrollY;
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      if (currentScrollY <= 50) {
-        setVisible(true);
-      } else if (currentScrollY > lastScrollY) {
-        // Scrolling down
-        setVisible(false);
-      } else {
-        // Scrolling up
-        setVisible(true);
-      }
-
-      setLastScrollY(currentScrollY);
-      setScrolled(currentScrollY > 50);
+      const y = window.scrollY;
+      setScrolled(y > 50);
+      setOverImage(y < window.innerHeight * 0.6);
+      // Hides as you scroll down and returns as you scroll up. Tiny movements don't count.
+      if (y > 50 && Math.abs(y - last) < 6) return;
+      setVisible(y <= 50 || y < last);
+      last = y;
     };
-
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+  }, []);
 
   // While the mobile menu is open: lock page scroll, close on Escape, and
   // close if the viewport grows past the breakpoint where the menu is hidden.
@@ -76,6 +69,8 @@ export default function Navbar() {
   return (
     <>
       <nav
+        // The top of the Us page is a dark photo in both themes, so the bar keeps its light colours there.
+        data-over-image={pathname === "/us" && overImage && !menuOpen ? "" : undefined}
         className={`sos-nav ${scrolled ? "py-3 scrolled" : "py-5"}`}
         style={{
           transition:

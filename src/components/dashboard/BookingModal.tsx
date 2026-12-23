@@ -331,7 +331,7 @@ function BookingReview({
           lines={[{ label: "Session fee (1 × 60 min)", value: formatInr(fee) }]}
           total={{ label: "Due now", value: formatInr(fee) }}
           stamp={{ text: "Not paid", tone: "due" }}
-          note="Nothing is charged yet. You'll choose how to pay on the next step, and your payment is held until the session is delivered."
+          note="Nothing is charged yet. On the next step you pay your expert directly by UPI, and the session is confirmed once they have it."
         />
       </div>
 

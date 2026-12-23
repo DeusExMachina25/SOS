@@ -1,52 +1,41 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { subscribePointer } from "@/lib/motion/pointer";
+import { all, clamp, drive, isCalm, range, trackPointer } from "@/components/story/engine";
 
-/** U1: giant "US" over a photo that drifts with the mouse (phone tilt on mobile). */
+function play(stage: HTMLElement) {
+  const calm = isCalm();
+  const sea = stage.querySelector<HTMLElement>(".sea")!, words = stage.querySelector<HTMLElement>(".us")!, [u, s] = all(stage, "h1 span");
+  const { point, stop } = trackPointer();
+  const stopDrive = drive(stage, ({ p, W, H }) => {
+    if (!calm) {
+      const dx = (clamp(point.x / W) - 0.5) * -26, dy = (clamp(point.y / H) - 0.5) * -18;
+      sea.style.transform = `translate(${dx}px,${dy + p * H * 0.04}px) scale(${1.02 + p * 0.2})`;
+      u.style.transform = `translateX(${-p * W * 0.3}px)`;
+      s.style.transform = `translateX(${p * W * 0.3}px)`;
+    }
+    words.style.opacity = String(1 - range(p, 0.5, 0.95));
+  });
+  return () => {
+    stop();
+    stopDrive();
+  };
+}
+
+/** U1: a giant US over a dark sea. The letters part as you scroll. */
 export default function UsHero() {
-  const textRef = useRef<HTMLHeadingElement>(null);
-  const imageRef = useRef<HTMLImageElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const xTo = gsap.quickTo(imageRef.current, "x", { duration: 0.8, ease: "power3.out" });
-      const yTo = gsap.quickTo(imageRef.current, "y", { duration: 0.8, ease: "power3.out" });
-      const unsubscribe = subscribePointer(({ x, y }) => {
-        xTo((x / window.innerWidth - 0.5) * 50);
-        yTo((y / window.innerHeight - 0.5) * 50);
-      });
-      gsap.fromTo(textRef.current, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 2, ease: "power3.out", delay: 0.3 });
-      return unsubscribe;
-    });
-    return () => ctx.revert();
-  }, []);
-
+  const stage = useRef<HTMLElement>(null);
+  useEffect(() => (stage.current ? play(stage.current) : undefined), []);
   return (
-    <section className="relative w-full h-screen flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 z-0 bg-[var(--bg-base)]">
-        <Image
-          ref={imageRef}
-          src="/assets/us_hero_banner.png"
-          alt="Hero Banner"
-          fill
-          className="object-cover opacity-30 select-none pointer-events-none scale-110"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[var(--bg-base)]/80 to-[var(--bg-base)]"></div>
-      </div>
-      <div className="relative z-10 text-center flex flex-col items-center justify-center mt-20">
-        <h1
-          ref={textRef}
-          className="font-editorial text-[6rem] md:text-[10rem] lg:text-[14rem] font-normal tracking-tight uppercase text-[var(--text-primary)] leading-none"
-        >
-          US
-        </h1>
-        <p className="mt-12 font-mono-sos text-[10px] md:text-xs tracking-[0.4em] text-[var(--text-muted)] uppercase">
-          The Anatomy of a Second Opinion
-        </p>
+    <section ref={stage} className="stage hero">
+      <div className="pin">
+        <Image className="sea" src="/story/sea.webp" alt="Dark sea at last light, a strip of glow on the horizon" fill sizes="112vw" preload style={{ inset: "-6%", width: "112%", height: "112%" }} />
+        <div className="veil" />
+        <div className="us">
+          <h1 className="t-editorial" aria-label="Us"><span>U</span><span>S</span></h1>
+          <p className="t-mono">The Anatomy of a Second Opinion</p>
+        </div>
       </div>
     </section>
   );

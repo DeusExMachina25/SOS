@@ -2,13 +2,13 @@
 
 Read this first if you are picking up SOS work (human or agent). Update it after every big change.
 
-_Last updated: 2026-12-19_
+_Last updated: 2026-12-24_
 
 ## What SOS is
 An expert second-opinion marketplace for home design: clients book paid video sessions with independent
 architects and designers, share files in a vault, chat, and sketch floor plans at `/sketch`.
 Stack: Next.js 16 (App Router, `src/proxy.ts` instead of middleware), Supabase (Postgres + RLS, Auth, Storage,
-Realtime), LiveKit video, Razorpay and direct UPI payments, Resend email, Sentry. Hosted on Vercel.
+Realtime), LiveKit video, direct UPI payments (Razorpay is in the code but off), Resend email, Sentry. Hosted on Vercel.
 
 ## Where things are
 | Path | What |
@@ -16,7 +16,10 @@ Realtime), LiveKit video, Razorpay and direct UPI payments, Resend email, Sentry
 | `src/app/` | Pages and API routes (`api/payments`, `api/livekit-token`, `api/admin`) |
 | `src/proxy.ts` | Session refresh and role routing (the real gate is RLS in Postgres) |
 | `src/lib/` | Payments, email, data queries, the floor-plan engine (`lib/plan`) |
-| `src/config/` | Page layouts and home story order (block codes) |
+| `src/config/` | Page layouts, home story timings, articles, session steps, payments switch |
+| `src/components/story/` | Scroll engine, styles and wrapper for the Home, Us and Platter stories |
+| `src/config/articles.ts` | Editorial articles. An article goes live when it has a `date` and a `body` |
+| `src/config/payments.ts` | Payments are direct UPI; the Razorpay route is off here |
 | `supabase/migrations/` | Ordered, idempotent SQL; `supabase/deploy/all_migrations.sql` is the combined file CI checks |
 | `docs/LAUNCH-SETUP.md` | Dashboard steps only the owner can do (domain, email, keys) |
 | `docs/QA-CHECKLIST.md` | Manual and automated checks before launch |
@@ -24,7 +27,28 @@ Realtime), LiveKit video, Razorpay and direct UPI payments, Resend email, Sentry
 | `docs/marketing/ad-launch-kit.md` | Ad links with utm tags, audiences, messages, budget, what to measure |
 | `src/config/offers.ts` | Quote Check price, length and what's included (one place) |
 
-## Current state (2026-12-19)
+## Current state (2026-12-24)
+Branch `feat/scroll-story-site` stacks on the pilot branch below (PR #14) and adds:
+- Home, Us and The Platter rebuilt as scroll stories, from the mockups the owner approved.
+- **Direct payment only** (owner decision, 2026-12-23): no escrow, no money held by SOS. Pay screen, booking summary, Terms, Privacy, Refunds and docs all say so, and the server refuses Razorpay orders. `src/__tests__/directPayment.test.tsx` guards it.
+- Editorial articles system. The owner will supply the real articles; until then the three cards read "Coming soon" with no link.
+- Public pages stay up on a deployment that has no Supabase keys.
+- A share image (`src/app/opengraph-image.jpg`).
+
+### How the scroll stories work
+A tall `.stage` holds a `.pin` that sticks to the screen. `drive(stage, render)` in `src/components/story/engine.ts` calls
+`render` each frame with the progress `p` (0 to 1), and `render` moves elements directly, so React doesn't re-render on
+scroll. `beatOf` splits `p` into beats; `captions` shows one caption at a time. Rules worth keeping:
+- Never put `overflow: hidden` on a parent of a `.stage`: it stops the pin sticking. Use `overflow: clip`.
+- Every effect returns its clean-up. Captions stay in the page for screen readers; tabbing to a hidden link scrolls to it.
+- Reduced motion gets cuts and fades instead of flights and spins. Check it after any change.
+- Styles live under `.story` in `story.css`. The narrow layout starts at 820px, the same number as `NARROW` in the engine.
+
+**Adding a field to the platter:** add it to `experts/fields.ts` (with a colour token in `story.css`), draw its model in
+`platter/platterDrawing.ts`, make `.serve` about 140svh taller, and give its experts that `field` in `expertsData.ts`. An
+expert from the database whose name isn't in that file lands under Architecture, because the database has no field column yet.
+
+## Earlier state (2026-12-19)
 Owner decisions (2026-12-19): homeowners first (Quote Check), advertise before taking paid sessions, pilot experts
 Shravani Reddy and Sudhamshu Reddy, business run as an unregistered partnership of the two, reuse the existing SOS
 Supabase project (it isn't on the Supabase account the Claude connector sees, so migrations must be run by the owner
@@ -47,8 +71,8 @@ Merging that PR merges #10 to #13 too; close those after. #6 is still superseded
 ## Next steps
 1. Owner: `docs/LAUNCH-SETUP.md` (domain, Resend, Vercel env) then `docs/PILOT-SETUP.md` (mailboxes, logins, new env vars, run migrations to 0024).
 2. Owner: start free channels and a small paid test per `docs/marketing/ad-launch-kit.md`.
-3. Razorpay KYC in parallel; until then payment is direct UPI.
-4. Later: invoices, Razorpay Route split, rate limiting at the edge (Vercel firewall) if spam appears.
+3. Owner: send the real articles, expert photos, and confirm every expert has a UPI ID.
+4. Later: a `field` column on experts, invoices for SOS's share, rate limiting at the edge (Vercel firewall) if spam appears.
 
 ## Habits
 - Work on a branch, open a PR, let CI go green, then merge. Never push straight to `main`.

@@ -1,15 +1,18 @@
+import type { Metadata } from "next";
 import PageBlocks from "@/components/blocks/PageBlocks";
+import StoryPage from "@/components/story/StoryPage";
 
-export const metadata = {
-  title: "About Us | SOS",
-  description: "The Genesis and Manifesto of SOS",
+export const metadata: Metadata = {
+  title: "Us | SOS",
+  description: "Why we built SOS, who is on the other side of the call, and how we choose them.",
+  alternates: { canonical: "/us" },
 };
 
 /** Blocks and their order are set in src/config/pageLayout.ts. */
 export default function UsPage() {
   return (
-    <div className="relative w-full bg-[var(--bg-base)] text-[var(--text-primary)] font-inter selection:bg-[var(--text-primary)] selection:text-[var(--bg-base)] overflow-hidden">
+    <StoryPage>
       <PageBlocks page="us" />
-    </div>
+    </StoryPage>
   );
 }

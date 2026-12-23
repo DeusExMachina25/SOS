@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     description: `An architect reads your quote line by line, then walks you through it on a ${QUOTE_CHECK.minutes}-minute call. ${price}.`,
     type: "website",
     url: "/quote-check",
+    images: ["/opengraph-image.jpg"],
   },
 };
 

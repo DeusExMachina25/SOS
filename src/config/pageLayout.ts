@@ -19,18 +19,17 @@ export const PAGE_LAYOUT: Record<"home" | "us" | "platter", BlockId[]> = {
   home: [],
 
   us: [
-    "U1", // Hero: giant "US" over a drifting photo
-    "U2", // The Genesis 001: Every render hides a section
-    "U3", // The Genesis 002: Invited, not listed
-    "U6", // Keep your eyes on the prize (Pantone eyes)
-    "U7", // Editorial: three article cards
+    "U1", // Hero: giant "US" over a dark sea
+    "U2", // The Genesis: a blade cuts the render open (Every render hides a section)
+    "U3", // Six layers lift apart (Invited, not listed)
+    "U6", // Keep your eyes on the prize (colour card with eyes)
+    "U7", // Editorial: articles are in src/config/articles.ts
   ],
 
   platter: [
     "P1", // Hero: Approaching projects from a different ANGLE
-    "P2", // "The Platter" title and intro
-    "P3", // The Collective: field pie (picks the expert for P4)
-    "P4", // Expert profile card
+    "P2", // The Platter: the pie turns and serves each field and its expert
+    "P4", // What they cover
     "P7", // colour boxes
     "P8", // Let's Talk + contact form (Platter version)
   ],

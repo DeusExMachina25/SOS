@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl() || "http://localhost:3000"),
   title: "SOS | Second Opinions",
   description: "Book an hour with a vetted architect or designer for a second opinion on your plans.",
   openGraph: {
@@ -31,9 +32,9 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: "try{var d=document.documentElement;if(sessionStorage.getItem('sos_intro')==='1'||location.pathname.indexOf('/quote-check')===0)d.classList.add('sos-seen');var t=localStorage.getItem('sos-theme')||localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}" }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* Only the typefaces the site's own styles use. The home page's morphing
-            logo loads its extra display fonts itself (see MorphingLogo), so other
-            pages, like the ad landing page, don't wait on 25 font families. */}
+        {/* Only the typefaces the site's own styles use. The home, Us and
+            Platter stories load their extra display fonts themselves (see
+            StoryPage), so other pages, like the ad landing page, stay light. */}
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Special+Elite&family=Courier+Prime&family=Syne:wght@700;800&family=Space+Mono:wght@400;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Syncopate:wght@400;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
       </head>

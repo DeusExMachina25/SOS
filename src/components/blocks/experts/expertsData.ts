@@ -1,7 +1,7 @@
-import type { FieldKey } from "@/components/platter/FieldPie";
+import type { FieldKey } from "./fields";
 
 /**
- * Expert records shown on the Platter blocks (P3, P4, P6). The live list comes
+ * Expert records shown on the Platter blocks (P2, P4, P6). The live list comes
  * from Supabase; these curated entries fill gaps and stand in when the
  * database is unreachable.
  */

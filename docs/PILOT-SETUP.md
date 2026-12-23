@@ -75,5 +75,5 @@ the day before.
 
 ## 6. Money: the UPI caveat
 With direct UPI the client pays the expert's UPI ID, so SOS's share isn't collected automatically. While both
-experts are also the two partners this doesn't matter; once outside experts join, either switch them to Razorpay
-(after KYC) or invoice them monthly for SOS's share (Admin → Payouts tracks what's owed).
+experts are also the two partners this doesn't matter; once outside experts join, agree SOS's
+share with them in writing and invoice them monthly for it. Admin → Sessions lists every paid session to invoice from.

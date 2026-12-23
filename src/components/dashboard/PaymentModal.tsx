@@ -7,13 +7,13 @@ import { payWithRazorpay, payMockRazorpay, markUpiPaymentSent, getPaymentForSess
 import { formatInr } from "@/lib/data/format";
 import type { Payment, Session } from "@/lib/data/types";
 import Receipt from "./Receipt";
+import { PAYMENTS } from "@/config/payments";
+import { SITE } from "@/lib/site";
 
 /**
- * Post-booking payment step. Two paths:
- *  - Razorpay: fully MOCKED demo (Route needs RBI compliance this account
- *    doesn't have yet — see supabase/migrations/0009_payments_phase2.sql).
- *  - Direct UPI: real, functional today. Client pays the expert directly
- *    and self-reports; the expert confirms receipt from their side.
+ * Post-booking payment step. The client pays the expert's own UPI ID and tells
+ * us it's sent; the expert confirms it arrived. SOS never holds the money.
+ * The Razorpay card only shows if PAYMENTS.onlineCheckout is turned on.
  *
  * Either way the modal ends on a printed receipt the client can print or save as PDF.
  */
@@ -146,7 +146,7 @@ export default function PaymentModal({
                 {formatInr(amountInr)} to {expertName}
               </p>
               <p className="text-xs text-[var(--text-faint)] font-mono-sos uppercase tracking-widest mb-10">
-                Choose how you&apos;d like to pay
+                {PAYMENTS.onlineCheckout ? "Choose how you'd like to pay" : "Paid directly, by UPI"}
               </p>
 
               {error && (
@@ -188,14 +188,15 @@ export default function PaymentModal({
                       </button>
                     </>
                   ) : (
-                    <p className="text-xs text-[var(--text-faint)] font-mono-sos uppercase tracking-widest">
-                      This expert hasn&apos;t set up UPI payments yet.
+                    <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                      {expertName} hasn&apos;t added a UPI ID yet. Your booking is saved: ask them for it in Messages, or write to{" "}
+                      <a href={`mailto:${SITE.contactEmail}`} className="underline underline-offset-4">{SITE.contactEmail}</a>, then pay from your Sessions page.
                     </p>
                   )}
                 </div>
 
-                {/* Razorpay — card / UPI / netbanking checkout */}
-                <div className="p-6 bg-[var(--bg-surface)] border border-[var(--border)] rounded-2xl">
+                {/* Razorpay — card / UPI / netbanking checkout. Off: see src/config/payments.ts */}
+                {PAYMENTS.onlineCheckout && <div className="p-6 bg-[var(--bg-surface)] border border-[var(--border)] rounded-2xl">
                   <div className="flex items-center gap-3 mb-2">
                     <CreditCard size={20} className="text-[var(--color-primary)]" />
                     <h3 className="font-bold text-[var(--text-primary)]">Pay online</h3>
@@ -220,7 +221,7 @@ export default function PaymentModal({
                       Dev only: simulate payment
                     </button>
                   )}
-                </div>
+                </div>}
               </div>
             </>
           ) : (

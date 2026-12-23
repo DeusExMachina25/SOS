@@ -12,7 +12,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of Service"
-      intro="Plain terms for a plain deal: you book an independent expert for a paid second opinion, and we run the booking, the payment and the room."
+      intro="Plain terms for a plain deal: you book an independent expert for a paid second opinion, and we run the booking and the room."
     >
       <Section title="1. About these terms">
         <p>
@@ -47,9 +47,10 @@ export default function TermsPage() {
       <Section title="4. Booking and payment">
         <ul>
           <li>The price shown for an expert is the price you pay for the session, in Indian rupees, and is set by the expert&rsquo;s listed rate at the time you book.</li>
-          <li>You pay when you book. Payment is processed by Razorpay, or, where the expert offers it, directly to the expert by UPI.</li>
-          <li>For online payments we hold your payment and release it to the expert around the session: part when the booking is confirmed and the remainder after the session is delivered.</li>
-          <li>A session is confirmed only once payment is recorded. Joining the video room requires a paid, active booking.</li>
+          <li>You pay when you book, directly to the expert&rsquo;s UPI ID shown at checkout. The payment is between you and the expert.</li>
+          <li>We do not collect, hold or pass on session fees. We record the payment and its status so that both of you can see it.</li>
+          <li>A session is confirmed once the expert confirms the payment has arrived. Joining the video room requires a paid, active booking.</li>
+          <li>If you take bookings as an expert, you agree to pay any refund due to a client under our refund policy, by UPI, within 7 working days of its approval.</li>
         </ul>
       </Section>
 
@@ -75,7 +76,7 @@ export default function TermsPage() {
       <Section title="7. Acceptable use">
         <p>
           Do not harass others, impersonate anyone, upload malware, scrape the service, attempt to
-          bypass payment or security controls, or take a booking or payment off the platform to avoid
+          bypass payment or security controls, or take a booking off the platform to avoid
           fees. We may suspend accounts that break these rules.
         </p>
       </Section>

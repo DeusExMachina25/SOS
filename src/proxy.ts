@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { updateSession } from "@/utils/supabase/middleware";
+import { hasSupabaseConfig, updateSession } from "@/utils/supabase/middleware";
 
 /**
  * Next.js 16 Proxy (formerly middleware). Runs on the Node.js runtime.
@@ -17,6 +17,15 @@ import { updateSession } from "@/utils/supabase/middleware";
  *      Admins are left free to view either.
  */
 export async function proxy(request: NextRequest) {
+  // A deployment without the Supabase keys (a new preview, say) still shows its
+  // public pages. The dashboard sends people to /login, which explains itself.
+  if (!hasSupabaseConfig()) {
+    console.error("Supabase keys are missing: sign-in and the dashboard are off on this deployment.");
+    return request.nextUrl.pathname.startsWith("/dashboard")
+      ? NextResponse.redirect(new URL("/login", request.url))
+      : NextResponse.next();
+  }
+
   const { response, user, supabase } = await updateSession(request);
 
   const { pathname } = request.nextUrl;

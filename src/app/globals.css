@@ -125,7 +125,7 @@ body {
   background-color: var(--bg-base);
   color: var(--text-primary);
   font-family: var(--font-geist-sans), 'Montserrat', sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip; /* not hidden: that would stop position: sticky working on the story pages */
   transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1), color 0.6s ease;
   position: relative;
 }
@@ -163,22 +163,6 @@ body::before {
   background: rgba(95, 75, 139, 0.10);
   bottom: -20%;
   right: -10%;
-}
-
-.aurora-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background: linear-gradient(125deg, var(--bg-aurora-1), var(--bg-aurora-2), var(--bg-aurora-3), var(--bg-aurora-1));
-  background-size: 400% 400%;
-  animation: aurora-shift 15s ease infinite;
-  transition: background 0.6s ease;
-}
-
-@keyframes aurora-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -221,56 +205,8 @@ body::before {
 /* ═══════════════════════════════════════════════════════
    NARRATIVE BOX (Ultra-Premium Redesign)
 ════════════════════════════════════════════════════════*/
-.narrative-box {
-  width: 480px;
-  padding: 3rem;
-  background: var(--bg-surface);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  color: var(--text-primary);
-  box-shadow: 0 40px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
-  position: relative;
-  overflow: hidden;
-}
 
 /* Subtle internal glow line */
-.narrative-box::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
-}
-
-.narrative-box h3 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 700;
-  font-size: 2.8rem;
-  line-height: 1.1;
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.02em;
-}
-.narrative-box p {
-  font-family: 'Inter', sans-serif;
-  font-weight: 300;
-  line-height: 1.8;
-  font-size: 1rem;
-  color: var(--text-muted);
-  margin-bottom: 1.5rem;
-}
-.narrative-remark {
-  font-family: 'Courier Prime', monospace;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--color-primary);
-  display: block;
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
-}
 
 /* ═══════════════════════════════════════════════════════
    CUSTOM CURSOR (Magnetic Feel)
@@ -324,6 +260,12 @@ body::before {
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border-bottom: 1px solid var(--border);
+}
+.sos-nav[data-over-image] {
+  --text-primary: #FFDAB9;
+  --text-muted: rgba(255, 226, 202, 0.88);
+  --mark-ink: #FFDAB9;
+  --color-primary: #FFDAB9;
 }
 .nav-num {
   font-family: 'Courier Prime', monospace;
@@ -465,13 +407,6 @@ body::before {
   }
 }
 
-.exploded-text {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25);
-  text-shadow: 0 0 15px rgba(255, 255, 255, 0.15), 0 0 30px var(--color-primary-pale);
-  mix-blend-mode: screen;
-}
-
 /* Platter Pricing Selector Panel Animations */
 @keyframes fadeSwitch {
   from {
@@ -493,119 +428,6 @@ body::before {
 }
 
 
-
-/* ═══════════════════════════════════════════════════════
-   POSITION TRACKER BACKGROUND
-   Scroll-reactive measurement grid revealed after the
-   opening SOS logo flies through the camera.
-════════════════════════════════════════════════════════*/
-.pt-root {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  --pt-x: 50vw;
-  --pt-y: 50vh;
-}
-
-/* Cursor spotlight */
-.pt-spotlight {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    420px circle at var(--pt-x) var(--pt-y),
-    rgba(255, 218, 185, 0.07),
-    transparent 70%
-  );
-}
-
-/* Left rail ruler */
-.pt-rail {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0.75rem;
-  width: 1rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-.pt-tick {
-  width: 4px;
-  height: 1px;
-  background-color: var(--text-faint);
-}
-.pt-tick-major {
-  width: 10px;
-}
-.pt-marker {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 14px;
-  height: 1px;
-  background-color: var(--color-primary);
-  opacity: 0.5;
-  will-change: transform;
-}
-
-/* Scan line */
-.pt-scan {
-  position: absolute;
-  top: 0;
-  left: 2rem;
-  right: 2rem;
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    rgba(255, 218, 185, 0.28),
-    transparent
-  );
-  will-change: transform;
-}
-
-/* HUD readout */
-.pt-hud {
-  position: absolute;
-  bottom: 1.5rem;
-  right: 2rem;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.25rem;
-  font-family: 'Space Mono', monospace;
-  font-size: 0.5625rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-}
-.pt-hud-label {
-  margin-bottom: 0.25rem;
-}
-.pt-hud-row {
-  display: flex;
-  gap: 0.5rem;
-}
-.pt-hud-value {
-  color: var(--text-muted);
-  opacity: 0.5;
-  font-variant-numeric: tabular-nums;
-}
-
-@media (max-width: 767px) {
-  .pt-scan { left: 1rem; right: 1rem; }
-  .pt-hud { right: 1rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pt-scan,
-  .pt-marker { display: none; }
-  .pt-spotlight { background: none; }
-}
 
 /* ═══════════════════════════════════════════════════════
    SOS WORDMARK  ("SOS Mark Final" from the logo redesign)
@@ -660,140 +482,6 @@ body::before {
 
 
 /* ═══════════════════════════════════════════════════════
-   FIELD PIE (Platter)
-   2.5D field selector. Slice models hold still until the
-   slice takes focus, then their detail animations run.
-════════════════════════════════════════════════════════*/
-.fp-slice {
-  cursor: pointer;
-  transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.45s ease;
-}
-.fp-lift {
-  transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
-}
-.fp-shadow {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.55s ease;
-}
-.fp-awake .fp-shadow {
-  transform: scale(0.82);
-  opacity: 0.6;
-}
-
-.fp-bob {
-  animation: fp-bob 5s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.fp-bob.fp-drift {
-  animation: fp-drift 6s ease-in-out infinite;
-}
-@keyframes fp-bob {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-2.5px); }
-}
-@keyframes fp-drift {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50%      { transform: translateY(-8px) rotate(-4deg); }
-}
-
-.fp-win { animation: fp-win 5s ease-in-out infinite; }
-@keyframes fp-win {
-  0%, 42%, 100% { opacity: 0.22; }
-  58%, 86%      { opacity: 0.92; }
-}
-
-.fp-beacon {
-  animation: fp-beacon 2.4s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-@keyframes fp-beacon {
-  0%, 100% { opacity: 0.25; }
-  50%      { opacity: 1; }
-}
-
-.fp-halo {
-  animation: fp-halo 2.4s ease-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-  opacity: 0;
-}
-@keyframes fp-halo {
-  0%   { opacity: 0; transform: scale(0.5); }
-  18%  { opacity: 0.5; }
-  100% { opacity: 0; transform: scale(2.6); }
-}
-
-.fp-glint {
-  animation: fp-glint 3.6s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-@keyframes fp-glint {
-  0%, 72%, 100% { opacity: 0.55; }
-  84%           { opacity: 1; }
-}
-
-.fp-band {
-  animation: fp-band 7s linear infinite;
-  transform-box: fill-box;
-  opacity: 0;
-}
-@keyframes fp-band {
-  0%   { transform: translateY(0); opacity: 0; }
-  12%  { opacity: 0.7; }
-  88%  { opacity: 0.7; }
-  100% { transform: translateY(-11px); opacity: 0; }
-}
-
-.fp-thread {
-  stroke-dasharray: 2 5;
-  animation: fp-thread 2.4s linear infinite;
-}
-@keyframes fp-thread { to { stroke-dashoffset: -14; } }
-
-.fp-trail {
-  stroke-dasharray: 3 7;
-  animation: fp-trail 1.5s linear infinite;
-}
-@keyframes fp-trail { to { stroke-dashoffset: -20; } }
-
-/* Everything rests paused; only the focused slice runs. */
-.fp-bob, .fp-win, .fp-beacon, .fp-halo, .fp-glint, .fp-band, .fp-thread, .fp-trail {
-  animation-play-state: paused;
-}
-.fp-awake .fp-bob,
-.fp-awake .fp-win,
-.fp-awake .fp-beacon,
-.fp-awake .fp-halo,
-.fp-awake .fp-glint,
-.fp-awake .fp-band,
-.fp-awake .fp-thread,
-.fp-awake .fp-trail {
-  animation-play-state: running;
-}
-
-.fp-card {
-  opacity: 0;
-  transform: translateY(52px);
-  animation: fp-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-@keyframes fp-rise {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fp-bob, .fp-win, .fp-beacon, .fp-halo, .fp-glint, .fp-band, .fp-thread, .fp-trail,
-  .fp-awake .fp-bob, .fp-awake .fp-win, .fp-awake .fp-beacon, .fp-awake .fp-halo,
-  .fp-awake .fp-glint, .fp-awake .fp-band, .fp-awake .fp-thread, .fp-awake .fp-trail {
-    animation: none;
-  }
-  .fp-card { animation: none; opacity: 1; transform: none; }
-}
-
-/* ═══════════════════════════════════════════════════════
    INTRO PRELOADER — never shown again within a session
 ════════════════════════════════════════════════════════*/
 html.sos-seen .sos-preloader { display: none !important; }
@@ -821,49 +509,7 @@ html.sos-seen .sos-preloader { display: none !important; }
    Lines draw in, rooms tint, labels fade, then the
    expert's note. Delays are set inline per element.
 ════════════════════════════════════════════════════════*/
-.plan-line {
-  fill: none;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  stroke-linecap: square;
-  animation: plan-draw 0.9s ease-out forwards;
-}
-.plan-wall-outer { stroke: var(--text-primary); stroke-width: 5; animation-duration: 1.4s; }
-.plan-wall { stroke: var(--text-primary); stroke-width: 3; }
-.plan-window { stroke: var(--text-muted); stroke-width: 7; opacity: 0.9; }
-.plan-door { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 1; }
 .plan-dim { fill: none; stroke: var(--text-faint); stroke-width: 1; }
-.plan-note { stroke: var(--color-green); stroke-width: 1.6; stroke-linecap: round; }
-.plan-fill { opacity: 0; animation: plan-tint 1.2s ease-out forwards; }
-.plan-fade { opacity: 0; animation: plan-show 0.8s ease-out forwards; }
-.plan-room {
-  font-family: 'Space Mono', monospace;
-  font-size: 9px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  fill: var(--text-primary);
-}
-.plan-size {
-  font-family: 'Space Mono', monospace;
-  font-size: 7px;
-  letter-spacing: 0.08em;
-  fill: var(--text-muted);
-}
-.plan-note-text {
-  font-family: 'Bodoni Moda', Georgia, serif;
-  font-style: italic;
-  font-size: 13px;
-  fill: var(--color-green);
-}
-@keyframes plan-draw { to { stroke-dashoffset: 0; } }
-@keyframes plan-tint { to { opacity: 0.12; } }
-@keyframes plan-show { to { opacity: 1; } }
-
-@media (prefers-reduced-motion: reduce) {
-  .plan-line { animation: none; stroke-dashoffset: 0; }
-  .plan-fill { animation: none; opacity: 0.12; }
-  .plan-fade { animation: none; opacity: 1; }
-}
 
 /* ============================================================================
    FLOORPLAN SKETCHER (/sketch)

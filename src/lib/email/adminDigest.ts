@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/siteUrl";
 import "server-only";
 import { createSupabaseAdminClient } from "@/utils/supabase/admin";
 import { adminInbox, buildAdminDigestEmail, type WaitingUpiSession } from "./adminEmails";
@@ -63,7 +64,7 @@ export async function sendAdminDigest({ now = new Date() } = {}) {
   }
 
   const email = buildAdminDigestEmail(
-    { newLeads: leads.data ?? [], waitingUpi, siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "") },
+    { newLeads: leads.data ?? [], waitingUpi, siteUrl: siteUrl() },
     to
   );
   if (!email) return { digest: "nothing to report" };

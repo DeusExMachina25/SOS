@@ -36,3 +36,34 @@ test("privacy page names a grievance contact and how to delete data", async ({ p
   await expect(page.getByText("Grievance officer:")).toBeVisible();
   await expect(page.getByText("Delete my data", { exact: false })).toBeVisible();
 });
+
+test("the home story ends on a way to an expert", async ({ page }) => {
+  await page.goto("/");
+  // Reaching the link by keyboard scrolls the story to it.
+  await page.getByRole("link", { name: "Find Your Expert" }).focus();
+  await expect(page.locator(".act[data-on]")).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/platter$/);
+});
+
+test("the platter serves the field you pick, and booking leads to sign-in", async ({ page }) => {
+  await page.goto("/platter");
+  await page.locator("#collective").scrollIntoViewIfNeeded();
+  const tab = page.getByRole("group", { name: "Choose a field" }).getByRole("button", { name: "Travel" });
+  await tab.click();
+  await expect(tab).toHaveAttribute("aria-pressed", "true");
+  await page.locator(".who[data-on]").getByRole("button", { name: /Book a session/ }).click();
+  await expect(page).toHaveURL(/\/login/);
+});
+
+test("nothing public promises held payments", async ({ page }) => {
+  for (const path of PAGES) {
+    await page.goto(path);
+    await expect(page.locator("main")).toBeVisible();
+    expect(await page.locator("main").textContent()).not.toMatch(/escrow|razorpay/i);
+  }
+});
+
+test("a made-up article address is a 404", async ({ page }) => {
+  expect((await page.goto("/editorial/not-a-real-article"))?.status()).toBe(404);
+});

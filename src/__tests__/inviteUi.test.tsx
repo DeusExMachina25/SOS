@@ -286,7 +286,7 @@ describe("Onboarding: later visits", () => {
     render(<ExpertOnboardingPage />);
     expect((await screen.findByLabelText(/Professional title/i) as HTMLInputElement).value).toBe("Landscape Architect");
     expect((screen.getByLabelText(/Rate per session/i) as HTMLInputElement).value).toBe("3500");
-    expect((screen.getByLabelText(/UPI ID for payouts/i) as HTMLInputElement).value).toBe("ravi@okbank");
+    expect((screen.getByLabelText(/UPI ID/i) as HTMLInputElement).value).toBe("ravi@okbank");
     expect(screen.queryByLabelText(/^PASSWORD/)).toBeNull();
     expect(submitBtn(/SAVE CHANGES/)).toBeTruthy();
   });

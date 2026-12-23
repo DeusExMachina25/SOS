@@ -131,7 +131,7 @@ describe("Admin / Experts", () => {
   it("warns about a missing UPI ID and offers Suspend on the Approved tab", async () => {
     admin.listExpertsForReview.mockResolvedValue([expert({ id: "a", upiId: null }), expert({ id: "b", fullName: "Live Expert", status: "approved" })]);
     render(<AdminExpertsPage />);
-    expect((await screen.findByText(/Missing: UPI ID/)).textContent).toMatch(/nowhere to send payouts/);
+    expect((await screen.findByText(/Missing: UPI ID/)).textContent).toMatch(/no way to pay them/);
     fireEvent.click(screen.getByRole("tab", { name: "APPROVED" }));
     expect(screen.getByRole("button", { name: "SUSPEND" })).toBeTruthy();
   });

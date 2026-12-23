@@ -20,5 +20,5 @@ export const SITE = {
   /** WhatsApp support number with country code, digits only (e.g. 919876543210). Leave empty to hide. */
   whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, ""),
   /** Last time the legal pages were materially revised. */
-  legalUpdated: "19 December 2026",
+  legalUpdated: "24 December 2026",
 } as const;

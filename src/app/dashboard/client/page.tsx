@@ -184,7 +184,7 @@ export default function ClientDashboard() {
             {dueTotal > 0 ? (
               <TodayCard
                 tone={4}
-                eyebrow="Held until delivered"
+                eyebrow="Pay your expert by UPI"
                 title={`${formatInr(dueTotal)} awaiting payment`}
                 status={`${unpaidSessions.length} due`}
                 people={unpaidSessions.map((s) => s.expertName)}

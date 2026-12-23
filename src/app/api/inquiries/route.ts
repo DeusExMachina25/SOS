@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/siteUrl";
 import { NextRequest, NextResponse, after } from "next/server";
 import { createSupabaseServerClient } from "@/utils/supabase/server";
 import { createRateLimiter, parseLead } from "@/lib/leads";
@@ -43,8 +44,7 @@ export async function POST(request: NextRequest) {
 
   const to = adminInbox();
   if (to) {
-    const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
-    after(() => sendEmail(buildLeadAlertEmail(parsed.lead, to, siteUrl)));
+    after(() => sendEmail(buildLeadAlertEmail(parsed.lead, to, siteUrl())));
   }
   return NextResponse.json({ ok: true });
 }

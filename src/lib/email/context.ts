@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/siteUrl";
 import "server-only";
 import type { createSupabaseAdminClient } from "@/utils/supabase/admin";
 import { DEFAULT_EXPERT_TIMEZONE } from "@/lib/data/slots";
@@ -31,7 +32,7 @@ export async function loadSessionEmailDetails(admin: Admin, sessionId: string): 
     timezone: expertProfile.data?.timezone || DEFAULT_EXPERT_TIMEZONE,
     client: { name: client.name || "Your client", email: client.email },
     expert: { name: expert.name || "Your expert", email: expert.email },
-    siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, ""),
+    siteUrl: siteUrl(),
   };
 }
 

@@ -279,7 +279,7 @@ export default function ExpertOnboardingPage() {
           </select>
         </Field>
         <div className="sm:col-span-2">
-          <Field id="ob-upi" label="UPI ID for payouts" error={errors.upi} hint="Where we send your earnings, and what clients can pay directly. You can add it later in Preferences.">
+          <Field id="ob-upi" label="UPI ID" error={errors.upi} hint="Clients pay this directly, so check it twice. You can add or change it later in Preferences.">
             <input id="ob-upi" value={form.upi} onChange={set("upi")} placeholder="yourname@bank" className={inputClass} aria-invalid={!!errors.upi} aria-describedby={errors.upi ? "ob-upi-error" : undefined} />
           </Field>
         </div>

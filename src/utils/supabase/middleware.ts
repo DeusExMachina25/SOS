@@ -6,6 +6,8 @@ const supabaseKey =
   process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ??
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
 
+export const hasSupabaseConfig = () => Boolean(supabaseUrl && supabaseKey);
+
 /**
  * Refreshes the Supabase auth session for a proxy (middleware) request and
  * returns the response (carrying refreshed Set-Cookie headers) plus the
