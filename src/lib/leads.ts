@@ -95,6 +95,21 @@ export function parseLead(body: Record<string, unknown>): LeadParse {
   return { ok: true, lead };
 }
 
+/** What the database says when a column doesn't exist: PostgREST's code, then Postgres's own. */
+export const isMissingColumn = (code: string | undefined) => code === "PGRST204" || code === "42703";
+
+/**
+ * A lead for a database without migration 0024, which only knows name, email,
+ * subject, message and source. The other answers go at the end of the message.
+ */
+export function basicLead({ full_name, email, subject, message, source, ...extra }: Lead) {
+  const answers = Object.entries(extra)
+    .filter(([, v]) => v)
+    .map(([k, v]) => `${k.replace(/_/g, " ")}: ${v === true ? "yes" : v}`);
+  const tail = answers.length ? `\n\n${answers.join("\n")}` : "";
+  return { full_name, email, subject, source, message: message.slice(0, 5000 - tail.length) + tail };
+}
+
 /**
  * A fixed-window limiter kept in memory. On a serverless host each warm
  * instance has its own memory, so this slows a single spammer down rather

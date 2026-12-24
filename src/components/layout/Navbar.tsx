@@ -5,15 +5,21 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import ModeToggle from "../ui/ModeToggle";
 import SosMark from "../shared/SosMark";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const NAV_ITEMS = [
   { path: "/", label: "Home", num: "001//" },
   { path: "/platter", label: "Platter", num: "002//" },
   { path: "/sketch", label: "Sketch", num: "003//" },
   { path: "/us", label: "Us", num: "004//" },
-  { path: "/login", label: "Login", num: "005//" },
 ];
+
+/**
+ * Whether this browser holds a sign-in cookie, to offer the dashboard instead
+ * of Login. Only a label: the server still checks who you are.
+ */
+const hasSession = () => /(^|;\s*)sb-[^=;]+-auth-token(\.\d+)?=/.test(document.cookie);
+const noUpdates = () => () => {};
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -21,6 +27,8 @@ export default function Navbar() {
   const [visible, setVisible] = useState(true);
   const [overImage, setOverImage] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
+  const signedIn = useSyncExternalStore(noUpdates, hasSession, () => false);
+  const items = [...NAV_ITEMS, signedIn ? { path: "/dashboard", label: "Dashboard", num: "005//" } : { path: "/login", label: "Login", num: "005//" }];
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -92,7 +100,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-8">
           <div className="hidden md:flex items-center gap-6">
-            {NAV_ITEMS.map((item) => (
+            {items.map((item) => (
               <Link
                 key={item.path}
                 href={item.path}
@@ -132,7 +140,7 @@ export default function Navbar() {
           className="md:hidden fixed inset-0 z-[999] flex flex-col justify-center bg-[var(--bg-base)] px-8"
         >
           <ul className="flex flex-col gap-2">
-            {NAV_ITEMS.map((item) => {
+            {items.map((item) => {
               const active = pathname === item.path;
               return (
                 <li key={item.path}>

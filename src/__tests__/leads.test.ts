@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { createRateLimiter, normalizePhone, parseLead } from "@/lib/leads";
+import { basicLead, createRateLimiter, isMissingColumn, normalizePhone, parseLead } from "@/lib/leads";
 import { buildAdminDigestEmail, buildLeadAlertEmail, whatsappLink } from "@/lib/email/adminEmails";
 
 const base = { source: "quote_check", full_name: " Ravi ", email: "ravi@example.com", phone: "+1 (415) 555-0100" };
@@ -97,5 +97,24 @@ describe("canRate", () => {
   it("refuses upcoming and cancelled sessions", () => {
     expect(canRate({ status: "scheduled", endsAt: "2026-12-19T11:00:00Z" }, now)).toBe(false);
     expect(canRate({ status: "cancelled", endsAt: "2026-12-01T09:00:00Z" }, now)).toBe(false);
+  });
+});
+
+describe("saving a lead before migration 0024", () => {
+  it("keeps every answer in the message, using only the original columns", () => {
+    const r = parseLead({ ...base, city: "Hyderabad", lives_abroad: "on", utm_source: "meta" });
+    if (r.ok !== true) throw new Error("expected a valid lead");
+    const row = basicLead(r.lead);
+    expect(Object.keys(row).sort()).toEqual(["email", "full_name", "message", "source", "subject"]);
+    expect(row.message).toContain("phone: +1 (415) 555-0100");
+    expect(row.message).toContain("city: Hyderabad");
+    expect(row.message).toContain("lives abroad: yes");
+    expect(basicLead({ ...r.lead, message: "x".repeat(5000) }).message.length).toBeLessThanOrEqual(5000);
+  });
+
+  it("only applies when a column is missing", () => {
+    expect(isMissingColumn("PGRST204")).toBe(true);
+    expect(isMissingColumn("42501")).toBe(false);
+    expect(isMissingColumn(undefined)).toBe(false);
   });
 });

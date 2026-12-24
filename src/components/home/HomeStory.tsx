@@ -213,6 +213,7 @@ export default function HomeStory() {
                 </li>
               ))}
             </ol>
+            <Link className="login sketch t-mono" href="/sketch">No drawings yet? Sketch your space &rarr;</Link>
           </div>
           <p className="think">Don&rsquo;t just think it...</p>
           <div className="side-r act">

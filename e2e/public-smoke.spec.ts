@@ -67,3 +67,21 @@ test("nothing public promises held payments", async ({ page }) => {
 test("a made-up article address is a 404", async ({ page }) => {
   expect((await page.goto("/editorial/not-a-real-article"))?.status()).toBe(404);
 });
+
+test("the home story and the menu lead to the sketch tool, and it draws", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: /Sketch your space/ }).focus();
+  await expect(page.locator(".side-r[data-on]", { hasText: "How a Session Works" })).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/sketch$/);
+  await expect(page.getByRole("img", { name: /Floorplan/ })).toBeVisible();
+});
+
+test("the menu offers the dashboard only to someone signed in", async ({ page, context }) => {
+  await page.goto("/sketch");
+  const nav = page.getByRole("navigation").first();
+  await expect(nav.getByRole("link", { name: "Login" })).toBeVisible();
+  await context.addCookies([{ name: "sb-test-auth-token", value: "x", url: page.url() }]);
+  await page.reload();
+  await expect(nav.getByRole("link", { name: "Dashboard" })).toBeVisible();
+});

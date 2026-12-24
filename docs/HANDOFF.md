@@ -34,6 +34,8 @@ Branch `feat/scroll-story-site` stacks on the pilot branch below (PR #14) and ad
 - Editorial articles system. The owner will supply the real articles; until then the three cards read "Coming soon" with no link.
 - Public pages stay up on a deployment that has no Supabase keys.
 - A share image (`src/app/opengraph-image.jpg`).
+- Sketch and the dashboard joined to the site: the home story's session beat links to `/sketch`, the dashboard rail and client Overview link to it, and the menu shows Dashboard instead of Login when a sign-in cookie is present (a label only; `src/proxy.ts` and RLS do the real checks).
+- Contact forms survive a database without migration 0024: the extra answers go into the message (`basicLead` in `src/lib/leads.ts`). Admin → Leads, feedback and booking emails still need 0023 and 0024.
 
 ### How the scroll stories work
 A tall `.stage` holds a `.pin` that sticks to the screen. `drive(stage, render)` in `src/components/story/engine.ts` calls

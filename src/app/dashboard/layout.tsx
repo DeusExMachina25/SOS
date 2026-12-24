@@ -22,7 +22,8 @@ import {
   ShieldCheck,
   Wallet,
   Receipt,
-  Inbox
+  Inbox,
+  PencilRuler
 } from "lucide-react";
 import { getMyExpertProfile, getMyProfile, setMyUpiId, setMyTimezone, setMyDisplayName } from "@/lib/data/queries";
 import { COMMON_TIME_ZONES, describeTimeZone, resolveTimeZone, viewerTimeZone } from "@/lib/data/slots";
@@ -246,6 +247,7 @@ export default function DashboardLayout({
         { name: "Vault", icon: FolderLock, path: `${basePath}/vault` },
         { name: "Messages", icon: MessageSquare, path: `${basePath}/chat`, badge: unreadTotal },
         { name: "Video Call", icon: Video, path: `/dashboard/video-call` },
+        { name: "Sketch", icon: PencilRuler, path: "/sketch" },
       ],
     },
     {

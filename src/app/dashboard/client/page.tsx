@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { CalendarClock, MessageSquare, FileText, Video, DraftingCompass } from "lucide-react";
+import Link from "next/link";
+import { CalendarClock, MessageSquare, FileText, Video, DraftingCompass, PencilRuler } from "lucide-react";
 import {
   getApprovedExperts,
   getMySessions,
@@ -213,7 +214,19 @@ export default function ClientDashboard() {
         </section>
 
         <section aria-labelledby="project-heading" className="flex flex-col gap-5">
-          <SectionHeading id="project-heading">Your project</SectionHeading>
+          <SectionHeading
+            id="project-heading"
+            action={
+              <Link
+                href="/sketch"
+                className="flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-base)] px-3 py-2 font-mono-sos text-[9px] tracking-[0.2em] text-[var(--text-primary)] transition-colors hover:border-[var(--color-primary)]"
+              >
+                <PencilRuler size={12} strokeWidth={1.75} /> Sketch a plan
+              </Link>
+            }
+          >
+            Your project
+          </SectionHeading>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <StatTile tone={1} label="Sessions" value={String(live.length)} delta={sessionsDelta} note={`${upcoming.length} upcoming`} href="/dashboard/client/sessions" />
             <StatTile tone={3} label="Due now" value={formatInr(dueTotal)} note={unpaidSessions.length ? `${unpaidSessions.length} awaiting payment` : "Nothing due"} href="/dashboard/client/sessions" />

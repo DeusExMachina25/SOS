@@ -75,8 +75,9 @@
 .story .home .act .t-display { text-transform: uppercase; font-size: clamp(34px, 4.6vw, 76px); }
 .story .home .act .t-display i { font-style: normal; display: inline-block; min-width: .72em; text-align: center; }
 .story .home .act .pill { margin: 38px 0 14px; }
-.story .home .act .login { min-height: 44px; display: inline-flex; align-items: center; color: var(--soft); }
-.story .home .act .login:hover { color: var(--ink); }
+.story .home .login { min-height: 44px; display: inline-flex; align-items: center; color: var(--soft); }
+.story .home .login:hover { color: var(--ink); }
+.story .home .sketch { margin-top: 26px; text-decoration: underline; text-underline-offset: 7px; }
 .story .home .act .after { color: var(--faint); }
 @media (max-width: 820px) {
   .story .side-l, .story .side-r { left: 20px; right: 20px; width: auto; top: 50%; bottom: 20px; justify-content: flex-start; }
@@ -88,6 +89,7 @@
   .story .steps { gap: 12px; margin-top: 20px; }
   .story .steps .t-editorial { font-size: 26px; margin-bottom: 6px; }
   .story .steps p { font-size: 13.5px; line-height: 1.42; }
+  .story .home .sketch { margin-top: 6px; font-size: 11px; letter-spacing: .06em; }
   .story .home .why { top: 41%; }
   .story .home .why p.body { font-size: 15.5px; }
   .story .home .act { top: 58%; }

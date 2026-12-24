@@ -1,7 +1,7 @@
 import { siteUrl } from "@/lib/siteUrl";
 import { NextRequest, NextResponse, after } from "next/server";
 import { createSupabaseServerClient } from "@/utils/supabase/server";
-import { createRateLimiter, parseLead } from "@/lib/leads";
+import { basicLead, createRateLimiter, isMissingColumn, parseLead } from "@/lib/leads";
 import { adminInbox, buildLeadAlertEmail } from "@/lib/email/adminEmails";
 import { sendEmail } from "@/lib/email/send";
 
@@ -36,7 +36,12 @@ export async function POST(request: NextRequest) {
   }
 
   const supabase = await createSupabaseServerClient();
-  const { error } = await supabase.from("inquiries").insert(parsed.lead);
+  let { error } = await supabase.from("inquiries").insert(parsed.lead);
+  if (error && isMissingColumn(error.code)) {
+    // The live database hasn't had migration 0024 yet. Keep the lead rather than lose it.
+    console.error("Run migration 0024 on this database: lead saved in the old shape.", error.message);
+    ({ error } = await supabase.from("inquiries").insert(basicLead(parsed.lead)));
+  }
   if (error) {
     console.error("Lead insert failed", error.message);
     return NextResponse.json({ error: "That didn't send." }, { status: 500 });
