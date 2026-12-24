@@ -119,30 +119,110 @@ export function followFocus(stage: HTMLElement, els: HTMLElement[], shares: read
   return () => stage.removeEventListener("focusin", onFocus);
 }
 
-/** Typefaces the logo letters cycle through. Loaded by StoryPage and the root layout. */
-const FACES = [
-  "'Bodoni Moda',serif", "Syne,sans-serif", "'Space Mono',monospace", "Anton,sans-serif", "'Abril Fatface',serif",
-  "'Playfair Display',serif", "Silkscreen,monospace", "Bungee,sans-serif", "'Special Elite',serif",
-  "Syncopate,sans-serif", "Unbounded,sans-serif", "Shrikhand,serif",
+/**
+ * Typefaces the morphing letters cycle through, each at a weight it really has
+ * (so the browser never fakes a bold). `italic` means the face has a true
+ * italic; `outline` marks the faces that look clean drawn as an outline (many
+ * others have overlapping strokes inside that would show);
+ * `fit` shrinks very wide faces so a logo letter stays inside its slot (measured
+ * by eye, so the widest of S and O stays inside about 0.86em).
+ * The first twelve are loaded by StoryPage and the root layout; the rest come
+ * from StoryPage's EXTRA_FONTS, cut down to the letters of SOS, ACT and ANGLE.
+ */
+type Face = { family: string; weight: number; italic?: boolean; outline?: boolean; fit?: number };
+export const FACES: readonly Face[] = [
+  { family: "'Bodoni Moda',serif", weight: 800, italic: true },
+  { family: "Syne,sans-serif", weight: 800, fit: 0.68 },
+  { family: "'Space Mono',monospace", weight: 700, outline: true },
+  { family: "Anton,sans-serif", weight: 400, outline: true },
+  { family: "'Abril Fatface',serif", weight: 400, outline: true },
+  { family: "'Playfair Display',serif", weight: 700, italic: true },
+  { family: "Silkscreen,monospace", weight: 700 },
+  { family: "Bungee,sans-serif", weight: 400 },
+  { family: "'Special Elite',serif", weight: 400 },
+  { family: "Syncopate,sans-serif", weight: 700, fit: 0.62, outline: true },
+  { family: "Unbounded,sans-serif", weight: 700, fit: 0.85 },
+  { family: "Shrikhand,serif", weight: 400 },
+  // Extra display faces (EXTRA_FONTS in StoryPage).
+  { family: "Fraunces,serif", weight: 900, italic: true },
+  { family: "'Instrument Serif',serif", weight: 400, italic: true },
+  { family: "'DM Serif Display',serif", weight: 400, italic: true, outline: true },
+  { family: "Monoton,sans-serif", weight: 400, fit: 0.92 },
+  { family: "'Rubik Mono One',sans-serif", weight: 400, outline: true },
+  { family: "'Major Mono Display',monospace", weight: 400 },
+  { family: "'Bebas Neue',sans-serif", weight: 400, outline: true },
+  { family: "'Bagel Fat One',sans-serif", weight: 400 },
+  { family: "'Big Shoulders Display',sans-serif", weight: 900 },
+  { family: "'Rampart One',sans-serif", weight: 400 },
 ];
 const TINTS = ["--ink", "--violet", "--clay", "--ink", "--pale"];
 export const pick = <T,>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)];
 
+/** A copy of `list` in random order. */
+export function shuffle<T>(list: readonly T[]): T[] {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+/** Puts a letter back to its plain look (no tilt, outline or italic). */
+export function unstyle(e: HTMLElement) {
+  e.style.transform = "";
+  e.style.fontStyle = "";
+  e.style.removeProperty("-webkit-text-stroke");
+}
+
+type MorphOptions = {
+  /** Return false to pause the morph (for example while the camera flies through a letter). */
+  live?: () => boolean;
+  /** Also tilt, nudge, italicise and outline letters at random. Only for letters that stand alone, like the logo. */
+  flair?: boolean;
+};
+
 /**
  * Changes the typeface and colour of each letter every `ms`. A letter is one
  * element, or a group of elements that must always match (the slices of ANGLE).
+ * Letters in one word never share a typeface, and no letter keeps the face it just had.
  */
-export function morph(letters: HTMLElement[][], ms: number, live: () => boolean = () => true) {
-  const go = () =>
-    letters.forEach((group) => {
-      const face = pick(FACES);
+export function morph(letters: HTMLElement[][], ms: number, { live = () => true, flair = false }: MorphOptions = {}) {
+  let last: Face[] = [];
+  const go = () => {
+    const deck = shuffle(FACES);
+    const faces = letters.map((_, i) => {
+      // Swap with a later card if this letter would keep its last face.
+      if (deck[i] === last[i]) {
+        const j = deck.findIndex((f, k) => k > i && f !== last[i]);
+        if (j > 0) [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      return deck[i];
+    });
+    last = faces;
+    letters.forEach((group, i) => {
+      const face = faces[i];
       const tint = `var(${pick(TINTS)})`;
+      const italic = flair && face.italic && Math.random() < 0.5;
+      const outline = flair && face.outline && Math.random() < 0.35;
+      const tilt = flair ? (Math.random() * 2 - 1) * 7 : 0;
+      const lift = flair ? (Math.random() * 2 - 1) * 4 : 0;
+      const size = (face.fit ?? 1) * (0.9 + Math.random() * 0.18);
       group.forEach((e) => {
-        e.style.fontFamily = face;
-        e.style.color = tint;
-        e.style.fontWeight = "700";
+        e.style.fontFamily = face.family;
+        e.style.fontWeight = String(face.weight);
+        if (!flair) {
+          e.style.color = tint;
+          return;
+        }
+        e.style.fontStyle = italic ? "italic" : "normal";
+        e.style.color = outline ? "transparent" : tint;
+        if (outline) e.style.setProperty("-webkit-text-stroke", `0.022em ${tint}`);
+        else e.style.removeProperty("-webkit-text-stroke");
+        e.style.transform = `translateY(${lift.toFixed(1)}%) rotate(${tilt.toFixed(1)}deg) scale(${size.toFixed(3)})`;
       });
     });
+  };
   go();
   if (isCalm()) return () => {};
   const id = setInterval(() => live() && !document.hidden && go(), ms);

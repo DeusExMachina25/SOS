@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { beatOf, captions, range } from "@/components/story/engine";
+import { describe, expect, it, vi } from "vitest";
+import { beatOf, captions, morph, range, unstyle } from "@/components/story/engine";
 import { platterMarkup, rgb } from "@/components/blocks/platter/platterDrawing";
 import { HOME_BEATS } from "@/config/homeStory";
 
@@ -47,5 +47,27 @@ describe("the platter drawing", () => {
       expect(svg.match(/class="slice"/g)).toHaveLength(3);
       expect(svg).not.toMatch(/NaN|undefined|Infinity/);
     }
+  });
+});
+
+describe("morphing logo letters", () => {
+  it("gives each letter its own typeface and a new one on every change", () => {
+    vi.useFakeTimers();
+    window.matchMedia = ((q: string) => ({ matches: false, media: q })) as unknown as typeof window.matchMedia;
+    const letters = [0, 1, 2].map(() => document.createElement("span"));
+    const stop = morph(letters.map((l) => [l]), 100, { flair: true });
+    let before = letters.map((l) => l.style.fontFamily);
+    for (let n = 0; n < 50; n++) {
+      const now = letters.map((l) => l.style.fontFamily);
+      expect(new Set(now).size).toBe(3);
+      if (n) now.forEach((f, i) => expect(f).not.toBe(before[i]));
+      expect(letters.every((l) => l.style.transform.includes("rotate"))).toBe(true);
+      before = now;
+      vi.advanceTimersByTime(100);
+    }
+    stop();
+    unstyle(letters[0]);
+    expect(letters[0].style.transform).toBe("");
+    vi.useRealTimers();
   });
 });
