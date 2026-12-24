@@ -4,6 +4,7 @@ Newest first. One line per merged change. Add an entry with every PR.
 
 | Date | PR | Change |
 |---|---|---|
+| 2026-12-24 | (this PR) | SOS logo on the home opening cycles through 22 typefaces instead of 12 (ten new display faces, loaded as a few-kilobyte subset), each at its real weight, with random tilt, italics and outlines; no two letters share a face and none repeats its last; very wide faces shrink to fit |
 | 2026-12-24 | feat/scroll-story-site | Home, Us and The Platter rebuilt as scroll stories (shared engine in `src/components/story`); payment is direct UPI only, with the held-payment route switched off and every page and legal text updated; articles published from `src/config/articles.ts`; share image; public pages survive missing Supabase keys; sketch tool and dashboard linked from the home story, menu and each other; contact forms keep working before migration 0024; old animation components, their styles and `@gsap/react` removed |
 | 2026-12-19 | (this PR) | Homeowner pilot (Quote Check at ₹2,499, owner's pick): `/quote-check` ad landing page with utm tracking, server-side lead route with rate limit and admin alerts, daily admin digest, Admin → Leads, post-session feedback, migration 0024, DPDP grievance lines, lighter font loading, public smoke test, pilot setup and ad launch docs. Includes #10 to #13 |
 | 2026-11-23 | (this PR) | Add `docs/HANDOFF.md` and this changelog; README migration range no longer hard-coded |

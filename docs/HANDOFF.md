@@ -45,6 +45,10 @@ scroll. `beatOf` splits `p` into beats; `captions` shows one caption at a time. 
 - Every effect returns its clean-up. Captions stay in the page for screen readers; tabbing to a hidden link scrolls to it.
 - Reduced motion gets cuts and fades instead of flights and spins. Check it after any change.
 - Styles live under `.story` in `story.css`. The narrow layout starts at 820px, the same number as `NARROW` in the engine.
+- The morphing letters (the SOS logo, ACT, ANGLE) pick from `FACES` in `engine.ts`: 22 typefaces, each with the weight it
+  really has. The ten newer ones load from `EXTRA_FONTS` in `StoryPage.tsx`, cut to the letters S O A C T N G L E, so a new
+  morphing word needs its letters added to that `text=` list. The logo also tilts, italicises and outlines letters
+  (`flair`). A very wide face gets a `fit` below 1 so it doesn't touch its neighbour; check new faces on a phone.
 
 **Adding a field to the platter:** add it to `experts/fields.ts` (with a colour token in `story.css`), draw its model in
 `platter/platterDrawing.ts`, make `.serve` about 140svh taller, and give its experts that `field` in `expertsData.ts`. An

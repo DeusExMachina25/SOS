@@ -7,7 +7,7 @@ import HomeDrawing, { ZIGZAG } from "./HomeDrawing";
 import { BOOKING_STEPS } from "@/config/bookingSteps";
 import { HOME_BEATS } from "@/config/homeStory";
 import {
-  NARROW, all, beatOf, captions, clamp, drive, ease, followFocus, isCalm, lerp, morph, moveHud, range, smooth, trackPointer,
+  NARROW, all, beatOf, captions, clamp, drive, ease, followFocus, isCalm, lerp, morph, moveHud, range, smooth, trackPointer, unstyle,
 } from "@/components/story/engine";
 
 const SHARES = Object.values(HOME_BEATS);
@@ -66,7 +66,7 @@ function play(stage: HTMLElement) {
   let flying = false;
   let turn = 0, spin = 0, lastY = window.scrollY;
 
-  const stopLogo = morph(letters.map((l) => [l]), 340, () => !flying);
+  const stopLogo = morph(letters.map((l) => [l]), 340, { live: () => !flying, flair: true });
   const stopAct = morph(all(stage, ".act h2 i").map((l) => [l]), 420);
   const stopFocus = followFocus(stage, says, SHARES);
 
@@ -80,7 +80,10 @@ function play(stage: HTMLElement) {
     const f = i === LOGO ? t : 1;
     flying = f > 0.02;
     if (flying) {
+      // The O goes plain and upright so the camera flies straight through its middle.
+      unstyle(letters[1]);
       letters[1].style.fontFamily = "Syne,sans-serif";
+      letters[1].style.fontWeight = "800";
       letters[1].style.color = "var(--violet)";
     }
     big.style.visibility = i > LOGO ? "hidden" : "visible";
