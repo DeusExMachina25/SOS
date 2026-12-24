@@ -42,6 +42,13 @@ function shots(W: number, H: number): Shot[] {
   ];
 }
 
+/** Where the expert's needle rests until you ask, in degrees from north. */
+const STEADY = 26;
+/** Shortest turn from angle b to angle a, -180 to 180. */
+const apart = (a: number, b: number) => ((((a - b) % 360) + 540) % 360) - 180;
+/** A point on the dial, `deg` clockwise from north. */
+const onDial = (r: number, deg: number) => [r * Math.sin((deg * Math.PI) / 180), -r * Math.cos((deg * Math.PI) / 180)];
+
 /** Draws a set of lines one after another as t goes 0 to 1. */
 function ink(lines: SVGPathElement[], t: number) {
   lines.forEach((e, i) => {
@@ -55,8 +62,10 @@ function ink(lines: SVGPathElement[], t: number) {
 function play(stage: HTMLElement) {
   const calm = isCalm();
   const part = <T extends SVGElement = SVGElement>(name: string) => stage.querySelector<T>(`[data-part="${name}"]`)!;
-  const svg = part("svg"), compass = part("compass"), base = part("base"), wall = part("wall"), top = part("top"), rose = part("rose"), shade = part("shade");
-  const needle = part("needle"), needleTurn = part("needle-turn"), plan = part("plan"), note = part("note"), nine = part("nine"), box = part("box"), pen = part("pen");
+  const svg = part("svg"), compass = part("compass"), base = part("base"), wall = part("wall"), top = part("top"), fine = part("fine"), shade = part("shade");
+  const gap = part("gap"), gapFill = part("gap-fill"), gapEdge = part("gap-edge"), needles = part("needles");
+  const yours = part("yours"), ours = part("ours"), yoursTag = part("yours-tag"), oursTag = part("ours-tag");
+  const plan = part("plan"), note = part("note"), nine = part("nine"), box = part("box"), pen = part("pen");
   const [outer, inner, loopMark, leader] = ["a", "b", "c", "d"].map((g) => all<SVGPathElement>(stage, `[data-g="${g}"]`));
   const rooms = all<SVGElement>(stage, "[data-room]"), dots = all<SVGElement>(stage, "[data-dot]"), zig = all<SVGElement>(stage, "[data-zig]");
   const says = all(stage, ".say > *"), steps = all(stage, ".steps li");
@@ -64,7 +73,7 @@ function play(stage: HTMLElement) {
 
   const { point, stop: stopPointer } = trackPointer();
   let flying = false;
-  let turn = 0, spin = 0, lastY = window.scrollY;
+  let mine = -34, theirs = STEADY, spin = 0, lastY = window.scrollY;
 
   const stopLogo = morph(letters.map((l) => [l]), 340, () => !flying);
   const stopAct = morph(all(stage, ".act h2 i").map((l) => [l]), 420);
@@ -103,26 +112,48 @@ function play(stage: HTMLElement) {
       const cos = Math.cos((tilt * Math.PI) / 180), sin = Math.sin((tilt * Math.PI) / 180);
       compass.style.opacity = String(show);
 
-      // The needle spins with your scroll, looks for the pointer when you stop, and finds north once you ask for help.
+      // Yours spins with your scroll and chases the pointer. Ours holds steady. As you read why, the gap closes and both find north.
       spin = spin * (1 - step(0.1)) + (window.scrollY - lastY) * 0.045;
       lastY = window.scrollY;
-      const aim =
-        i === ART ? (time - point.t < 4000 ? (Math.atan2(point.x - cx, cy - point.y) * 180) / Math.PI : Math.sin(time / 1900) * 38)
-        : i === CLOSE ? 190 + Math.sin(time / 420) * 4
-        : 0;
-      const d = ((((aim - turn) % 360) + 540) % 360) - 180;
-      turn += d * step(0.065) + (i < WHY ? spin : spin * 0.2);
-      if (calm) turn = i === WHY ? 0 : -38;
+      const asked = i === WHY ? smooth(range(t, 0.36, 0.64)) : i > WHY ? 1 : 0; // 0 apart, 1 agreed
+      const loose = time - point.t < 4000 ? (Math.atan2(point.x - cx, cy - point.y) * 180) / Math.PI : -34 + Math.sin(time / 1900) * 20;
+      const mineAim = i < WHY ? loose : -48 * (1 - asked), theirsAim = STEADY * (1 - asked) + (calm ? 0 : Math.sin(time / 1300));
+      if (calm) [mine, theirs] = [i < WHY ? -34 : mineAim, theirsAim];
+      else {
+        mine += apart(mineAim, mine) * step(i < WHY ? 0.065 : 0.16) + (i < WHY ? spin : 0);
+        theirs += apart(theirsAim, theirs) * step(0.16);
+      }
 
-      const centre = String(i === CLOSE ? 1 - range(t, 0, 0.2) : i === WHY ? range(t, 0.12, 0.35) : 1);
-      rose.style.opacity = needleTurn.style.opacity = shade.style.opacity = centre;
+      const between = apart(mine, theirs);
+      const [x0, y0] = onDial(78, theirs), [x1, y1] = onDial(78, theirs + between);
+      const arc = `M${x0} ${y0}A78 78 0 0 ${between > 0 ? 1 : 0} ${x1} ${y1}`;
+      gapEdge.setAttribute("d", arc);
+      gapFill.setAttribute("d", `${arc}L0 0Z`);
+      // Each name sits on the outer side of its needle, and both go once the needles agree.
+      const side = between > 0 ? 1 : -1;
+      const names = String(range(Math.abs(between), 14, 30));
+      ([[yoursTag, mine + 22 * side], [oursTag, theirs - 22 * side]] as const).forEach(([tag, angle]) => {
+        const [x, y] = onDial(44, angle);
+        tag.setAttribute("x", String(x));
+        tag.setAttribute("y", String(y + 2));
+        tag.style.opacity = names;
+      });
+
+      const centre = i === CLOSE ? 1 - range(t, 0, 0.2) : i === WHY ? range(t, 0.12, 0.35) : 1;
+      gap.style.opacity = needles.style.opacity = shade.style.opacity = String(centre);
+      fine.style.opacity = String(i < CLOSE ? 0 : 1 - centre);
       top.setAttribute("transform", `scale(1 ${cos})`);
       base.style.display = sin > 0.01 ? "" : "none";
       base.setAttribute("transform", `translate(0 ${14 * sin}) scale(1 ${cos})`);
       wall.setAttribute("d", sin > 0.01 ? `M-100 0V${14 * sin}A100 ${100 * cos} 0 0 0 100 ${14 * sin}V0Z` : "");
-      needle.setAttribute("transform", `translate(0 ${-26 * sin}) scale(1 ${cos})`);
-      needleTurn.setAttribute("transform", `rotate(${turn})`);
-      shade.setAttribute("transform", `rotate(${turn})`);
+      needles.setAttribute("transform", `translate(0 ${-26 * sin}) scale(1 ${cos})`);
+      // As they agree, your dashed outline opens up and our solid needle fills it.
+      const agree = asked * (1 - range(Math.abs(between), 2, 24));
+      const half = lerp(4.6, 10.5, agree);
+      yours.setAttribute("d", `M0 ${-lerp(78, 95, agree)}L${half} 0L0 ${lerp(34, 51, agree)}L${-half} 0Z`);
+      yours.setAttribute("transform", `rotate(${mine})`);
+      ours.setAttribute("transform", `rotate(${theirs})`);
+      shade.setAttribute("transform", `rotate(${theirs})`);
     }
 
     // Floor plan: drawn as you read Choose, Brief, Meet.
