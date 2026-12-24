@@ -1,14 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/utils/supabase/server";
 import { createSupabaseAdminClient } from "@/utils/supabase/admin";
+import { PAYMENTS } from "@/config/payments";
 import { createRazorpayOrder, razorpayKeys } from "@/lib/payments/razorpay";
 
 export const dynamic = "force-dynamic";
 
-/** Creates (or reuses) a Razorpay order for the caller's own unpaid session. */
+/** Creates (or reuses) a Razorpay order for the caller's own unpaid session. Off while clients pay experts directly (src/config/payments.ts). */
 export async function POST(request: NextRequest) {
   const keys = razorpayKeys();
-  if (!keys) {
+  if (!PAYMENTS.onlineCheckout || !keys) {
     return NextResponse.json(
       { error: "Online payments are not available right now" },
       { status: 503 }

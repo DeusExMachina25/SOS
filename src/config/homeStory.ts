@@ -1,27 +1,19 @@
 /**
- * THE ORDER OF THE HOME PAGE SCROLL STORY.
+ * HOW LONG EACH PART OF THE HOME STORY STAYS ON SCREEN.
  *
- * The opening (H1, the SOS logo flying through the camera) always plays
- * first. The beats below follow it, top to bottom, as you scroll.
+ * The home page is one drawing that changes as you scroll: the logo opens onto
+ * a compass, the compass becomes a floor plan, the plan becomes the nine-dot
+ * puzzle. Each part grows out of the one before, so the order is fixed.
  *
- *   - Reorder: move a line up or down.
- *   - Remove a beat: delete its line (it stays in the code).
- *
- * Copy alternates left and right on a laptop and sits under the picture on a
- * phone. Beats that share a picture (the compass, the floorplan, the nine-dot
- * puzzle) keep it on screen while they play one after another.
- * What each beat says and shows: src/components/home/homeBeats.tsx.
- *
- * Not playing right now (add a line back to restore):
- *   "H6", // "Grounded in Trust" + floorplan sketch
+ * A bigger number means more scrolling before the next part arrives.
+ * The words are in src/components/home/HomeStory.tsx.
  */
-import type { HomeBeatId } from "@/components/home/homeBeats";
-
-export const HOME_STORY: HomeBeatId[] = [
-  "H2", // "The Art of Second Opinions" + compass
-  "H3", // "Too Close to the Canvas" + compass
-  "H4", // "Why a Second Opinion" + compass (tilts into 3D)
-  "H5", // "How a Session Works" + booking steps + floorplan sketch
-  "H7", // "Don't just think it..." + nine-dot puzzle
-  "H8", // "We prefer to ACT outside the box" + Find Your Expert
-];
+export const HOME_BEATS = {
+  logo: 1.15, // SOS, then the camera flies through the O
+  art: 1.25, // The Art of Second Opinions
+  close: 1.6, // Too Close to the Canvas
+  why: 1.5, // Why a Second Opinion
+  session: 2.5, // How a Session Works
+  think: 1.7, // Don't just think it...
+  act: 1.1, // We Prefer to ACT Outside the Box
+} as const;

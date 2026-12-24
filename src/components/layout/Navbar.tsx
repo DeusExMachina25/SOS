@@ -5,46 +5,47 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import ModeToggle from "../ui/ModeToggle";
 import SosMark from "../shared/SosMark";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 const NAV_ITEMS = [
   { path: "/", label: "Home", num: "001//" },
   { path: "/platter", label: "Platter", num: "002//" },
   { path: "/sketch", label: "Sketch", num: "003//" },
   { path: "/us", label: "Us", num: "004//" },
-  { path: "/login", label: "Login", num: "005//" },
 ];
+
+/**
+ * Whether this browser holds a sign-in cookie, to offer the dashboard instead
+ * of Login. Only a label: the server still checks who you are.
+ */
+const hasSession = () => /(^|;\s*)sb-[^=;]+-auth-token(\.\d+)?=/.test(document.cookie);
+const noUpdates = () => () => {};
 
 export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [visible, setVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const [overImage, setOverImage] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
+  const signedIn = useSyncExternalStore(noUpdates, hasSession, () => false);
+  const items = [...NAV_ITEMS, signedIn ? { path: "/dashboard", label: "Dashboard", num: "005//" } : { path: "/login", label: "Login", num: "005//" }];
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    let last = window.scrollY;
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      if (currentScrollY <= 50) {
-        setVisible(true);
-      } else if (currentScrollY > lastScrollY) {
-        // Scrolling down
-        setVisible(false);
-      } else {
-        // Scrolling up
-        setVisible(true);
-      }
-
-      setLastScrollY(currentScrollY);
-      setScrolled(currentScrollY > 50);
+      const y = window.scrollY;
+      setScrolled(y > 50);
+      setOverImage(y < window.innerHeight * 0.6);
+      // Hides as you scroll down and returns as you scroll up. Tiny movements don't count.
+      if (y > 50 && Math.abs(y - last) < 6) return;
+      setVisible(y <= 50 || y < last);
+      last = y;
     };
-
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+  }, []);
 
   // While the mobile menu is open: lock page scroll, close on Escape, and
   // close if the viewport grows past the breakpoint where the menu is hidden.
@@ -76,6 +77,8 @@ export default function Navbar() {
   return (
     <>
       <nav
+        // The top of the Us page is a dark photo in both themes, so the bar keeps its light colours there.
+        data-over-image={pathname === "/us" && overImage && !menuOpen ? "" : undefined}
         className={`sos-nav ${scrolled ? "py-3 scrolled" : "py-5"}`}
         style={{
           transition:
@@ -97,7 +100,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-8">
           <div className="hidden md:flex items-center gap-6">
-            {NAV_ITEMS.map((item) => (
+            {items.map((item) => (
               <Link
                 key={item.path}
                 href={item.path}
@@ -137,7 +140,7 @@ export default function Navbar() {
           className="md:hidden fixed inset-0 z-[999] flex flex-col justify-center bg-[var(--bg-base)] px-8"
         >
           <ul className="flex flex-col gap-2">
-            {NAV_ITEMS.map((item) => {
+            {items.map((item) => {
               const active = pathname === item.path;
               return (
                 <li key={item.path}>

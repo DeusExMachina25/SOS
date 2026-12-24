@@ -4,6 +4,9 @@ import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 import SiteFooter from "./SiteFooter";
 
+/** The scroll stories fill the screen from the very top, so the navbar floats over them. */
+const isStory = (path: string) => ["/", "/us", "/platter"].includes(path) || path.startsWith("/editorial/");
+
 /**
  * Chooses the chrome for the current route.
  *
@@ -26,7 +29,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   return (
     <>
       <Navbar />
-      <main id="main" className="flex-1 mt-20 md:mt-24">
+      <main id="main" className={isStory(pathname ?? "") ? "flex-1" : "flex-1 mt-20 md:mt-24"}>
         {children}
       </main>
       <SiteFooter />

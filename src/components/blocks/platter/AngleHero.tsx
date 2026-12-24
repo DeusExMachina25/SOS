@@ -1,66 +1,73 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import Reveal from "../shared/Reveal";
+import { useEffect, useRef } from "react";
+import Hud from "@/components/story/Hud";
+import { NARROW, all, drive, isCalm, lerp, morph, moveHud, range, smooth } from "@/components/story/engine";
 
-const ANGLE_FONTS = ["font-futuristic", "font-editorial", "font-display", "font-inter", "font-mono-sos"];
+const WORD = [..."ANGLE"];
+/** Each letter is cut into three bands (top and bottom trim, in %), each at its own depth. */
+const BANDS = [[-20, 59.6], [40, 37.6], [62, -20]];
+const DEPTHS = [[0.5, -0.7, 0.15], [-0.35, 0.62, -0.8], [0.8, -0.1, -0.55], [-0.7, 0.4, 0.72], [0.2, -0.5, 0.6]];
 
-const ANGLE_COLORS = [
-  "text-[var(--color-primary)]",
-  "text-[var(--color-orange)]",
-  "text-[var(--color-green)]",
-  "text-[var(--text-primary)]",
-  "text-[var(--color-secondary)]",
-];
+function play(stage: HTMLElement) {
+  const calm = isCalm();
+  const scene = stage.querySelector<HTMLElement>(".scene")!, word = stage.querySelector<HTMLElement>(".word")!, rings = stage.querySelector<HTMLElement>(".rings")!, ring = all(rings, "i");
+  const slices = all(word, ":scope > div").map((el) => ({ el, z: Number(el.dataset.z) }));
+  // The three bands of a letter always share a typeface, so the letter closes up.
+  const stopMorph = morph(WORD.map((_, i) => all(word, `.bit[data-letter="${i}"]`)), 1100);
 
-/** P1: "Approaching projects from a different ANGLE", with the spinning tile and four circles. */
+  const stopDrive = drive(stage, ({ p, W, H }) => {
+    moveHud(stage, p, H);
+    const k = calm ? 1 : smooth(range(p, 0.02, 0.74));
+    const eye = Math.max(900, W * 1.5);
+    const origin = `50% ${W <= NARROW ? 54 : 58.5}%`;
+    scene.style.perspective = `${eye}px`;
+    scene.style.perspectiveOrigin = word.style.transformOrigin = origin;
+    word.style.transform = `rotateX(${lerp(24, 0, k)}deg) rotateY(${lerp(-152, 0, k)}deg)`;
+    // Scaled so that, seen straight on, every slice is the same size whatever its depth.
+    slices.forEach(({ el, z }) => {
+      const depth = z * W * 0.3;
+      el.style.transformOrigin = origin;
+      el.style.transform = `translateZ(${depth}px) scale(${(eye - depth) / eye})`;
+    });
+    const out = (1 - k) * 40;
+    ring.forEach((e, j) => (e.style.transform = `translate(${j % 2 ? out : -out}px,${j < 2 ? -out : out}px)`));
+    rings.style.transform = `rotate(${k * 180}deg)`;
+  });
+  return () => {
+    stopMorph();
+    stopDrive();
+  };
+}
+
+/** P1: scattered slices that only read as ANGLE from one point of view. */
 export default function AngleHero() {
-  const [letterStyles, setLetterStyles] = useState<{ font: string; color: string }[]>(
-    Array(5).fill({ font: ANGLE_FONTS[0], color: ANGLE_COLORS[0] })
-  );
-
-  // Each letter of ANGLE swaps font and colour every 0.8s
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setLetterStyles(
-        Array(5)
-          .fill(null)
-          .map(() => ({
-            font: ANGLE_FONTS[Math.floor(Math.random() * ANGLE_FONTS.length)],
-            color: ANGLE_COLORS[Math.floor(Math.random() * ANGLE_COLORS.length)],
-          }))
-      );
-    }, 800);
-    return () => clearInterval(interval);
-  }, []);
-
+  const stage = useRef<HTMLElement>(null);
+  useEffect(() => (stage.current ? play(stage.current) : undefined), []);
   return (
-    <Reveal className="relative w-full overflow-hidden border-b border-[var(--border)] py-[15vh] md:py-[20vh] px-4 flex flex-col items-center justify-center">
-      <div className="absolute top-[10%] left-[5%] md:left-[15%] opacity-30 pointer-events-none w-48 h-48 bg-[var(--bg-surface-2)] rounded-sm transform rotate-12 backdrop-blur-3xl border border-[var(--border-strong)] animate-[spin_60s_linear_infinite]"></div>
-      <div className="absolute bottom-[20%] right-[5%] md:right-[15%] opacity-20 pointer-events-none w-64 h-32 bg-[var(--bg-surface)] rounded-sm transform -rotate-6 backdrop-blur-3xl border border-[var(--border)] animate-[pulse_10s_ease-in-out_infinite]"></div>
-
-      <div className="relative w-24 h-24 mt-[10vh] z-10 flex items-center justify-center hover:rotate-90 hover:scale-110 transition-all duration-700 cursor-default">
-        <div className="absolute top-0 left-0 w-16 h-16 bg-transparent border border-[var(--text-muted)] rounded-full"></div>
-        <div className="absolute top-0 right-0 w-16 h-16 bg-transparent border border-[var(--text-primary)] rounded-full animate-[pulse_4s_ease-in-out_infinite]"></div>
-        <div className="absolute bottom-0 left-0 w-16 h-16 bg-transparent border border-[var(--text-primary)] rounded-full animate-[pulse_4s_ease-in-out_infinite_2s]"></div>
-        <div className="absolute bottom-0 right-0 w-16 h-16 bg-transparent border border-[var(--text-muted)] rounded-full"></div>
-      </div>
-
-      <div className="text-center z-10 flex flex-col items-center max-w-6xl mx-auto mt-[80vh] mb-[20vh]">
-        <div className="font-editorial text-[7vw] md:text-7xl leading-[1.1] text-[var(--text-primary)] tracking-tight drop-shadow-2xl">
-          APPROACHING PROJECTS FROM
+    <section ref={stage} className="stage angle">
+      <div className="pin glow">
+        <Hud />
+        <h1 className="t-editorial">
+          Approaching projects from<br /> a different <span className="sr-only">angle</span>
+        </h1>
+        <div className="scene draw" aria-hidden="true">
+          <div className="word">
+            {WORD.flatMap((_, i) =>
+              BANDS.map(([top, bottom], b) => (
+                <div key={`${i}-${b}`} data-z={DEPTHS[i][b]}>
+                  {WORD.map((c, j) => (
+                    <span key={j} data-letter={j} className={j === i ? "bit" : undefined} style={j === i ? { clipPath: `inset(${top}% -20% ${bottom}% -20%)` } : undefined}>
+                      {c}
+                    </span>
+                  ))}
+                </div>
+              ))
+            )}
+          </div>
         </div>
-        <div className="font-editorial text-[7vw] md:text-7xl leading-[1.1] text-[var(--text-primary)] tracking-tight drop-shadow-2xl flex flex-wrap items-center justify-center gap-4 mt-6">
-          A DIFFERENT
-          <span className="font-bold inline-flex transform rotate-[-4deg] scale-x-[-1] origin-center -translate-y-2 drop-shadow-[0_0_15px_rgba(179,136,255,0.5)] animate-[pulse_3s_ease-in-out_infinite] hover:scale-110 hover:rotate-[4deg] transition-all duration-500 cursor-default">
-            {"ANGLE".split("").map((letter, i) => (
-              <span key={i} className={`${letterStyles[i]?.font} ${letterStyles[i]?.color} transition-all duration-300`}>
-                {letter}
-              </span>
-            ))}
-          </span>
-        </div>
+        <div className="rings" aria-hidden="true"><i /><i /><i /><i /></div>
       </div>
-    </Reveal>
+    </section>
   );
 }

@@ -28,7 +28,9 @@ export default function Preloader() {
       /* storage blocked: just play the intro */
     }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (seen || reduced) {
+    // People arriving from an ad go straight to the offer, without the intro.
+    const landing = window.location.pathname.startsWith("/quote-check");
+    if (seen || reduced || landing) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time decision on mount
       setLoading(false);
       return;

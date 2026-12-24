@@ -2,9 +2,10 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { NextRequest, NextResponse } from "next/server";
 
-const session = vi.hoisted(() => ({ current: { user: null as { id: string } | null, role: null as string | null } }));
+const session = vi.hoisted(() => ({ configured: true, current: { user: null as { id: string } | null, role: null as string | null } }));
 
 vi.mock("@/utils/supabase/middleware", () => ({
+  hasSupabaseConfig: () => session.configured,
   updateSession: async () => ({
     response: NextResponse.next(),
     user: session.current.user,
@@ -73,5 +74,16 @@ describe("route guard: /dashboard/admin", () => {
   it("leaves admins free to open the other dashboards", async () => {
     expect((await visit("/dashboard/client", { role: "admin" })).redirected).toBe(false);
     expect((await visit("/dashboard/expert", { role: "admin" })).redirected).toBe(false);
+  });
+});
+
+describe("without Supabase keys", () => {
+  it("still serves the public pages, and sends the dashboard to sign-in", async () => {
+    session.configured = false;
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    expect((await visit("/platter", "anonymous")).redirected).toBe(false);
+    expect(await visit("/dashboard/client", "anonymous")).toEqual({ redirected: true, to: "/login" });
+    session.configured = true;
+    vi.restoreAllMocks();
   });
 });

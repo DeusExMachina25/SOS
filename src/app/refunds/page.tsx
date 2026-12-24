@@ -29,17 +29,17 @@ export default function RefundsPage() {
 
       <Section title="If something goes wrong">
         <p>
-          If a technical failure on our side prevents the session from taking place, we will refund you
-          in full or rebook you. If the session took place but you were not satisfied, write to us
+          If a technical failure on our side prevents the session from taking place, you receive a
+          full refund or can rebook at no cost. If the session took place but you were not satisfied, write to us
           within 7 days with the session date and what went wrong; we review each case individually.
         </p>
       </Section>
 
       <Section title="How refunds are paid">
         <p>
-          Approved refunds on online payments return to the original payment method within 5&ndash;7
-          working days of approval, depending on your bank. For payments made directly to an expert by
-          UPI, the expert refunds you directly and we will help if there is a dispute.
+          You pay your expert directly by UPI, so refunds come from them, also by UPI, within 7 working
+          days of approval. Our terms require every expert to pay the refunds due under this policy. If one you are owed
+          doesn&rsquo;t arrive, write to us and we will take it up with the expert.
         </p>
       </Section>
 

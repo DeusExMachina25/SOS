@@ -339,5 +339,52 @@ try {
   await db.exec(`reset role`);
 }
 
+// --- Email log: only the server reads or writes it ----------------------------
+await expectFail("client reads the email log", C, `select * from public.email_log`);
+await expectFail("client marks an email as sent", C, `insert into public.email_log (session_id, kind) values ('${s3}','session_reminder')`);
+await db.exec(`set role service_role`);
+const claim1 = await db.query(`insert into public.email_log (session_id, kind) values ('${s3}','booking_paid') on conflict do nothing returning session_id`);
+const claim2 = await db.query(`insert into public.email_log (session_id, kind) values ('${s3}','booking_paid') on conflict do nothing returning session_id`);
+await db.exec(`reset role`);
+if (claim1.rows.length !== 1 || claim2.rows.length !== 0) { console.log("FAIL: an email could be claimed twice"); failures++; } else console.log("allowed   : server claims an email once; a second claim finds it taken");
+
+
+// --- Leads: anyone submits, nobody but admins reads or works them ---------------
+await expectOk("visitor submits a quote-check lead", C2,
+  `insert into public.inquiries (full_name, email, message, source, phone, city, utm_source) values ('Lead','l@x.com','Check my quote','quote_check','+91 90000 00000','Pune','instagram')`);
+await expectFail("visitor pre-marks a lead as booked", C2,
+  `insert into public.inquiries (full_name, email, message, source, status) values ('Lead','l@x.com','x','quote_check','booked')`);
+await expectFail("visitor files a lead under an unknown source", C2,
+  `insert into public.inquiries (full_name, email, message, source) values ('Lead','l@x.com','x','spam')`);
+const leadsSeen = (await as(C2, `select count(*)::int n from public.inquiries`)).rows[0].n;
+if (leadsSeen !== 0) { console.log("VULNERABLE: a non-admin reads leads"); failures++; } else console.log("blocked   : a non-admin reads leads");
+await as(C2, `update public.inquiries set status='closed'`).catch(() => {});
+const stillNew = (await db.query(`select count(*)::int n from public.inquiries where status='new'`)).rows[0].n;
+if (stillNew < 1) { console.log("VULNERABLE: a non-admin changed a lead"); failures++; } else console.log("blocked   : a non-admin changes a lead (rows unchanged)");
+await expectOk("admin marks a lead contacted", A, `update public.inquiries set status='contacted', admin_note='Called' where source='quote_check'`);
+await expectFail("admin sets an unknown lead status", A, `update public.inquiries set status='maybe' where source='quote_check'`);
+
+// --- Session feedback: the client, once, after the session -----------------------
+await expectFail("stranger leaves feedback on someone else's session", C2,
+  `insert into public.session_feedback (session_id, client_id, rating) values ('${sid}','${C2}',1)`);
+await expectFail("client leaves feedback in someone else's name", C,
+  `insert into public.session_feedback (session_id, client_id, rating) values ('${sid}','${C2}',5)`);
+await expectFail("client rates 9 out of 5", C,
+  `insert into public.session_feedback (session_id, client_id, rating) values ('${sid}','${C}',9)`);
+await expectOk("client rates a completed session", C,
+  `insert into public.session_feedback (session_id, client_id, rating, comment, may_quote) values ('${sid}','${C}',5,'Saved us lakhs',true)`);
+await expectFail("client rates the same session twice", C,
+  `insert into public.session_feedback (session_id, client_id, rating) values ('${sid}','${C}',1)`);
+await as(C, `update public.session_feedback set rating=1 where session_id='${sid}'`).catch(() => {});
+if ((await db.query(`select rating from public.session_feedback where session_id='${sid}'`)).rows[0].rating !== 5) { console.log("VULNERABLE: feedback edited after the fact"); failures++; } else console.log("blocked   : client edits feedback after sending it");
+const fbExpert = (await as(E, `select count(*)::int n from public.session_feedback`)).rows[0].n;
+const fbStranger = (await as(C2, `select count(*)::int n from public.session_feedback`)).rows[0].n;
+if (fbExpert !== 1 || fbStranger !== 0) { console.log("FAIL: feedback visibility wrong", fbExpert, fbStranger); failures++; } else console.log("allowed   : the expert reads feedback on their session; a stranger sees none");
+const fut3 = new Date(Date.now() + 86400e3 * 47 + 7 * 3600e3).toISOString();
+const fut4 = new Date(Date.now() + 86400e3 * 47 + 8 * 3600e3).toISOString();
+const upcoming = await db.query(`insert into public.sessions (client_id, expert_id, title, starts_at, ends_at) values ('${C}','${E}','Later','${fut3}','${fut4}') returning id`);
+await expectFail("client rates a session that hasn't happened", C,
+  `insert into public.session_feedback (session_id, client_id, rating) values ('${upcoming.rows[0].id}','${C}',5)`);
+
 console.log(failures ? `\n${failures} PROBLEM(S)` : "\nALL CHECKS PASSED");
 process.exit(failures ? 1 : 0);

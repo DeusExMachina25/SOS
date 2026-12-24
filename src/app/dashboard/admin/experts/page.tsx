@@ -205,7 +205,7 @@ export default function AdminExpertsPage() {
                 )}
 
                 {e.status === "profile_submitted" && missing.length > 0 && (
-                  <p className="font-inter text-[11px] text-[var(--color-orange)]">Missing: {missing.join(", ")}. {!e.upiId ? "Without a UPI ID, clients can't pay them directly and you'll have nowhere to send payouts." : ""}</p>
+                  <p className="font-inter text-[11px] text-[var(--color-orange)]">Missing: {missing.join(", ")}. {!e.upiId ? "Without a UPI ID, clients have no way to pay them." : ""}</p>
                 )}
 
                 {actions.length > 0 && (
