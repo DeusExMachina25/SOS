@@ -46,6 +46,9 @@ scroll. `beatOf` splits `p` into beats; `captions` shows one caption at a time. 
 - Reduced motion gets cuts and fades instead of flights and spins. Check it after any change.
 - Styles live under `.story` in `story.css`. The narrow layout starts at 820px, the same number as `NARROW` in the engine.
 
+**The home compass** has two needles, `yours` and `ours`, in `HomeDrawing.tsx`. `HomeStory.tsx` turns them: apart until the
+"why" beat, then closing with the scroll (`asked`, 0 to 1). `STEADY` is where the expert's needle rests.
+
 **Adding a field to the platter:** add it to `experts/fields.ts` (with a colour token in `story.css`), draw its model in
 `platter/platterDrawing.ts`, make `.serve` about 140svh taller, and give its experts that `field` in `expertsData.ts`. An
 expert from the database whose name isn't in that file lands under Architecture, because the database has no field column yet.
