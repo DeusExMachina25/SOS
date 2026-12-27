@@ -2,7 +2,7 @@
 
 Read this first if you are picking up SOS work (human or agent). Update it after every big change.
 
-_Last updated: 2026-12-24_
+_Last updated: 2026-12-27_
 
 ## What SOS is
 An expert second-opinion marketplace for home design: clients book paid video sessions with independent
@@ -27,7 +27,22 @@ Realtime), LiveKit video, direct UPI payments (Razorpay is in the code but off),
 | `docs/marketing/ad-launch-kit.md` | Ad links with utm tags, audiences, messages, budget, what to measure |
 | `src/config/offers.ts` | Quote Check price, length and what's included (one place) |
 
-## Current state (2026-12-24)
+## Current state (2026-12-27): dashboards finished
+Branch `sdzrdycl/project-thread-ox4ksf`:
+- **Session notes** (`0025_session_notes.sql`, `src/lib/data/sessionNotes.ts`, `SessionNotesPanel.tsx`). The client
+  writes a brief (at booking, or on Sessions until the call starts); the expert writes the follow-up (the Quote Check's
+  "written list of questions") once the call has started. Writes go only through `set_session_brief` /
+  `set_session_followup`, which check who and when. If the table is missing the pages hide the notes, so the code is
+  safe to deploy before the owner runs 0025.
+- **"Upcoming" now looks at the clock** (`src/lib/data/sessionTiming.ts`). A session stays `scheduled` until the expert
+  marks it done, so status alone isn't enough. Use `isUpcoming` / `upcomingSorted` / `needsWrapUp`, never
+  `status === "scheduled"`, when you mean "still ahead".
+- Sessions pages share `src/components/dashboard/SessionCard.tsx` (header, filter tabs, card, buttons). The look rule:
+  rounded cards (`dash-card`), square buttons, chips and inputs. Avatars stay round.
+- Not done: experts can't cancel or reschedule (a paid cancel needs an admin refund), no email when a follow-up is
+  posted, and Quote Check is booked as 60 minutes (slots are hourly) although the offer says 45.
+
+## Earlier state (2026-12-24)
 Branch `feat/scroll-story-site` stacks on the pilot branch below (PR #14) and adds:
 - Home, Us and The Platter rebuilt as scroll stories, from the mockups the owner approved.
 - **Direct payment only** (owner decision, 2026-12-23): no escrow, no money held by SOS. Pay screen, booking summary, Terms, Privacy, Refunds and docs all say so, and the server refuses Razorpay orders. `src/__tests__/directPayment.test.tsx` guards it.
@@ -74,10 +89,11 @@ Branch `claude/project-thread-q1p8c5` (PR "Finish pilot weak spots for homeowner
 Merging that PR merges #10 to #13 too; close those after. #6 is still superseded.
 
 ## Next steps
-1. Owner: `docs/LAUNCH-SETUP.md` (domain, Resend, Vercel env) then `docs/PILOT-SETUP.md` (mailboxes, logins, new env vars, run migrations to 0024).
+1. Owner: `docs/LAUNCH-SETUP.md` (domain, Resend, Vercel env) then `docs/PILOT-SETUP.md` (mailboxes, logins, new env vars, run migrations to 0025).
 2. Owner: start free channels and a small paid test per `docs/marketing/ad-launch-kit.md`.
 3. Owner: send the real articles, expert photos, and confirm every expert has a UPI ID.
-4. Later: a `field` column on experts, invoices for SOS's share, rate limiting at the edge (Vercel firewall) if spam appears.
+4. Next code: email the client when the follow-up is posted; reschedule for both sides; 45-minute Quote Check slots.
+5. Later: a `field` column on experts, invoices for SOS's share, rate limiting at the edge (Vercel firewall) if spam appears.
 
 ## Habits
 - Work on a branch, open a PR, let CI go green, then merge. Never push straight to `main`.

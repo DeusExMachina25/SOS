@@ -24,6 +24,8 @@ import ScheduleList from "@/components/dashboard/ScheduleList";
 import SectionHeading from "@/components/dashboard/SectionHeading";
 import { toneAt } from "@/components/dashboard/tones";
 import { monthDelta } from "@/components/dashboard/metrics";
+import { upcomingSorted, hasStarted } from "@/lib/data/sessionTiming";
+import { getSessionNotes, type SessionNotes } from "@/lib/data/sessionNotes";
 
 /**
  * Expert Overview, in the same layout as the client's: what needs you,
@@ -34,6 +36,10 @@ export default function ExpertDashboard() {
   const [sessions, setSessions] = useState<Session[]>([]);
   const [payments, setPayments] = useState<Payment[]>([]);
   const [loadError, setLoadError] = useState("");
+  const [notes, setNotes] = useState<Map<string, SessionNotes>>(new Map());
+  const [notesAvailable, setNotesAvailable] = useState(false);
+  // Captured once so "is it over?" is stable across renders.
+  const [now] = useState(() => Date.now());
   // null = not loaded (or failed); the tile then says so instead of showing 0
   const [openSlots, setOpenSlots] = useState<number | null>(null);
 
@@ -46,6 +52,13 @@ export default function ExpertDashboard() {
         ]);
         setSessions(mySessions);
         setPayments(myPayments);
+        // Notes need migration 0025; until then the wrap-up card just doesn't count follow-ups.
+        getSessionNotes(mySessions.map((s) => s.id))
+          .then((r) => {
+            setNotes(r.notes);
+            setNotesAvailable(r.available);
+          })
+          .catch((err) => console.error("Error loading session notes", err));
       } catch (err) {
         console.error("Error loading expert dashboard data", err);
         setLoadError(err instanceof Error ? err.message : "Failed to load dashboard");
@@ -84,7 +97,19 @@ export default function ExpertDashboard() {
   }, []);
 
   // Sessions are already scoped to the signed-in expert by RLS — no client-side filter needed.
-  const nextSession = sessions.find(s => s.status === "scheduled");
+  // Scheduled and not over yet, soonest first; one that ended without being marked done isn't "next".
+  const upcoming = upcomingSorted(sessions, now);
+  const nextSession = upcoming[0];
+  // Paid sessions that have started and still need marking done or a written follow-up.
+  const toWrapUp = sessions.filter(
+    s =>
+      s.status !== "cancelled" &&
+      s.paymentStatus !== "unpaid" &&
+      s.paymentStatus !== "refunded" &&
+      hasStarted(s, now) &&
+      !upcoming.includes(s) &&
+      (s.status === "scheduled" || (notesAvailable && !notes.get(s.id)?.expertFollowup))
+  );
 
   const completed = sessions.filter(s => s.status === "completed");
   const totalHours = completed.reduce((n, s) => n + s.durationMinutes, 0) / 60;
@@ -111,8 +136,8 @@ export default function ExpertDashboard() {
   );
 
   const live = sessions.filter(s => s.status !== "cancelled");
-  const upcoming = sessions.filter(s => s.status === "scheduled");
-  const awaitingClientPay = live.filter(s => s.paymentStatus === "unpaid" && (s.amountInr ?? 0) > 0);
+  // Only sessions still ahead: an unpaid one that has passed never happened.
+  const awaitingClientPay = upcoming.filter(s => s.paymentStatus === "unpaid" && (s.amountInr ?? 0) > 0);
   const toDays = (list: Session[]) =>
     new Set(list.map(s => isoToDayKey(s.startsAt)).filter((k): k is string => !!k));
 
@@ -122,7 +147,7 @@ export default function ExpertDashboard() {
     for (const s of live) byClient.set(s.clientId, [...(byClient.get(s.clientId) ?? []), s]);
     return [...byClient.entries()].map(([clientId, list]) => {
       const billable = list.filter(s => (s.amountInr ?? 0) > 0);
-      const next = list.filter(s => s.status === "scheduled").sort((a, b) => (a.startsAt ?? "").localeCompare(b.startsAt ?? ""))[0];
+      const next = upcomingSorted(list, now)[0];
       return {
         clientId,
         name: list[0].clientName,
@@ -134,7 +159,7 @@ export default function ExpertDashboard() {
     });
   })();
 
-  const plateCount = upcoming.length + toConfirm;
+  const plateCount = upcoming.length + toConfirm + toWrapUp.length;
 
   return (
     <div className="grid grid-cols-1 gap-8 pt-4 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px] lg:gap-10">
@@ -176,6 +201,20 @@ export default function ExpertDashboard() {
                 title={`${toConfirm} ${toConfirm === 1 ? "payment" : "payments"} to confirm`}
                 status="Needs you"
                 actionLabel="Confirm payments"
+                href="/dashboard/expert/sessions"
+              />
+            ) : toWrapUp.length > 0 ? (
+              <TodayCard
+                tone={4}
+                eyebrow="After the call"
+                title={
+                  notesAvailable
+                    ? `${toWrapUp.length} ${toWrapUp.length === 1 ? "session needs" : "sessions need"} wrapping up and a written follow-up`
+                    : `${toWrapUp.length} ${toWrapUp.length === 1 ? "session" : "sessions"} to mark completed`
+                }
+                status="Needs you"
+                people={toWrapUp.map(s => s.clientName)}
+                actionLabel="Open consultations"
                 href="/dashboard/expert/sessions"
               />
             ) : (

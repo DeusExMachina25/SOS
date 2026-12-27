@@ -131,7 +131,7 @@ export default function MagneticDropZone({
       }}
       onDrop={handleDrop}
       style={{ scale }}
-      className={`w-full border-2 border-dashed rounded-[32px] p-12 text-center transition-colors cursor-pointer flex flex-col items-center justify-center mb-12 group outline-none focus-visible:border-[var(--color-green)] ${ring}`}
+      className={`w-full border-2 border-dashed dash-card p-12 text-center transition-colors cursor-pointer flex flex-col items-center justify-center mb-12 group outline-none focus-visible:border-[var(--color-green)] ${ring}`}
     >
       <motion.div
         style={{ x, y }}

@@ -22,6 +22,8 @@ import ScheduleList, { type ScheduleItem } from "@/components/dashboard/Schedule
 import SectionHeading from "@/components/dashboard/SectionHeading";
 import { toneAt } from "@/components/dashboard/tones";
 import { monthDelta } from "@/components/dashboard/metrics";
+import { upcomingSorted } from "@/lib/data/sessionTiming";
+import { getSessionNotes, type SessionNotes } from "@/lib/data/sessionNotes";
 
 const callHref = (s: Session) =>
   `/dashboard/video-call?sessionId=${s.id}&sessionName=${encodeURIComponent(s.title)}`;
@@ -38,6 +40,9 @@ export default function ClientDashboard() {
   const [threads, setThreads] = useState<ChatThreadSummary[]>([]);
   const [files, setFiles] = useState<VaultFile[]>([]);
   const [loadError, setLoadError] = useState("");
+  const [notes, setNotes] = useState<Map<string, SessionNotes>>(new Map());
+  // Captured once so "is it over?" is stable across renders.
+  const [now] = useState(() => Date.now());
 
   const [isBooking, setIsBooking] = useState(false);
   // Payment step, shown after a successful booking or from a "pay" arrow.
@@ -67,6 +72,17 @@ export default function ClientDashboard() {
           target = approved.find((e) => e.id === mySessions[0].expertId) ?? target;
         }
         setCurrentExpert(target);
+
+        // "Book" links elsewhere in the dashboard land here with ?book=1; open the form once experts are loaded.
+        if (new URLSearchParams(window.location.search).get("book") === "1") {
+          setIsBooking(true);
+          window.history.replaceState(null, "", window.location.pathname);
+        }
+
+        // Notes are an extra (they need migration 0025): never block the Overview on them.
+        getSessionNotes(mySessions.map((s) => s.id))
+          .then((r) => setNotes(r.notes))
+          .catch((err) => console.error("Error loading session notes", err));
       } catch (err) {
         console.error("Error loading client dashboard data", err);
         setLoadError(err instanceof Error ? err.message : "Failed to load dashboard");
@@ -77,11 +93,18 @@ export default function ClientDashboard() {
 
   /* ── Derived numbers ───────────────────────────── */
   const live = sessions.filter((s) => s.status !== "cancelled");
-  const upcoming = sessions.filter((s) => s.status === "scheduled");
+  // Scheduled and not over yet, soonest first. A session that ended but was never marked done isn't "next".
+  const upcoming = upcomingSorted(sessions, now);
   const nextSession = upcoming[0];
-  const unpaidSessions = live.filter((s) => s.paymentStatus === "unpaid" && (s.amountInr ?? 0) > 0);
+  // Only sessions still ahead: an unpaid one that has passed never happened, so nothing is owed.
+  const unpaidSessions = upcoming.filter((s) => s.paymentStatus === "unpaid" && (s.amountInr ?? 0) > 0);
   const dueTotal = unpaidSessions.reduce((n, s) => n + (s.amountInr ?? 0), 0);
   const latestThread = threads.find((t) => t.lastMessage);
+  // The newest written follow-up from an expert, in the last two weeks.
+  const freshFollowup = [...notes.values()]
+    .filter((n) => n.expertFollowup && n.followupUpdatedAt && Date.parse(n.followupUpdatedAt) > now - 14 * 86400e3)
+    .sort((a, b) => (b.followupUpdatedAt ?? "").localeCompare(a.followupUpdatedAt ?? ""))[0];
+  const followupSession = freshFollowup && sessions.find((s) => s.id === freshFollowup.sessionId);
   const sessionsDelta = monthDelta(live.map((s) => ({ at: s.startsAt, value: 1 })));
 
   // One progress card per expert you work with.
@@ -191,6 +214,15 @@ export default function ClientDashboard() {
                 people={unpaidSessions.map((s) => s.expertName)}
                 actionLabel="Pay the oldest session due"
                 onAction={() => setPaymentSession(unpaidSessions[0])}
+              />
+            ) : followupSession ? (
+              <TodayCard
+                tone={4}
+                eyebrow={`Follow-up • ${formatMessageTime(freshFollowup?.followupUpdatedAt)}`}
+                title={`${followupSession.expertName} wrote your questions for the contractor`}
+                people={[followupSession.expertName]}
+                actionLabel={`Read the follow-up for ${followupSession.title}`}
+                href="/dashboard/client/sessions"
               />
             ) : latestThread ? (
               <TodayCard

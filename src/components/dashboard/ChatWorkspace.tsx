@@ -158,7 +158,7 @@ export default function ChatWorkspace() {
     <div className="w-full md:h-full md:min-h-[480px] relative flex flex-col md:flex-row gap-6">
 
       {/* THREAD SIDEBAR */}
-      <div className="w-full md:w-[320px] lg:w-[380px] glass-panel border border-[var(--border-strong)] rounded-[32px] flex flex-col overflow-hidden min-h-[300px] md:h-full shrink-0">
+      <div className="w-full md:w-[320px] lg:w-[380px] dash-card bg-[var(--tint-plain)] border border-[var(--border-strong)] flex flex-col overflow-hidden min-h-[300px] md:h-full shrink-0">
         <div className="p-6 border-b border-[var(--border)]">
           <h2 className="font-display text-2xl font-bold text-[var(--text-primary)] mb-4">Messages</h2>
           <div className="relative">
@@ -169,7 +169,7 @@ export default function ChatWorkspace() {
               onChange={(e) => setQuery(e.target.value)}
               aria-label="Search conversations"
               placeholder="Search conversations..."
-              className="w-full bg-[var(--bg-surface-2)] border border-[var(--border)] rounded-full pl-10 pr-4 py-3 text-sm outline-none focus:border-[var(--color-orange)] text-[var(--text-primary)] transition-colors placeholder:text-[var(--text-faint)]"
+              className="w-full bg-[var(--bg-surface-2)] border border-[var(--border)] pl-10 pr-4 py-3 text-sm outline-none focus:border-[var(--color-orange)] text-[var(--text-primary)] transition-colors placeholder:text-[var(--text-faint)]"
             />
           </div>
         </div>
@@ -192,7 +192,7 @@ export default function ChatWorkspace() {
                   aria-label={`${thread.counterpartName}${count ? `, ${unreadLabel(count)}` : ""}`}
                   onClick={() => setActiveThreadId(thread.id)}
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActiveThreadId(thread.id); } }}
-                  className={`p-4 rounded-2xl flex items-center gap-4 cursor-pointer transition-all ${
+                  className={`p-4 flex items-center gap-4 cursor-pointer transition-all ${
                     activeThreadId === thread.id
                       ? "bg-[var(--bg-surface-2)] border border-[var(--color-orange)]/50 shadow-[0_4px_20px_rgba(255,91,46,0.1)]"
                       : "border border-transparent hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-2)]"
@@ -228,7 +228,7 @@ export default function ChatWorkspace() {
       </div>
 
       {/* CHAT AREA */}
-      <div className="flex-1 glass-panel border border-[var(--border-strong)] rounded-[32px] flex flex-col overflow-hidden min-h-[400px] md:h-full">
+      <div className="flex-1 dash-card bg-[var(--tint-plain)] border border-[var(--border-strong)] flex flex-col overflow-hidden min-h-[400px] md:h-full">
         {!activeThread ? (
           <div className="flex-1 flex items-center justify-center text-[var(--text-faint)] font-mono-sos text-xs tracking-widest uppercase">
             {loadingThreads ? "Loading…" : "Select a conversation"}
@@ -291,12 +291,12 @@ export default function ChatWorkspace() {
                   onChange={(e) => setMessageInput(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter') handleSend(); }}
                   placeholder="Type a message..."
-                  className="flex-1 bg-[var(--bg-surface)] border border-[var(--border-strong)] rounded-full px-6 py-4 text-sm outline-none focus:border-[var(--color-orange)] text-[var(--text-primary)] transition-colors placeholder:text-[var(--text-faint)] shadow-inner"
+                  className="flex-1 bg-[var(--bg-surface)] border border-[var(--border-strong)] px-6 py-4 text-sm outline-none focus:border-[var(--color-orange)] text-[var(--text-primary)] transition-colors placeholder:text-[var(--text-faint)] shadow-inner"
                 />
                 <button
                   onClick={handleSend}
                   disabled={sending || !messageInput.trim()}
-                  className="bg-[var(--text-primary)] text-[var(--bg-base)] px-8 py-4 rounded-full text-sm font-bold hover:bg-[var(--color-orange)] hover:text-[var(--bg-base)] transition-colors shadow-md disabled:opacity-50"
+                  className="bg-[var(--text-primary)] text-[var(--bg-base)] px-8 py-4 text-sm font-bold hover:bg-[var(--color-orange)] hover:text-[var(--bg-base)] transition-colors shadow-md disabled:opacity-50"
                 >
                   Send
                 </button>

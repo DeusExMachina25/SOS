@@ -10,11 +10,12 @@ Decided by the owners on 2026-12-19:
 
 Do `docs/LAUNCH-SETUP.md` first (database, domain, Resend email). This file covers what's new for the pilot.
 
-## 1. Apply the new migration
+## 1. Apply the new migrations
 Migration `0024_leads_and_feedback.sql` adds lead fields (phone, city, budget, which ad) and post-session feedback.
+Migration `0025_session_notes.sql` adds the client's brief and the expert's written follow-up on each session.
 In the Supabase SQL editor, run `supabase/deploy/all_migrations.sql` again (every migration is safe to re-run),
-or run just the newer files in order: `0022_plans.sql`, `0023_email_log.sql`, `0024_leads_and_feedback.sql`
-if the project predates them.
+or run just the newer files in order: `0022_plans.sql`, `0023_email_log.sql`, `0024_leads_and_feedback.sql`,
+`0025_session_notes.sql` if the project predates them. Until 0025 runs, the dashboard simply hides the notes.
 
 ## 2. Mailboxes and a free support helpdesk
 Sending (sign-in links, booking emails, alerts) goes through Resend, which can't *receive* mail. For receiving:

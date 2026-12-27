@@ -386,5 +386,25 @@ const upcoming = await db.query(`insert into public.sessions (client_id, expert_
 await expectFail("client rates a session that hasn't happened", C,
   `insert into public.session_feedback (session_id, client_id, rating) values ('${upcoming.rows[0].id}','${C}',5)`);
 
+// --- Session notes: the client's brief before, the expert's follow-up after ------
+const later = upcoming.rows[0].id;
+await expectOk("client writes a brief for an upcoming session", C, `select public.set_session_brief('${later}', '  Check the kitchen quote  ')`);
+await expectFail("stranger writes a brief on someone else's session", C2, `select public.set_session_brief('${later}', 'spam')`);
+await expectFail("expert writes the client's brief", E, `select public.set_session_brief('${later}', 'x')`);
+await expectFail("client writes a brief after the session is over", C, `select public.set_session_brief('${sid}', 'too late')`);
+await expectFail("expert writes a follow-up before the session starts", E, `select public.set_session_followup('${later}', 'early')`);
+await expectFail("client writes the expert's follow-up", C, `select public.set_session_followup('${sid}', 'fake')`);
+await expectOk("expert writes the follow-up for a completed session", E, `select public.set_session_followup('${sid}', '1. Ask for the brand of the hinges')`);
+await expectFail("client writes session notes directly", C, `insert into public.session_notes (session_id, client_brief) values ('${sid}', 'x')`);
+await as(C, `update public.session_notes set expert_followup='edited' where session_id='${sid}'`).catch(() => {});
+const fu = (await db.query(`select expert_followup from public.session_notes where session_id='${sid}'`)).rows[0]?.expert_followup;
+if (fu !== '1. Ask for the brand of the hinges') { console.log("VULNERABLE: client edited the follow-up", fu); failures++; } else console.log("blocked   : client edits the expert's follow-up directly");
+const brief = (await db.query(`select client_brief from public.session_notes where session_id='${later}'`)).rows[0]?.client_brief;
+if (brief !== 'Check the kitchen quote') { console.log("FAIL: brief not trimmed/stored", brief); failures++; } else console.log("allowed   : brief stored, trimmed");
+const notesC = (await as(C, `select count(*)::int n from public.session_notes`)).rows[0].n;
+const notesE = (await as(E, `select count(*)::int n from public.session_notes`)).rows[0].n;
+const notesC2 = (await as(C2, `select count(*)::int n from public.session_notes`)).rows[0].n;
+if (notesC !== 2 || notesE !== 2 || notesC2 !== 0) { console.log("FAIL: notes visibility wrong", notesC, notesE, notesC2); failures++; } else console.log("allowed   : both participants read the notes; a stranger sees none");
+
 console.log(failures ? `\n${failures} PROBLEM(S)` : "\nALL CHECKS PASSED");
 process.exit(failures ? 1 : 0);
