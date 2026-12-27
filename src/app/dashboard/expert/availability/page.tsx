@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Clock, Plus, Trash2, CalendarClock } from "lucide-react";
+import { Clock, Plus, Trash2 } from "lucide-react";
 import {
   getMyAvailabilityRules,
   addAvailabilityRule,
@@ -73,10 +73,8 @@ export default function ExpertAvailabilityPage() {
       {/* HEADER SECTION */}
       <header className="mb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-[var(--border)] pb-8">
         <div>
-          <h1 className="font-editorial text-[32px] sm:text-[40px] leading-none tracking-tight text-[var(--text-primary)] flex items-center gap-4">
-            <CalendarClock size={32} className="text-[var(--color-primary)]" /> Availability
-          </h1>
-          <p className="font-mono-sos text-sm text-[var(--text-muted)] mt-3 tracking-widest uppercase">Set your weekly consultation hours</p>
+          {/* The page title is in the top bar; this line only says what the page is for. */}
+          <p className="font-mono-sos text-[9px] tracking-[0.25em] text-[var(--text-faint)]">Set your weekly consultation hours</p>
         </div>
       </header>
 

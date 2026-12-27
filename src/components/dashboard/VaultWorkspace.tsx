@@ -1,6 +1,6 @@
 "use client";
 
-import { FileUp, FolderLock, Search, Download, Trash2, FileText, Image as ImageIcon, Archive, Loader2 } from "lucide-react";
+import { FileUp, Search, Download, Trash2, FileText, Image as ImageIcon, Archive, Loader2 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import {
   getMyVaultFiles,
@@ -135,10 +135,8 @@ export default function VaultWorkspace({ role }: { role: "client" | "expert" }) 
       {/* HEADER SECTION */}
       <header className="mb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-[var(--border)] pb-8">
         <div>
-          <h1 className="font-editorial text-[32px] sm:text-[40px] leading-none tracking-tight text-[var(--text-primary)] flex items-center gap-4">
-            <FolderLock size={32} className="text-[var(--color-green)]" /> Secure Vault
-          </h1>
-          <p className="font-mono-sos text-sm text-[var(--text-muted)] mt-3 tracking-widest uppercase">Encrypted File Storage</p>
+          {/* The page title is in the top bar; this line only says what the page is for. */}
+          <p className="font-mono-sos text-[9px] tracking-[0.25em] text-[var(--text-faint)]">Files for your sessions, private to you and your expert</p>
         </div>
         <div className="flex gap-4 items-start w-full md:w-auto">
           {sessions.length > 0 && (

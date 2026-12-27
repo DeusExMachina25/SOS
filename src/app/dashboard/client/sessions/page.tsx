@@ -119,16 +119,6 @@ export default function ClientSessionsPage() {
         }
       />
 
-      {/* Moved here from the Overview, which now leads with what needs you today */}
-      {!loading && sessions.length > 0 && (
-        <Panel title="Sessions over time" subtitle="LAST 6 MONTHS">
-          <MonthlyBarChart
-            data={lastMonths(sessions.filter((s) => s.status !== "cancelled").map((s) => ({ at: s.startsAt, value: 1 })), 6)}
-            caption="Sessions booked per month over the last six months"
-          />
-        </Panel>
-      )}
-
       <FilterTabs value={activeFilter} onChange={setActiveFilter} counts={filterCounts(searched, now)} />
 
       {error && <p role="alert" className="font-mono-sos text-xs text-[var(--color-orange)]">{error}</p>}
@@ -192,6 +182,16 @@ export default function ClientSessionsPage() {
             );
           })}
         </div>
+      )}
+
+      {/* History sits under the list: the sessions themselves come first. */}
+      {!loading && sessions.length > 0 && (
+        <Panel title="Sessions over time" subtitle="LAST 6 MONTHS">
+          <MonthlyBarChart
+            data={lastMonths(sessions.filter((s) => s.status !== "cancelled").map((s) => ({ at: s.startsAt, value: 1 })), 6)}
+            caption="Sessions booked per month over the last six months"
+          />
+        </Panel>
       )}
 
       {payingSession && (

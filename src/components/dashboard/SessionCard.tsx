@@ -58,10 +58,11 @@ export function PageHeader({
   action?: React.ReactNode;
 }) {
   return (
-    <header className="flex flex-col gap-5 pt-4 md:flex-row md:items-end md:justify-between">
+    <header className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
       <div>
-        <h1 className="font-editorial text-[32px] leading-none tracking-tight text-[var(--text-primary)] sm:text-[40px]">{title}</h1>
-        <p className="mt-3 font-mono-sos text-[9px] tracking-[0.25em] text-[var(--text-faint)]">{subtitle}</p>
+        {/* The big page title lives in the shared top bar; this is a section label for screen readers. */}
+        <h2 className="sr-only">{title}</h2>
+        <p className="font-mono-sos text-[9px] tracking-[0.25em] text-[var(--text-faint)]">{subtitle}</p>
       </div>
       <div className="flex w-full items-stretch gap-3 md:w-auto">
         {onQuery && (

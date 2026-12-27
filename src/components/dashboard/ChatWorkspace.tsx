@@ -160,7 +160,7 @@ export default function ChatWorkspace() {
       {/* THREAD SIDEBAR */}
       <div className="w-full md:w-[320px] lg:w-[380px] dash-card bg-[var(--tint-plain)] border border-[var(--border-strong)] flex flex-col overflow-hidden min-h-[300px] md:h-full shrink-0">
         <div className="p-6 border-b border-[var(--border)]">
-          <h2 className="font-display text-2xl font-bold text-[var(--text-primary)] mb-4">Messages</h2>
+          <h2 className="font-mono-sos text-[9px] tracking-[0.25em] text-[var(--text-faint)] mb-4">Conversations</h2>
           <div className="relative">
             <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
             <input
