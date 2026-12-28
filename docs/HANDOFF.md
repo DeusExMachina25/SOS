@@ -27,7 +27,15 @@ Realtime), LiveKit video, direct UPI payments (Razorpay is in the code but off),
 | `docs/marketing/ad-launch-kit.md` | Ad links with utm tags, audiences, messages, budget, what to measure |
 | `src/config/offers.ts` | Quote Check price, length and what's included (one place) |
 
-## Current state (2026-12-27): dashboards finished
+## Latest fix (2026-12-28): sketch keeps one plan per kind
+Branch `sdzrdycl/project-thread-vk2boe`. Picking Garden or Plot on `/sketch` used to relabel the open plan, so the
+two-room flat stayed on screen. Now Home, Garden and Plot each keep their own sketch: the first visit shows that kind's
+example (`src/lib/plan/examples.ts`), edits are kept per kind in memory and in this browser (`sos.plan.draft.<kind>`,
+plus `sos.plan.draft` for the one open last), and undo stays within a kind. A stored draft that is still an untouched
+example (`isUntouchedExample` in `src/lib/plan/storage.ts`) is redrawn for its own kind, which repairs browsers that
+saved the old mislabelled flat. Opening a saved plan of another kind parks the current sketch.
+
+## Earlier state (2026-12-27): dashboards finished
 Branch `sdzrdycl/project-thread-ox4ksf`:
 - **Session notes** (`0025_session_notes.sql`, `src/lib/data/sessionNotes.ts`, `SessionNotesPanel.tsx`). The client
   writes a brief (at booking, or on Sessions until the call starts); the expert writes the follow-up (the Quote Check's
