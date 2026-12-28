@@ -1,33 +1,57 @@
 "use client";
 
-import { Calendar as CalIcon, Video, Search, CalendarDays, Check, Loader2 } from "lucide-react";
+import { Check, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { getMySessions, getMyPayments, getMyPayoutRows, confirmUpiPaymentReceived, updateSessionStatus } from "@/lib/data/queries";
 import PaymentBadgeChip from "@/components/dashboard/PaymentBadgeChip";
+import SessionNotesPanel from "@/components/dashboard/SessionNotesPanel";
+import {
+  PageHeader,
+  FilterTabs,
+  SessionCard,
+  CallLink,
+  dashButton,
+  filterCounts,
+  matchesFilter,
+  sortForList,
+  statusLabel,
+  type SessionFilter,
+} from "@/components/dashboard/SessionCard";
 import { paymentBadge, payoutProgressBySession, type PayoutProgress } from "@/lib/data/paymentBadge";
+import { getSessionNotes, type SessionNotes } from "@/lib/data/sessionNotes";
+import { isUpcoming, hasStarted } from "@/lib/data/sessionTiming";
 import type { Session, Payment } from "@/lib/data/types";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 
 export default function ExpertSessionsPage() {
   const confirm = useConfirm();
-  const [activeFilter, setActiveFilter] = useState("all");
+  const [activeFilter, setActiveFilter] = useState<SessionFilter>("upcoming");
   const [sessions, setSessions] = useState<Session[]>([]);
   const [paymentsBySession, setPaymentsBySession] = useState<Map<string, Payment>>(new Map());
   const [payoutProgress, setPayoutProgress] = useState<Map<string, PayoutProgress>>(new Map());
+  const [notes, setNotes] = useState<Map<string, SessionNotes>>(new Map());
+  const [notesAvailable, setNotesAvailable] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [confirming, setConfirming] = useState<string | null>(null);
   const [completing, setCompleting] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   // Captured once so "has it started?" is stable across renders.
-  const [loadedAt] = useState(() => Date.now());
+  const [now] = useState(() => Date.now());
 
   useEffect(() => {
     Promise.all([getMySessions(), getMyPayments()])
       .then(([sess, payments]) => {
         setSessions(sess);
         setPaymentsBySession(new Map(payments.map((p) => [p.sessionId, p])));
+        if (!sess.some((s) => isUpcoming(s))) setActiveFilter("all");
+        getSessionNotes(sess.map((s) => s.id))
+          .then((r) => {
+            setNotes(r.notes);
+            setNotesAvailable(r.available);
+          })
+          .catch((err) => console.error("Failed to load session notes", err));
       })
       .catch((err) => setError(err instanceof Error ? err.message : "Failed to load consultations"))
       .finally(() => setLoading(false));
@@ -39,13 +63,12 @@ export default function ExpertSessionsPage() {
   }, []);
 
   const needle = query.trim().toLowerCase();
-  const filteredSessions = sessions.filter(
-    (s) =>
-      (activeFilter === "all" || s.status === activeFilter) &&
-      (!needle || `${s.title} ${s.expertName} ${s.clientName}`.toLowerCase().includes(needle))
-  );
-  // A call is only joinable once paid; unpaid sessions show a payment prompt and refunded ones are over.
-  const canJoin = (s: Session) => s.status === "scheduled" && s.paymentStatus !== "unpaid" && s.paymentStatus !== "refunded";
+  const searched = sessions.filter((s) => !needle || `${s.title} ${s.expertName} ${s.clientName}`.toLowerCase().includes(needle));
+  const filteredSessions = sortForList(searched.filter((s) => matchesFilter(s, activeFilter, now)), now);
+  const isPaid = (s: Session) => s.paymentStatus !== "unpaid" && s.paymentStatus !== "refunded";
+  const canJoin = (s: Session) => isUpcoming(s, now) && isPaid(s);
+  // The database only lets a paid, started session be completed.
+  const canComplete = (s: Session) => s.status === "scheduled" && isPaid(s) && hasStarted(s, now);
 
   const badgeFor = (session: Session) =>
     paymentBadge({ viewer: "expert", session, payment: paymentsBySession.get(session.id), payouts: payoutProgress.get(session.id) });
@@ -70,7 +93,7 @@ export default function ExpertSessionsPage() {
   };
 
   const handleComplete = async (session: Session) => {
-    if (!(await confirm({ title: `Mark "${session.title}" as completed?`, message: "This can't be undone.", action: "Complete", tone: "primary" }))) return;
+    if (!(await confirm({ title: `Mark "${session.title}" as completed?`, message: "This can't be undone. You can still write or edit the follow-up afterwards.", action: "Complete", tone: "primary" }))) return;
     setError("");
     setCompleting(session.id);
     try {
@@ -84,136 +107,66 @@ export default function ExpertSessionsPage() {
   };
 
   return (
-    <div className="w-full relative flex flex-col">
-      {/* HEADER SECTION */}
-      <header className="mb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-[var(--border)] pb-8">
-        <div>
-          <h1 className="font-display text-4xl font-bold text-[var(--text-primary)] flex items-center gap-4">
-            <CalendarDays size={32} className="text-[var(--color-orange)]" /> Consultations Tracker
-          </h1>
-          <p className="font-mono-sos text-sm text-[var(--text-muted)] mt-3 tracking-widest uppercase">Manage your scheduled client consultations</p>
-        </div>
-        <div className="flex gap-4 items-start w-full md:w-auto">
-          <div className="relative flex-1 md:w-64">
-            <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
-            <input
-              type="text"
-              placeholder="Search consultations..."
-              aria-label="Search consultations"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="w-full bg-[var(--bg-surface-2)] border border-[var(--border-strong)] rounded-full pl-10 pr-4 py-3 text-sm outline-none focus:border-[var(--color-orange)] text-[var(--text-primary)] transition-colors placeholder:text-[var(--text-faint)]"
-            />
-          </div>
-        </div>
-      </header>
+    <div className="flex w-full flex-col gap-8">
+      <PageHeader
+        title="Consultations"
+        subtitle="Briefs before the call, your follow-up after it"
+        query={query}
+        onQuery={setQuery}
+        searchLabel="Search consultations"
+      />
 
-      {/* FILTERS */}
-      <div className="flex gap-4 mb-8">
-        {["all", "scheduled", "completed", "cancelled"].map(filter => (
-          <button
-            key={filter}
-            onClick={() => setActiveFilter(filter)}
-            className={`px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all ${
-              activeFilter === filter
-                ? "bg-[var(--bg-surface-2)] text-[var(--color-orange)] border border-[var(--color-orange)]/50 shadow-sm"
-                : "bg-transparent text-[var(--text-muted)] border border-transparent hover:border-[var(--border)] hover:bg-[var(--bg-surface)]"
-            }`}
-          >
-            {filter}
-          </button>
-        ))}
-      </div>
+      <FilterTabs value={activeFilter} onChange={setActiveFilter} counts={filterCounts(searched, now)} />
 
-      {error && (
-        <p className="text-sm text-[var(--color-orange)] font-mono-sos mb-8">{error}</p>
-      )}
+      {error && <p role="alert" className="font-mono-sos text-xs text-[var(--color-orange)]">{error}</p>}
 
       {loading ? (
-        <p className="text-sm text-[var(--text-muted)] font-mono-sos">Loading consultations…</p>
+        <p className="font-mono-sos text-xs text-[var(--text-muted)]">Loading consultations…</p>
       ) : filteredSessions.length === 0 ? (
-        <p className="text-sm text-[var(--text-muted)] font-mono-sos">No consultations yet.</p>
+        <p className="font-inter text-sm text-[var(--text-muted)]">
+          {sessions.length === 0 ? "No consultations yet. Clients can book once your weekly hours are set." : "Nothing here."}
+        </p>
       ) : (
-        /* SESSIONS LIST */
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {filteredSessions.map((session) => {
-            const badge = badgeFor(session);
             const payment = paymentsBySession.get(session.id);
             const awaitingConfirmation = payment?.method === "upi_direct" && payment?.status === "processing";
 
             return (
-              <div key={session.id} className={`glass-panel p-6 rounded-[32px] border transition-all hover:border-[var(--border-strong)] ${session.status !== 'scheduled' ? 'border-[var(--border)] bg-[var(--bg-surface-2)]/30 opacity-70' : 'border-[var(--border-strong)] bg-[var(--bg-surface)]'}`}>
-                <div className="flex justify-between items-start mb-4">
-                  <div>
-                    <h3 className="font-display text-xl font-bold text-[var(--text-primary)] mb-1">{session.title}</h3>
-                    <p className="text-sm text-[var(--text-muted)] font-inter">Client: {session.clientName}</p>
-                  </div>
-                  {session.status === 'scheduled' && session.paymentStatus === 'unpaid' ? (
-                    <p className="text-[11px] font-mono-sos uppercase tracking-widest text-[var(--text-muted)] self-center text-center sm:text-right">
-                      The call room opens once the client has paid
-                    </p>
-                  ) : session.status === 'scheduled' ? (
-                    <div className="px-3 py-1 bg-[var(--color-orange)]/10 text-[var(--color-orange)] text-[10px] font-bold rounded-full uppercase tracking-widest border border-[var(--color-orange)]/20">
-                      Upcoming
-                    </div>
-                  ) : session.status === 'cancelled' ? (
-                    <div className="px-3 py-1 bg-[var(--bg-surface-2)] text-[var(--text-muted)] text-[10px] font-bold rounded-full uppercase tracking-widest border border-[var(--border-strong)]">
-                      Cancelled
-                    </div>
-                  ) : (
-                    <div className="px-3 py-1 bg-[var(--bg-surface-2)] text-[var(--text-muted)] text-[10px] font-bold rounded-full uppercase tracking-widest border border-[var(--border-strong)]">
-                      Completed
-                    </div>
-                  )}
-                </div>
-
-                <PaymentBadgeChip badge={badge} className="mb-6" />
-
-                <div className="flex items-center gap-6 text-sm font-mono-sos text-[var(--text-faint)] mb-8">
-                  <div className="flex items-center gap-2"><CalIcon size={14} className={session.status === 'scheduled' ? "text-[var(--color-orange)]" : ""} /> {session.date}</div>
-                  <div className="flex items-center gap-2 text-[var(--text-muted)]">• {session.time}</div>
-                  <div className="flex items-center gap-2 text-[var(--text-muted)]">• {session.duration}</div>
-                </div>
-
-                <div className="flex flex-col sm:flex-row gap-3 justify-end pt-6 border-t border-[var(--border)]">
-                  {awaitingConfirmation && (
-                    <button
-                      onClick={() => handleConfirmPayment(session.id)}
-                      disabled={confirming === session.id}
-                      className="px-6 py-3 text-xs w-full sm:w-auto text-center justify-center font-bold text-[var(--color-green)] hover:text-[var(--bg-base)] hover:bg-[var(--color-green)] transition-colors rounded-2xl bg-[var(--color-green)]/10 border border-[var(--color-green)]/30 flex items-center gap-2 justify-center disabled:opacity-50"
-                    >
-                      {confirming === session.id ? <Loader2 size={14} className="animate-spin" /> : <Check size={14} />}
-                      Confirm Payment Received
-                    </button>
-                  )}
-                  {canJoin(session) && session.startsAt && new Date(session.startsAt).getTime() <= loadedAt && (
-                    <button
-                      onClick={() => handleComplete(session)}
-                      disabled={completing === session.id}
-                      className="px-6 py-3 text-xs w-full sm:w-auto text-center justify-center font-bold text-[var(--text-primary)] hover:bg-[var(--bg-surface-2)] transition-colors rounded-2xl border border-[var(--border-strong)] disabled:opacity-50"
-                    >
-                      {completing === session.id ? "Saving…" : "Mark completed"}
-                    </button>
-                  )}
-                  {session.status === 'scheduled' ? (
-                    canJoin(session) && (
-                      <Link
-                        href={`/dashboard/video-call?sessionId=${session.id}&sessionName=${encodeURIComponent(session.title)}`}
-                        className="btn-sos-filled px-6 py-3 text-xs w-full sm:w-auto text-center justify-center bg-[var(--color-orange)] hover:bg-[var(--color-orange)]/90 text-[var(--bg-base)] border-transparent shadow-md transition-colors rounded-2xl"
-                      >
-                        <Video size={16} className="mr-2 inline" /> Join Video Call
-                      </Link>
-                    )
-                  ) : (
-                    <Link
-                      href="/dashboard/expert/vault"
-                      className="px-6 py-3 text-xs w-full sm:w-auto text-center justify-center font-bold text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors rounded-2xl bg-[var(--bg-surface-2)] border border-[var(--border-strong)]"
-                    >
-                      Files &amp; notes
-                    </Link>
-                  )}
-                </div>
-              </div>
+              <SessionCard
+                key={session.id}
+                session={session}
+                person={`Client: ${session.clientName}`}
+                status={statusLabel(session, "expert", now)}
+                muted={!isUpcoming(session, now)}
+                badge={<PaymentBadgeChip badge={badgeFor(session)} />}
+                actions={
+                  <>
+                    {awaitingConfirmation && (
+                      <button type="button" onClick={() => handleConfirmPayment(session.id)} disabled={confirming === session.id} className={dashButton}>
+                        {confirming === session.id ? <Loader2 size={12} className="animate-spin" /> : <Check size={12} />}
+                        Confirm payment received
+                      </button>
+                    )}
+                    {canJoin(session) && <CallLink session={session} label="Start the call" />}
+                    {canComplete(session) && (
+                      <button type="button" onClick={() => handleComplete(session)} disabled={completing === session.id} className={dashButton}>
+                        {completing === session.id ? "Saving…" : "Mark completed"}
+                      </button>
+                    )}
+                    <Link href="/dashboard/expert/vault" className={dashButton}>Files</Link>
+                  </>
+                }
+              >
+                {notesAvailable && (
+                  <SessionNotesPanel
+                    viewer="expert"
+                    session={session}
+                    notes={notes.get(session.id)}
+                    onSaved={(n) => setNotes((prev) => new Map(prev).set(n.sessionId, n))}
+                  />
+                )}
+              </SessionCard>
             );
           })}
         </div>

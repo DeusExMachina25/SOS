@@ -1,5 +1,4 @@
 import type { SVGProps } from "react";
-import { starPath } from "@/components/story/engine";
 
 /**
  * The one drawing on the home page, in its three lives: compass, floor plan,
@@ -16,8 +15,9 @@ const at = (r: number, deg: number) =>
 const dial = (upTo: number, step: number, a: number, b: (deg: number) => number) =>
   Array.from({ length: Math.round(upTo / step) }, (_, i) => `M${at(a, i * step)}L${at(b(i * step), i * step)}`).join("");
 
-const TICKS = dial(360, 1, 97, (d) => 97 - (d % 30 === 0 ? 9 : d % 10 === 0 ? 6.5 : d % 5 === 0 ? 4.5 : 2.4));
-const FINE_TICKS = dial(90, 0.2, 97, () => 96.2);
+const TICKS = dial(360, 3, 97, (d) => 97 - (d % 90 === 0 ? 12 : d % 15 === 0 ? 7 : 3.4));
+/** Finer marks and degrees, shown only in the close-up. */
+const FINE_TICKS = dial(360, 1, 97, () => 94.6) + dial(90, 0.2, 97, () => 96.2);
 const DEGREES = Array.from({ length: 12 }, (_, i) => i * 30).filter((d) => d % 90);
 
 const ROOMS = [
@@ -38,7 +38,6 @@ function Line({ g, d, w, c = INK, ...rest }: { g: string; d: string; w: number; 
 }
 
 export default function HomeDrawing() {
-  const star = starPath(58, 9, 0.62);
   return (
     <svg className="draw" data-part="svg" aria-hidden="true">
       <g data-part="compass">
@@ -47,35 +46,38 @@ export default function HomeDrawing() {
         </g>
         <path data-part="wall" fill="var(--panel)" stroke="var(--violet)" strokeWidth=".5" />
         <g data-part="top">
-          <circle r="100" fill="var(--bg)" />
-          <circle r="100" fill="var(--bg2)" opacity=".55" />
-          <circle r="100" fill="none" stroke={INK} strokeWidth="1.1" />
-          <circle r="86" fill="none" stroke={INK} strokeWidth=".3" opacity=".5" />
-          <circle r="60" fill="none" stroke={INK} strokeWidth=".3" opacity=".35" />
-          <path d={TICKS} stroke={INK} strokeWidth=".42" />
-          <path d={FINE_TICKS} stroke="var(--violet)" strokeWidth=".07" />
-          <g data-part="rose">
-            <path d={star} fill="var(--violet)" opacity=".2" />
-            <path d={star} fill="none" stroke="var(--violet)" strokeWidth=".5" />
+          <circle r="100" fill="var(--panel)" />
+          <circle r="100" fill="none" stroke={INK} strokeWidth="1" />
+          <path d={TICKS} stroke={INK} strokeWidth=".55" />
+          <g data-part="fine">
+            <circle r="86" fill="none" stroke={INK} strokeWidth=".3" opacity=".5" />
+            <path d={FINE_TICKS} stroke="var(--violet)" strokeWidth=".12" />
+            {DEGREES.map((d) => (
+              <text key={d} className="deg" transform={`rotate(${d}) translate(0,-80)`}>{d}</text>
+            ))}
           </g>
-          {DEGREES.map((d) => (
-            <text key={d} className="deg" transform={`rotate(${d}) translate(0,-80)`}>{d}</text>
-          ))}
+          {/* How far apart the two opinions are */}
+          <g data-part="gap">
+            <path data-part="gap-fill" fill="var(--violet)" opacity=".22" />
+            <path data-part="gap-edge" fill="none" stroke="var(--violet)" strokeWidth="1.4" />
+          </g>
           {["N", "E", "S", "W"].map((c, i) => (
-            <text key={c} transform={`rotate(${i * 90}) translate(0,-68)`} fontSize="13" style={i ? undefined : { fill: "var(--clay)" }}>{c}</text>
+            <text key={c} transform={`rotate(${i * 90}) translate(0,-62)`} fontSize="12">{c}</text>
           ))}
           <g data-part="shade">
-            <path d="M0-78L5 0L0 78L-5 0Z" fill="#000" opacity=".35" />
+            <path d="M0-84L6 0L0 40L-6 0Z" fill="#000" opacity=".35" />
           </g>
         </g>
-        <g data-part="needle">
-          <g data-part="needle-turn">
-            <path d="M0-78L6 0H-6Z" fill="var(--clay)" />
-            <path d="M0-78L0 0H-6Z" fill="#000" opacity=".16" />
-            <path d="M0 78L6 0H-6Z" fill={INK} />
-            <path d="M0 78L0 0H-6Z" fill="#000" opacity=".16" />
-            <circle r="6.4" fill="var(--deep)" stroke={INK} strokeWidth="1" />
+        {/* Dashed is the visitor's opinion, solid is the expert's */}
+        <g data-part="needles">
+          <g data-part="ours">
+            <path d="M0-84L6 0L0 40L-6 0Z" fill="var(--clay)" />
+            <path d="M0-84L0 40L-6 0Z" fill="#000" opacity=".16" />
           </g>
+          <path data-part="yours" d="M0-78L4.6 0L0 34L-4.6 0Z" fill="none" stroke={INK} strokeWidth="1.2" strokeLinejoin="round" strokeDasharray="3 2.2" />
+          <circle r="5" fill="var(--bg)" stroke={INK} strokeWidth="1.4" />
+          <text data-part="yours-tag" className="tag">Yours</text>
+          <text data-part="ours-tag" className="tag" style={{ fill: "var(--clay)" }}>Ours</text>
         </g>
       </g>
 

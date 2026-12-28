@@ -8,6 +8,8 @@ import { generateSlotsForDate, todayDateInput, dayBoundsUtc, describeTimeZone, r
 import { formatInr } from "@/lib/data/format";
 import type { Session, Expert, AvailabilityRule } from "@/lib/data/types";
 import Receipt from "@/components/dashboard/Receipt";
+import { saveSessionBrief, BRIEF_MAX } from "@/lib/data/sessionNotes";
+import { QUOTE_CHECK } from "@/config/offers";
 
 interface BookingModalProps {
   open: boolean;
@@ -31,7 +33,9 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
   const [slotsState, setSlotsState] = useState<"idle" | "loading" | "ready" | "error">("idle");
   const [rulesByExpert, setRulesByExpert] = useState<Record<string, AvailabilityRule[]>>({});
 
-  const [sessionType, setSessionType] = useState("Architecture Review");
+  const [sessionType, setSessionType] = useState<string>(QUOTE_CHECK.name);
+  // What the client wants checked. Saved after the booking, best-effort.
+  const [brief, setBrief] = useState("");
   const [sessionDate, setSessionDate] = useState(todayDateInput());
   const [selectedExpertId, setSelectedExpertId] = useState("");
   const [bookingError, setBookingError] = useState("");
@@ -138,6 +142,13 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
         .then((uid) => (uid ? getOrCreateThread(uid, targetExpert.id) : null))
         .catch((err) => console.error("Failed to open chat thread", err));
 
+      // Best-effort too: the brief can be added again from Sessions if this fails
+      // (for example before migration 0025 has run).
+      if (brief.trim()) {
+        saveSessionBrief(created.id, brief).catch((err) => console.error("Failed to save the brief", err));
+      }
+      setBrief("");
+
       onClose();
       onBooked(created);
     } catch (err) {
@@ -165,7 +176,7 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
             >
               <button 
                 onClick={() => setIsBooking(false)}
-                className="absolute top-8 right-8 text-[var(--text-muted)] hover:text-white transition-colors p-2 rounded-full hover:bg-[var(--bg-surface-2)] z-50"
+                className="absolute top-8 right-8 text-[var(--text-muted)] hover:text-white transition-colors p-2 hover:bg-[var(--bg-surface-2)] z-50"
               >
                 <X size={24} />
               </button>
@@ -195,7 +206,8 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
               <div className="space-y-6 mb-10">
                 <div>
                   <label className="block text-xs font-mono-sos text-[var(--text-faint)] mb-3 tracking-widest">SESSION TYPE</label>
-                  <select value={sessionType} onChange={(e) => setSessionType(e.target.value)} className="w-full bg-[var(--bg-base)] border border-[var(--border-strong)] rounded-2xl px-6 py-4 text-lg outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] transition-colors shadow-inner appearance-none cursor-pointer">
+                  <select value={sessionType} onChange={(e) => setSessionType(e.target.value)} className="w-full bg-[var(--bg-base)] border border-[var(--border-strong)] px-6 py-4 text-lg outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] transition-colors shadow-inner appearance-none cursor-pointer">
+                    <option>{QUOTE_CHECK.name}</option>
                     <option>Architecture Review</option>
                     <option>Design Consultation</option>
                     <option>Follow-up</option>
@@ -203,7 +215,7 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
                 </div>
                  <div>
                   <label className="block text-xs font-mono-sos text-[var(--text-faint)] mb-3 tracking-widest">ASSIGNED EXPERT</label>
-                  <select value={selectedExpertId} onChange={(e) => setSelectedExpertId(e.target.value)} className="w-full bg-[var(--bg-base)] border border-[var(--border-strong)] rounded-2xl px-6 py-4 text-lg outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] transition-colors shadow-inner appearance-none cursor-pointer">
+                  <select value={selectedExpertId} onChange={(e) => setSelectedExpertId(e.target.value)} className="w-full bg-[var(--bg-base)] border border-[var(--border-strong)] px-6 py-4 text-lg outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] transition-colors shadow-inner appearance-none cursor-pointer">
                     {dbExperts.map(exp => (
                       <option key={exp.id} value={exp.id}>{exp.fullName}</option>
                     ))}
@@ -217,7 +229,7 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
                     min={todayDateInput()}
                     value={sessionDate}
                     onChange={(e) => setSessionDate(e.target.value)}
-                    className="w-full bg-[var(--bg-base)] border border-[var(--border-strong)] rounded-2xl px-6 py-4 text-sm outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] [color-scheme:dark] transition-colors shadow-inner font-bold"
+                    className="w-full bg-[var(--bg-base)] border border-[var(--border-strong)] px-6 py-4 text-sm outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] [color-scheme:dark] transition-colors shadow-inner font-bold"
                   />
 
                   <div className="mt-6" aria-live="polite">
@@ -247,7 +259,7 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
                             role="radio"
                             aria-checked={selectedSlot === t.startsAt}
                             onClick={() => setSelectedSlot(t.startsAt)}
-                            className={`py-3 rounded-xl border text-sm font-bold transition-all ${
+                            className={`py-3 border text-sm font-bold transition-all ${
                               selectedSlot === t.startsAt
                                 ? "bg-[var(--text-primary)] text-[var(--bg-base)] border-[var(--text-primary)]"
                                 : "bg-[var(--bg-base)] text-[var(--text-primary)] border-[var(--border-strong)] hover:border-[var(--color-primary)]"
@@ -265,6 +277,20 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
                 </div>
               </div>
 
+              <div className="mb-6">
+                <label htmlFor="booking-brief" className="block text-xs font-mono-sos text-[var(--text-faint)] mb-3 tracking-widest">WHAT SHOULD THE EXPERT LOOK AT? (OPTIONAL)</label>
+                <textarea
+                  id="booking-brief"
+                  value={brief}
+                  maxLength={BRIEF_MAX}
+                  rows={3}
+                  onChange={(e) => setBrief(e.target.value)}
+                  placeholder="e.g. The interior firm's kitchen and wardrobe quote. The hardware line looks high."
+                  className="w-full resize-y bg-[var(--bg-base)] border border-[var(--border-strong)] px-6 py-4 text-sm outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] transition-colors shadow-inner placeholder:text-[var(--text-faint)]"
+                />
+                <span className="block text-[11px] text-[var(--text-faint)] mt-2">After booking, put the quote itself in your vault so your expert can read it before the call.</span>
+              </div>
+
               {bookingError && (
                 <p className="text-sm text-[var(--color-orange)] font-mono-sos mb-4 text-center">{bookingError}</p>
               )}
@@ -272,7 +298,7 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
               <button
                 onClick={handleReviewBooking}
                 disabled={slotsState !== "ready"}
-                className="btn-sos-filled w-full py-5 text-lg text-center justify-center rounded-2xl tracking-widest mt-8 shadow-lg disabled:opacity-50"
+                className="btn-sos-filled w-full py-5 text-lg text-center justify-center tracking-widest mt-8 shadow-lg disabled:opacity-50"
               >
                 Review Booking
               </button>
@@ -342,7 +368,7 @@ function BookingReview({
           type="button"
           onClick={onBack}
           disabled={submitting}
-          className="flex-1 border border-[var(--border-strong)] rounded-2xl py-4 font-mono-sos text-xs tracking-widest uppercase text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors disabled:opacity-50"
+          className="flex-1 border border-[var(--border-strong)] py-4 font-mono-sos text-xs tracking-widest uppercase text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors disabled:opacity-50"
         >
           Back
         </button>
@@ -350,7 +376,7 @@ function BookingReview({
           type="button"
           onClick={onConfirm}
           disabled={submitting}
-          className="btn-sos-filled flex-[2] py-4 text-sm text-center justify-center rounded-2xl tracking-widest disabled:opacity-50"
+          className="btn-sos-filled flex-[2] py-4 text-sm text-center justify-center tracking-widest disabled:opacity-50"
         >
           {submitting ? "Booking…" : "Confirm & pay"}
         </button>

@@ -134,7 +134,7 @@ export default function PaymentModal({
           <button
             onClick={onClose}
             aria-label="Close"
-            className="absolute top-8 right-8 text-[var(--text-muted)] hover:text-white transition-colors p-2 rounded-full hover:bg-[var(--bg-surface-2)] z-50"
+            className="absolute top-8 right-8 text-[var(--text-muted)] hover:text-white transition-colors p-2 hover:bg-[var(--bg-surface-2)] z-50"
           >
             <X size={24} />
           </button>
@@ -155,7 +155,7 @@ export default function PaymentModal({
 
               <div className="space-y-4">
                 {/* Direct UPI — real, functional */}
-                <div className="p-6 bg-[var(--bg-surface)] border border-[var(--border-strong)] rounded-2xl">
+                <div className="p-6 bg-[var(--bg-surface)] border border-[var(--border-strong)]">
                   <div className="flex items-center gap-3 mb-4">
                     <Smartphone size={20} className="text-[var(--color-green)]" />
                     <h3 className="font-bold text-[var(--text-primary)]">Pay via UPI</h3>
@@ -166,12 +166,12 @@ export default function PaymentModal({
                         Send {formatInr(amountInr)} directly to your expert&apos;s UPI ID, then confirm below.
                       </p>
                       <div className="flex items-center gap-3 mb-4">
-                        <code className="flex-1 bg-[var(--bg-base)] border border-[var(--border)] rounded-xl px-4 py-3 text-sm text-[var(--text-primary)] font-mono-sos">
+                        <code className="flex-1 bg-[var(--bg-base)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text-primary)] font-mono-sos">
                           {expertUpiId}
                         </code>
                         <button
                           onClick={handleCopy}
-                          className="w-11 h-11 shrink-0 rounded-xl bg-[var(--bg-base)] border border-[var(--border)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--color-green)] hover:border-[var(--color-green)]/50 transition-all"
+                          className="w-11 h-11 shrink-0 bg-[var(--bg-base)] border border-[var(--border)] flex items-center justify-center text-[var(--text-muted)] hover:text-[var(--color-green)] hover:border-[var(--color-green)]/50 transition-all"
                           title="Copy UPI ID"
                           aria-label="Copy UPI ID"
                         >
@@ -181,7 +181,7 @@ export default function PaymentModal({
                       <button
                         onClick={handleUpiSent}
                         disabled={loading !== null}
-                        className="w-full py-3 rounded-xl bg-[var(--color-green)]/10 border border-[var(--color-green)]/40 text-[var(--color-green)] text-sm font-bold hover:bg-[var(--color-green)]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                        className="w-full py-3 bg-[var(--color-green)]/10 border border-[var(--color-green)]/40 text-[var(--color-green)] text-sm font-bold hover:bg-[var(--color-green)]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                       >
                         {loading === "upi" ? <Loader2 size={16} className="animate-spin" /> : null}
                         I&apos;ve Sent the Payment
@@ -196,7 +196,7 @@ export default function PaymentModal({
                 </div>
 
                 {/* Razorpay — card / UPI / netbanking checkout. Off: see src/config/payments.ts */}
-                {PAYMENTS.onlineCheckout && <div className="p-6 bg-[var(--bg-surface)] border border-[var(--border)] rounded-2xl">
+                {PAYMENTS.onlineCheckout && <div className="p-6 bg-[var(--bg-surface)] border border-[var(--border)]">
                   <div className="flex items-center gap-3 mb-2">
                     <CreditCard size={20} className="text-[var(--color-primary)]" />
                     <h3 className="font-bold text-[var(--text-primary)]">Pay online</h3>
@@ -207,7 +207,7 @@ export default function PaymentModal({
                   <button
                     onClick={handleRazorpay}
                     disabled={loading !== null}
-                    className="w-full py-3 rounded-xl bg-[var(--color-primary)]/10 border border-[var(--color-primary)]/40 text-[var(--text-primary)] text-sm font-bold hover:bg-[var(--color-primary)]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                    className="w-full py-3 bg-[var(--color-primary)]/10 border border-[var(--color-primary)]/40 text-[var(--text-primary)] text-sm font-bold hover:bg-[var(--color-primary)]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                   >
                     {loading === "razorpay" ? <Loader2 size={16} className="animate-spin" /> : null}
                     Pay {formatInr(amountInr)}
@@ -216,7 +216,7 @@ export default function PaymentModal({
                     <button
                       onClick={handleMockRazorpay}
                       disabled={loading !== null}
-                      className="mt-3 w-full py-2 rounded-xl border border-dashed border-[var(--border-strong)] text-[var(--text-faint)] text-xs font-mono-sos uppercase tracking-widest hover:text-[var(--text-primary)] transition-all disabled:opacity-50"
+                      className="mt-3 w-full py-2 border border-dashed border-[var(--border-strong)] text-[var(--text-faint)] text-xs font-mono-sos uppercase tracking-widest hover:text-[var(--text-primary)] transition-all disabled:opacity-50"
                     >
                       Dev only: simulate payment
                     </button>
@@ -310,14 +310,14 @@ function PaidReceipt({
         <button
           type="button"
           onClick={() => window.print()}
-          className="flex-1 flex items-center justify-center gap-2 border border-[var(--border-strong)] rounded-2xl py-4 font-mono-sos text-xs tracking-widest uppercase text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+          className="flex-1 flex items-center justify-center gap-2 border border-[var(--border-strong)] py-4 font-mono-sos text-xs tracking-widest uppercase text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
         >
           <Printer size={14} /> Print / PDF
         </button>
         <button
           type="button"
           onClick={onClose}
-          className="btn-sos-filled flex-1 py-4 text-sm text-center justify-center rounded-2xl tracking-widest"
+          className="btn-sos-filled flex-1 py-4 text-sm text-center justify-center tracking-widest"
         >
           Done
         </button>

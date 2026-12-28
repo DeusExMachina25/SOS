@@ -77,7 +77,7 @@ export default function FeedbackPrompt({
         rows={2}
         placeholder="What helped most? What could be better?"
         aria-label="Comment"
-        className="w-full bg-transparent border border-[var(--border-strong)] rounded-2xl px-4 py-3 text-sm text-[var(--text-primary)] font-inter focus:outline-none focus:border-[var(--text-primary)]"
+        className="w-full bg-transparent border border-[var(--border-strong)] px-4 py-3 text-sm text-[var(--text-primary)] font-inter focus:outline-none focus:border-[var(--text-primary)]"
       />
       <label className="flex items-center gap-2 text-xs font-inter text-[var(--text-muted)] cursor-pointer">
         <input type="checkbox" checked={mayQuote} onChange={(e) => setMayQuote(e.target.checked)} />
@@ -88,7 +88,7 @@ export default function FeedbackPrompt({
           type="button"
           onClick={send}
           disabled={busy}
-          className="px-5 py-2 text-xs font-bold rounded-2xl bg-[var(--color-primary)]/10 text-[var(--color-primary)] border border-[var(--color-primary)]/30 hover:bg-[var(--color-primary)] hover:text-[var(--bg-base)] transition-colors disabled:opacity-50"
+          className="px-5 py-2 text-xs font-bold bg-[var(--color-primary)]/10 text-[var(--color-primary)] border border-[var(--color-primary)]/30 hover:bg-[var(--color-primary)] hover:text-[var(--bg-base)] transition-colors disabled:opacity-50"
         >
           {busy ? "Sending…" : "Send feedback"}
         </button>

@@ -51,6 +51,7 @@
 .story .home .draw { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
 .story .home .draw text { font-family: Syne, sans-serif; font-weight: 700; fill: var(--ink); text-anchor: middle; }
 .story .home .draw .dim { font: 400 9px "Space Mono", monospace; letter-spacing: .1em; fill: var(--soft); }
+.story .home .draw .tag { font: 400 6.4px "Space Mono", monospace; letter-spacing: .1em; text-transform: uppercase; fill: var(--soft); }
 .story .home .draw .deg { font: 400 5px "Space Mono", monospace; fill: var(--soft); }
 .story .home .draw .hand { font: italic 400 21px "Bodoni Moda", serif; fill: var(--clay); text-anchor: start; }
 .story .big { position: absolute; inset: 0; z-index: 6; display: flex; align-items: center; justify-content: center; font-size: clamp(130px, 25vw, 440px); line-height: 1; pointer-events: none; }
