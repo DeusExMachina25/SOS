@@ -185,7 +185,7 @@ export default function ClientDashboard() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {nextSession ? (
               <TodayCard
-                tone={1}
+                tone="feature"
                 eyebrow={`${nextSession.date} • ${nextSession.time}`}
                 title={nextSession.title}
                 status={nextSession.paymentStatus === "unpaid" ? "Pay to unlock" : relativeDay(nextSession.startsAt) || "Booked"}
@@ -197,7 +197,7 @@ export default function ClientDashboard() {
               />
             ) : (
               <TodayCard
-                tone={1}
+                tone="feature"
                 eyebrow="Nothing scheduled"
                 title="Book a session with an expert"
                 actionLabel="Book a session"
@@ -251,7 +251,7 @@ export default function ClientDashboard() {
             action={
               <Link
                 href="/sketch"
-                className="flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-base)] px-3 py-2 font-mono-sos text-[9px] tracking-[0.2em] text-[var(--text-primary)] transition-colors hover:border-[var(--color-primary)]"
+                className="flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-base)] px-3 py-2 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-primary)] transition-colors hover:border-[var(--color-primary)]"
               >
                 <PencilRuler size={12} strokeWidth={1.75} /> Sketch a plan
               </Link>
@@ -295,7 +295,7 @@ export default function ClientDashboard() {
             <button
               type="button"
               onClick={() => setIsBooking(true)}
-              className="flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-base)] px-3 py-2 font-mono-sos text-[9px] tracking-[0.2em] text-[var(--text-primary)] transition-colors hover:border-[var(--color-primary)]"
+              className="flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-base)] px-3 py-2 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-primary)] transition-colors hover:border-[var(--color-primary)]"
             >
               <Video size={12} strokeWidth={1.75} /> Book
             </button>
@@ -304,7 +304,7 @@ export default function ClientDashboard() {
           Schedule
         </SectionHeading>
         <MiniCalendar sessionDays={sessionDays} dueDays={dueDays} legend={{ session: "Session", due: "Payment due" }} />
-        <h3 className="mt-2 font-mono-sos text-[9px] tracking-[0.25em] text-[var(--text-faint)]">Coming up</h3>
+        <h3 className="mt-2 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">Coming up</h3>
         <ScheduleList items={comingUp} empty="Nothing yet. Sessions, messages and shared files appear here." />
       </aside>
 

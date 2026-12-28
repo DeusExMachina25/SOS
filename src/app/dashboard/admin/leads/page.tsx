@@ -41,8 +41,8 @@ export default function AdminLeadsPage() {
   return (
     <div className="w-full flex flex-col gap-5">
       <div>
-        <h1 className="font-display text-3xl font-bold text-[var(--text-primary)]">Leads</h1>
-        <p className="font-mono-sos text-[10px] tracking-[0.25em] text-[var(--text-faint)] mt-2">EVERY FORM SENT FROM THE SITE · REPLY WITHIN A DAY</p>
+        <h2 className="sr-only">Leads</h2>
+        <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">EVERY FORM SENT FROM THE SITE · REPLY WITHIN A DAY</p>
       </div>
 
       {error && <p role="alert" className="text-sm text-[var(--color-orange)]">{error}</p>}
@@ -52,10 +52,10 @@ export default function AdminLeadsPage() {
           <button
             key={s}
             onClick={() => setFilter(s)}
-            className={`text-left border p-5 bg-[var(--bg-surface)] ${filter === s ? "border-[var(--text-primary)]" : "border-[var(--border)]"}`}
+            className={`text-left dash-card p-5 bg-[var(--tint-plain)] ${filter === s ? "!border-[var(--color-orange)]" : ""}`}
           >
-            <p className="font-mono-sos text-[9px] tracking-[0.25em] text-[var(--text-faint)] mb-4">{STATUS_LABEL[s].toUpperCase()}</p>
-            <p className="font-display text-3xl text-[var(--text-primary)]">{leads.filter((l) => l.status === s).length}</p>
+            <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)] mb-4">{STATUS_LABEL[s].toUpperCase()}</p>
+            <p className="font-editorial text-[40px] leading-none tabular-nums text-[var(--text-primary)]">{leads.filter((l) => l.status === s).length}</p>
           </button>
         ))}
       </div>
@@ -72,13 +72,13 @@ export default function AdminLeadsPage() {
           {visible.map((l) => {
             const wa = whatsappLink(l.phone);
             return (
-              <div key={l.id} className="border border-[var(--border)] bg-[var(--bg-surface)] p-5 flex flex-col gap-3">
+              <div key={l.id} className="dash-card bg-[var(--tint-plain)] p-5 flex flex-col gap-3">
                 <div className="flex flex-wrap justify-between gap-3">
                   <div>
                     <p className="font-display text-lg text-[var(--text-primary)]">
                       {l.fullName}
                       {l.city ? <span className="text-[var(--text-muted)]">, {l.city}</span> : null}
-                      {l.livesAbroad ? <span className="ml-2 text-[10px] font-mono-sos tracking-widest text-[var(--color-orange)]">ABROAD</span> : null}
+                      {l.livesAbroad ? <span className="ml-2 text-[11px] font-mono-sos tracking-widest text-[var(--color-orange)]">ABROAD</span> : null}
                     </p>
                     <p className="text-xs text-[var(--text-muted)] font-inter">
                       {new Date(l.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })} · {l.source.replace("_", " ")}
@@ -116,7 +116,7 @@ export default function AdminLeadsPage() {
                     onChange={(e) => setNotes((n) => ({ ...n, [l.id]: e.target.value }))}
                     maxLength={2000}
                     placeholder="Note (only admins see this)"
-                    className="flex-1 bg-transparent border border-[var(--border-strong)] px-3 py-2 text-sm text-[var(--text-primary)]"
+                    className="min-w-0 flex-1 bg-transparent border border-[var(--border-strong)] px-3 py-2 text-sm text-[var(--text-primary)]"
                   />
                   <button
                     onClick={() => change(l, { adminNote: notes[l.id] ?? l.adminNote ?? "" })}
@@ -132,8 +132,8 @@ export default function AdminLeadsPage() {
       )}
 
       {campaigns.length > 0 && (
-        <div className="border border-[var(--border)] bg-[var(--bg-surface)] p-5">
-          <p className="font-mono-sos text-[9px] tracking-[0.25em] text-[var(--text-faint)] mb-4">WHICH ADS BRING LEADS</p>
+        <div className="dash-card bg-[var(--tint-plain)] p-5">
+          <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)] mb-4">WHICH ADS BRING LEADS</p>
           <table className="w-full text-sm font-inter text-[var(--text-muted)]">
             <thead>
               <tr className="text-left text-[var(--text-faint)]"><th className="py-1 font-normal">Campaign</th><th className="py-1 font-normal text-right">Leads</th><th className="py-1 font-normal text-right">Booked</th></tr>

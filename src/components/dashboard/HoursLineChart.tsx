@@ -29,7 +29,7 @@ export default function HoursLineChart({ data, days }: { data: number[]; days: s
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex justify-between items-center text-[9px] font-mono-sos text-[var(--text-faint)] tracking-widest uppercase">
+      <div className="flex justify-between items-center text-[11px] font-mono-sos text-[var(--text-faint)] tracking-widest uppercase">
         <span>Last 7 Days (hrs)</span>
         <span>Peak: {Math.max(...data, 0).toFixed(1)}h</span>
       </div>

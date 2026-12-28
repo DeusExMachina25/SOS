@@ -172,16 +172,16 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 250 }}
-              className="glass-panel p-10 max-w-lg w-full relative border-organic shadow-[0_40px_80px_rgba(0,0,0,0.8)] backdrop-blur-2xl"
+              className="glass-panel p-6 sm:p-10 max-w-lg w-full relative"
             >
               <button 
                 onClick={() => setIsBooking(false)}
-                className="absolute top-8 right-8 text-[var(--text-muted)] hover:text-white transition-colors p-2 hover:bg-[var(--bg-surface-2)] z-50"
+                className="absolute top-4 right-4 sm:top-8 sm:right-8 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors p-2 hover:bg-[var(--bg-surface-2)] z-50"
               >
                 <X size={24} />
               </button>
               
-              <h2 className="font-inter text-3xl font-light tracking-[0.10em] uppercase mb-4 text-embossed">Book a Session</h2>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] pr-12 mb-4">Book a Session</h2>
               <p className="text-xs text-[var(--text-muted)] mb-10 uppercase font-mono-sos tracking-widest">
                 {(() => {
                   const ex = dbExperts.find((e) => e.id === selectedExpertId);
@@ -267,7 +267,7 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
                           >
                             {t.label}
                             {t.viewerLabel && (
-                              <span className="block text-[10px] font-normal opacity-70 mt-0.5">{t.viewerLabel} for you</span>
+                              <span className="block text-[11px] font-normal opacity-70 mt-0.5">{t.viewerLabel} for you</span>
                             )}
                           </button>
                         ))}

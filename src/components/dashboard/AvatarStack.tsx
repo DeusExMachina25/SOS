@@ -4,7 +4,7 @@ interface AvatarStackProps {
   max?: number;
 }
 
-function initials(name: string): string {
+export function initials(name: string): string {
   const parts = name.replace(/^(dr|mr|mrs|ms)\.?\s+/i, "").trim().split(/\s+/);
   return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase() || "?";
 }
@@ -22,13 +22,13 @@ export default function AvatarStack({ names, max = 4 }: AvatarStackProps) {
         <span
           key={name}
           title={name}
-          className={`flex h-8 w-8 items-center justify-center border-2 border-[var(--bg-base)] bg-[var(--color-primary-deep)] font-mono-sos text-[9px] tracking-normal text-[#FFDAB9] ${i > 0 ? "-ml-2" : ""}`}
+          className={`flex h-8 w-8 items-center justify-center border-2 border-[var(--bg-base)] bg-[var(--color-primary-deep)] font-mono-sos text-[11px] tracking-normal text-[#FFDAB9] ${i > 0 ? "-ml-2" : ""}`}
         >
           {initials(name)}
         </span>
       ))}
       {extra > 0 && (
-        <span className="-ml-2 flex h-8 w-8 items-center justify-center border-2 border-[var(--bg-base)] bg-[var(--bg-base)] font-mono-sos text-[9px] tracking-normal text-[var(--text-primary)]">
+        <span className="-ml-2 flex h-8 w-8 items-center justify-center border-2 border-[var(--bg-base)] bg-[var(--bg-base)] font-mono-sos text-[11px] tracking-normal text-[var(--text-primary)]">
           +{extra}
         </span>
       )}

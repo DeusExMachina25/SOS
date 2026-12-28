@@ -74,7 +74,7 @@ export default function ExpertAvailabilityPage() {
       <header className="mb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-[var(--border)] pb-8">
         <div>
           {/* The page title is in the top bar; this line only says what the page is for. */}
-          <p className="font-mono-sos text-[9px] tracking-[0.25em] text-[var(--text-faint)]">Set your weekly consultation hours</p>
+          <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">Set your weekly consultation hours</p>
         </div>
       </header>
 

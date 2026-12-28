@@ -21,7 +21,7 @@ export default function ExpertApplicationBanner({ status }: { status: ExpertStat
       {notice.cta && (
         <Link
           href={notice.cta.href}
-          className="shrink-0 border border-[var(--color-primary)] px-4 py-2 font-mono-sos text-[10px] tracking-[0.2em] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-2)]"
+          className="shrink-0 border border-[var(--color-primary)] px-4 py-2 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-2)]"
         >
           {notice.cta.label.toUpperCase()}
         </Link>

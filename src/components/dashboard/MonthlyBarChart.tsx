@@ -21,7 +21,7 @@ export default function MonthlyBarChart({
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
-      className="w-full overflow-visible"
+      className="w-full max-w-[640px] overflow-visible"
       role="img"
       aria-label={caption}
     >

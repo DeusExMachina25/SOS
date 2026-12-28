@@ -2,7 +2,7 @@
 
 Read this first if you are picking up SOS work (human or agent). Update it after every big change.
 
-_Last updated: 2026-12-27_
+_Last updated: 2026-12-28_
 
 ## What SOS is
 An expert second-opinion marketplace for home design: clients book paid video sessions with independent
@@ -18,6 +18,7 @@ Realtime), LiveKit video, direct UPI payments (Razorpay is in the code but off),
 | `src/lib/` | Payments, email, data queries, the floor-plan engine (`lib/plan`) |
 | `src/config/` | Page layouts, home story timings, articles, session steps, payments switch |
 | `src/components/story/` | Scroll engine, styles and wrapper for the Home, Us and Platter stories |
+| `src/app/dashboard/dashboard.css` | The dashboard's look: colours, glow, ruler, pop-ups. Scoped to `.dash` |
 | `src/config/articles.ts` | Editorial articles. An article goes live when it has a `date` and a `body` |
 | `src/config/payments.ts` | Payments are direct UPI; the Razorpay route is off here |
 | `supabase/migrations/` | Ordered, idempotent SQL; `supabase/deploy/all_migrations.sql` is the combined file CI checks |
@@ -27,7 +28,17 @@ Realtime), LiveKit video, direct UPI payments (Razorpay is in the code but off),
 | `docs/marketing/ad-launch-kit.md` | Ad links with utm tags, audiences, messages, budget, what to measure |
 | `src/config/offers.ts` | Quote Check price, length and what's included (one place) |
 
-## Current state (2026-12-27): dashboards finished
+## Current state (2026-12-28): dashboard matches the site
+Branch `sdzrdycl/project-thread-xjat01`, styling only (no database or payment change):
+- `src/app/dashboard/dashboard.css` re-points the shared colour tokens inside `.dash`, using the values in
+  `src/components/story/story.css`. Change dashboard colours there; the public pages and `/sketch` don't read it.
+- Type: Syne (`font-display`) for page and section titles, Bodoni (`font-editorial`) for figures and card titles,
+  Space Mono for labels at 10px or more. Kept from the owner's earlier picks: the layout, rounded cards, square chips.
+- `tone="feature"` is the solid Ultra Violet card. Use it once per page, for what needs the person first.
+- The role in the dashboard shell comes from `dashboardRole(pathname)`. Don't go back to `includes("/expert")`:
+  it matched `/dashboard/admin/experts` and showed admins the expert menu.
+
+## Earlier state (2026-12-27): dashboards finished
 Branch `sdzrdycl/project-thread-ox4ksf`:
 - **Session notes** (`0025_session_notes.sql`, `src/lib/data/sessionNotes.ts`, `SessionNotesPanel.tsx`). The client
   writes a brief (at booking, or on Sessions until the call starts); the expert writes the follow-up (the Quote Check's

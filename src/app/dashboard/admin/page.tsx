@@ -39,7 +39,7 @@ export default function AdminOverviewPage() {
   return (
     <div className="w-full flex flex-col gap-5">
       <div>
-        <p className="font-mono-sos text-[10px] tracking-[0.25em] text-[var(--text-faint)]">ADMIN CONSOLE</p>
+        <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">ADMIN CONSOLE</p>
         {errors.map((e) => (
           <p key={e} role="alert" className="font-mono-sos text-xs text-[var(--color-orange)] mt-2">{e}</p>
         ))}
@@ -55,9 +55,9 @@ export default function AdminOverviewPage() {
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
         <Panel title="Applications to review" subtitle="EXPERTS" href="/dashboard/admin/experts">
           {experts === null ? (
-            <p className="font-mono-sos text-[10px] tracking-[0.2em] text-[var(--text-faint)]">LOADING…</p>
+            <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">LOADING…</p>
           ) : waiting.length === 0 ? (
-            <p className="font-mono-sos text-[10px] tracking-[0.2em] text-[var(--text-faint)]">NOTHING WAITING</p>
+            <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">NOTHING WAITING</p>
           ) : (
             <ul className="divide-y divide-[var(--border)] -my-2">
               {waiting.map((e) => (
@@ -67,7 +67,7 @@ export default function AdminOverviewPage() {
                       <span className="block font-inter text-xs font-semibold text-[var(--text-primary)] truncate">{e.fullName}</span>
                       <span className="block font-inter text-[11px] text-[var(--text-muted)] truncate">{e.professionalTitle}</span>
                     </span>
-                    <span className="font-mono-sos text-[9px] tracking-[0.2em] text-[var(--color-orange)] shrink-0">REVIEW</span>
+                    <span className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--color-orange)] shrink-0">REVIEW</span>
                   </Link>
                 </li>
               ))}
@@ -77,9 +77,9 @@ export default function AdminOverviewPage() {
 
         <Panel title="Payouts ready to send" subtitle="MONEY" href="/dashboard/admin/payouts">
           {payouts === null ? (
-            <p className="font-mono-sos text-[10px] tracking-[0.2em] text-[var(--text-faint)]">LOADING…</p>
+            <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">LOADING…</p>
           ) : toSend.length === 0 ? (
-            <p className="font-mono-sos text-[10px] tracking-[0.2em] text-[var(--text-faint)]">NOTHING TO SEND</p>
+            <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">NOTHING TO SEND</p>
           ) : (
             <ul className="divide-y divide-[var(--border)] -my-2">
               {toSend.map((p) => (

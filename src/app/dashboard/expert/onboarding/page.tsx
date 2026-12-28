@@ -75,7 +75,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="mb-2 block font-mono-sos text-[10px] tracking-[0.2em] text-[var(--text-faint)]">
+      <label htmlFor={id} className="mb-2 block font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">
         {label.toUpperCase()}
         {required && <span className="text-[var(--color-orange)]"> *</span>}
       </label>
@@ -170,11 +170,11 @@ export default function ExpertOnboardingPage() {
     const notice = applicationNotice(status);
     return (
       <div className="max-w-2xl">
-        <h1 className="font-display text-3xl font-bold text-[var(--text-primary)]">Your profile</h1>
+        <h2 className="sr-only">Your profile</h2>
         <p className="mt-4 font-inter text-sm text-[var(--text-muted)]">
           {status === "approved" ? "Your profile is approved and live." : notice?.text}
         </p>
-        <Link href="/dashboard/expert" className="mt-6 inline-block border border-[var(--color-primary)] px-5 py-3 font-mono-sos text-[10px] tracking-[0.2em] text-[var(--text-primary)] hover:bg-[var(--bg-surface-2)]">
+        <Link href="/dashboard/expert" className="mt-6 inline-block border border-[var(--color-primary)] px-5 py-3 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-primary)] hover:bg-[var(--bg-surface-2)]">
           BACK TO DASHBOARD
         </Link>
       </div>
@@ -185,15 +185,15 @@ export default function ExpertOnboardingPage() {
     return (
       <div className="max-w-2xl" role="status">
         <Check size={28} className="text-[var(--color-green)]" />
-        <h1 className="mt-4 font-display text-3xl font-bold text-[var(--text-primary)]">Thank you. Your profile is with us.</h1>
+        <h2 className="mt-4 font-display text-2xl font-bold tracking-[-0.03em] text-[var(--text-primary)]">Thank you. Your profile is with us.</h2>
         <p className="mt-4 font-inter text-sm leading-relaxed text-[var(--text-muted)]">
           We review every application by hand. You&apos;ll appear in the directory, and clients will be able to book you, as soon as it&apos;s approved. You can keep improving your profile until then.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/dashboard/expert/availability" className="border border-[var(--color-primary)] px-5 py-3 font-mono-sos text-[10px] tracking-[0.2em] text-[var(--text-primary)] hover:bg-[var(--bg-surface-2)]">
+          <Link href="/dashboard/expert/availability" className="border border-[var(--color-primary)] px-5 py-3 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-primary)] hover:bg-[var(--bg-surface-2)]">
             SET YOUR WEEKLY HOURS
           </Link>
-          <Link href="/dashboard/expert" className="border border-[var(--border-strong)] px-5 py-3 font-mono-sos text-[10px] tracking-[0.2em] text-[var(--text-muted)] hover:text-[var(--text-primary)]">
+          <Link href="/dashboard/expert" className="border border-[var(--border-strong)] px-5 py-3 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-muted)] hover:text-[var(--text-primary)]">
             GO TO DASHBOARD
           </Link>
         </div>
@@ -206,7 +206,7 @@ export default function ExpertOnboardingPage() {
   return (
     <form onSubmit={submit} noValidate className="max-w-3xl flex flex-col gap-8" aria-label="Expert profile">
       <div>
-        <h1 className="font-display text-3xl font-bold text-[var(--text-primary)]">{submittedBefore ? "Edit your profile" : "Complete your profile"}</h1>
+        <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-[var(--text-primary)]">{submittedBefore ? "Edit your profile" : "Complete your profile"}</h2>
         <p className="mt-3 font-inter text-sm leading-relaxed text-[var(--text-muted)]">
           {submittedBefore
             ? "Your profile is waiting for review. You can still change anything here."
@@ -216,7 +216,7 @@ export default function ExpertOnboardingPage() {
 
       {needsPassword && (
         <fieldset className="border border-[var(--border)] bg-[var(--bg-surface)] p-6">
-          <legend className="px-2 font-mono-sos text-[10px] tracking-[0.25em] text-[var(--text-faint)]">CHOOSE A PASSWORD</legend>
+          <legend className="px-2 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">CHOOSE A PASSWORD</legend>
           <p className="mb-5 font-inter text-xs text-[var(--text-muted)]">
             This is how you&apos;ll sign in next time{email ? <> (with <strong className="text-[var(--text-primary)]">{email}</strong>)</> : null}. The link in your invitation works once.
           </p>
@@ -232,7 +232,7 @@ export default function ExpertOnboardingPage() {
       )}
 
       <fieldset className="grid gap-5 sm:grid-cols-2 border border-[var(--border)] bg-[var(--bg-surface)] p-6">
-        <legend className="px-2 font-mono-sos text-[10px] tracking-[0.25em] text-[var(--text-faint)]">ABOUT YOU</legend>
+        <legend className="px-2 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">ABOUT YOU</legend>
         <Field id="ob-title" label="Professional title" required error={errors.title}>
           <input id="ob-title" value={form.title} onChange={set("title")} placeholder="e.g. Landscape Architect" className={inputClass} aria-invalid={!!errors.title} aria-describedby={errors.title ? "ob-title-error" : undefined} />
         </Field>
@@ -265,7 +265,7 @@ export default function ExpertOnboardingPage() {
       </fieldset>
 
       <fieldset className="grid gap-5 sm:grid-cols-2 border border-[var(--border)] bg-[var(--bg-surface)] p-6">
-        <legend className="px-2 font-mono-sos text-[10px] tracking-[0.25em] text-[var(--text-faint)]">BOOKINGS AND PAYMENT</legend>
+        <legend className="px-2 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">BOOKINGS AND PAYMENT</legend>
         <Field id="ob-rate" label="Rate per session (₹)" required error={errors.rate} hint={`A one-hour session, between ₹${RATE_MIN.toLocaleString("en-IN")} and ₹${RATE_MAX.toLocaleString("en-IN")}.`}>
           <input id="ob-rate" inputMode="numeric" value={form.rate} onChange={set("rate")} className={inputClass} aria-invalid={!!errors.rate} aria-describedby={errors.rate ? "ob-rate-error" : undefined} />
         </Field>
@@ -291,7 +291,7 @@ export default function ExpertOnboardingPage() {
         <button
           type="submit"
           disabled={saving}
-          className="flex items-center gap-2 border border-[var(--color-primary)] bg-[var(--bg-surface-2)] px-8 py-4 font-mono-sos text-[11px] tracking-[0.25em] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-base)] disabled:opacity-50"
+          className="flex items-center gap-2 border border-[var(--color-primary)] bg-[var(--bg-surface-2)] px-8 py-4 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-base)] disabled:opacity-50"
         >
           {saving && <Loader2 size={14} className="animate-spin" />}
           {submittedBefore ? "SAVE CHANGES" : "SUBMIT FOR REVIEW"}

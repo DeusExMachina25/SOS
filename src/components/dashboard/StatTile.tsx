@@ -40,7 +40,7 @@ export default function StatTile({ label, value, unit, icon: Icon, delta, note, 
     >
       <div className="flex items-center gap-2">
         {Icon && <Icon size={13} className="text-[var(--text-muted)] shrink-0" strokeWidth={1.75} />}
-        <span className="font-mono-sos text-[9px] tracking-[0.22em] text-[var(--text-muted)]">{label}</span>
+        <span className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-muted)]">{label}</span>
       </div>
 
       <div className="mt-4 flex items-end justify-between gap-3">
@@ -56,7 +56,7 @@ export default function StatTile({ label, value, unit, icon: Icon, delta, note, 
       <div className="mt-3 flex items-center gap-2 min-h-[16px]">
         {delta ? (
           <>
-            <span className="inline-flex items-center gap-1 font-mono-sos text-[10px] tracking-wider text-[var(--text-primary)]">
+            <span className="inline-flex items-center gap-1 font-mono-sos text-[11px] tracking-wider text-[var(--text-primary)]">
               <Arrow size={11} strokeWidth={2} />
               {Math.abs(delta.pct)}%
             </span>

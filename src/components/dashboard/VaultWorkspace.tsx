@@ -108,9 +108,9 @@ export default function VaultWorkspace({ role }: { role: "client" | "expert" }) 
 
   const getFileIcon = (mimeType: string | null, name: string) => {
     switch (fileKindOf(mimeType, name)) {
-      case 'pdf': return <FileText size={24} className="text-red-400" />;
+      case 'pdf': return <FileText size={24} className="text-[var(--color-green)]" />;
       case 'image': return <ImageIcon size={24} className="text-[var(--color-primary)]" />;
-      case 'archive': return <Archive size={24} className="text-yellow-400" />;
+      case 'archive': return <Archive size={24} className="text-[var(--color-orange)]" />;
       default: return <FileText size={24} className="text-[var(--text-muted)]" />;
     }
   };
@@ -136,14 +136,14 @@ export default function VaultWorkspace({ role }: { role: "client" | "expert" }) 
       <header className="mb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-[var(--border)] pb-8">
         <div>
           {/* The page title is in the top bar; this line only says what the page is for. */}
-          <p className="font-mono-sos text-[9px] tracking-[0.25em] text-[var(--text-faint)]">Files for your sessions, private to you and your expert</p>
+          <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">Files for your sessions, private to you and your expert</p>
         </div>
-        <div className="flex gap-4 items-start w-full md:w-auto">
+        <div className="flex min-w-0 gap-4 items-start w-full md:w-auto">
           {sessions.length > 0 && (
             <select
               value={selectedSessionId}
               onChange={(e) => setSelectedSessionId(e.target.value)}
-              className="bg-[var(--bg-surface-2)] border border-[var(--border-strong)] px-4 py-3 text-xs font-mono-sos uppercase tracking-widest outline-none focus:border-[var(--color-green)] text-[var(--text-primary)] transition-colors cursor-pointer"
+              className="w-full min-w-0 truncate bg-[var(--bg-surface-2)] border border-[var(--border-strong)] px-4 py-3 text-xs font-mono-sos uppercase tracking-widest outline-none focus:border-[var(--color-green)] text-[var(--text-primary)] transition-colors cursor-pointer"
               title="Session new uploads attach to"
             >
               {sessions.map((s) => (
@@ -192,7 +192,7 @@ export default function VaultWorkspace({ role }: { role: "client" | "expert" }) 
       >
         <div className="flex gap-4 text-xs font-mono-sos text-[var(--text-faint)] tracking-widest pointer-events-none">
           <span className="bg-[var(--bg-base)] px-4 py-2 border border-[var(--border)]">MAX 50MB</span>
-          <span className="bg-[var(--bg-base)] px-4 py-2 border border-[var(--border)] text-[var(--color-green)]/70">PRIVATE STORAGE</span>
+          <span className="bg-[var(--bg-base)] px-4 py-2 border border-[var(--border)] text-[var(--color-green)]">PRIVATE STORAGE</span>
         </div>
       </MagneticDropZone>
 
@@ -243,12 +243,12 @@ export default function VaultWorkspace({ role }: { role: "client" | "expert" }) 
               </div>
 
               <h3 className="font-bold text-sm text-[var(--text-primary)] truncate mb-1" title={file.name}>{file.name}</h3>
-              <p className="text-[10px] text-[var(--text-muted)] font-mono-sos uppercase tracking-widest mb-6">
+              <p className="text-[11px] text-[var(--text-muted)] font-mono-sos uppercase tracking-widest mb-6">
                 {formatFileSize(file.sizeBytes)} • {new Date(file.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
               </p>
 
               <div className="mt-auto pt-4 border-t border-[var(--border)] flex justify-between items-center">
-                <span className="text-[10px] text-[var(--text-faint)] font-mono-sos uppercase tracking-widest">Added by</span>
+                <span className="text-[11px] text-[var(--text-faint)] font-mono-sos uppercase tracking-widest">Added by</span>
                 <span className="text-xs font-bold text-[var(--text-muted)]">{file.uploaderName}</span>
               </div>
             </div>

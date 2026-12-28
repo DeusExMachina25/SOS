@@ -44,7 +44,7 @@ export default function MiniCalendar({ sessionDays, dueDays = new Set(), legend 
 
       <div className="mt-4 grid grid-cols-7 gap-1 text-center" role="grid" aria-label={title}>
         {WEEKDAY_LABELS.map((d) => (
-          <span key={d} role="columnheader" className="pb-2 font-mono-sos text-[8px] tracking-[0.15em] text-[var(--text-faint)]">
+          <span key={d} role="columnheader" className="pb-2 font-mono-sos text-[10px] tracking-[0.12em] text-[var(--text-faint)]">
             {d}
           </span>
         ))}
@@ -79,7 +79,7 @@ export default function MiniCalendar({ sessionDays, dueDays = new Set(), legend 
       </div>
 
       {legend && (
-        <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 font-mono-sos text-[8px] tracking-[0.18em] text-[var(--text-muted)]">
+        <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 font-mono-sos text-[10px] tracking-[0.12em] text-[var(--text-muted)]">
           <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 bg-[var(--color-primary)]" /> Today</span>
           <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 bg-[var(--tint-2)] border border-[var(--border-strong)]" /> {legend.session}</span>
           {legend.due && (

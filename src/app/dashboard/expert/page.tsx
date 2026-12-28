@@ -172,7 +172,7 @@ export default function ExpertDashboard() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {nextSession ? (
               <TodayCard
-                tone={1}
+                tone="feature"
                 eyebrow={`${nextSession.date} • ${nextSession.time}`}
                 title={nextSession.title}
                 status={nextSession.paymentStatus === "unpaid" ? "Awaiting payment" : relativeDay(nextSession.startsAt) || "Booked"}
@@ -186,7 +186,7 @@ export default function ExpertDashboard() {
               />
             ) : (
               <TodayCard
-                tone={1}
+                tone="feature"
                 eyebrow="Nothing scheduled"
                 title="No consultations booked yet"
                 actionLabel="Open sessions"
@@ -280,7 +280,7 @@ export default function ExpertDashboard() {
           dueDays={toDays(awaitingClientPay)}
           legend={{ session: "Consultation", due: "Awaiting payment" }}
         />
-        <h3 className="mt-2 font-mono-sos text-[9px] tracking-[0.25em] text-[var(--text-faint)]">Coming up</h3>
+        <h3 className="mt-2 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">Coming up</h3>
         <ScheduleList
           empty="No upcoming consultations."
           items={upcoming.slice(0, 5).map((s, i) => ({

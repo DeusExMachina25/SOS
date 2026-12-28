@@ -129,19 +129,19 @@ export default function PaymentModal({
           initial={{ scale: 0.95, opacity: 0, y: 20 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.95, opacity: 0, y: 20 }}
-          className="glass-panel p-10 max-w-lg w-full relative border-organic shadow-[0_40px_80px_rgba(0,0,0,0.8)]"
+          className="glass-panel p-6 sm:p-10 max-w-lg w-full relative"
         >
           <button
             onClick={onClose}
             aria-label="Close"
-            className="absolute top-8 right-8 text-[var(--text-muted)] hover:text-white transition-colors p-2 hover:bg-[var(--bg-surface-2)] z-50"
+            className="absolute top-4 right-4 sm:top-8 sm:right-8 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors p-2 hover:bg-[var(--bg-surface-2)] z-50"
           >
             <X size={24} />
           </button>
 
           {mode === "choose" ? (
             <>
-              <h2 className="font-display text-4xl font-bold mb-4 text-embossed">Complete Payment</h2>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] pr-12 mb-4">Complete Payment</h2>
               <p className="text-lg text-[var(--text-muted)] mb-2">
                 {formatInr(amountInr)} to {expertName}
               </p>

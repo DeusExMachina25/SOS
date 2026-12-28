@@ -60,7 +60,7 @@ function VideoCallContent() {
 
   if (!livekitUrl) {
     return (
-      <div className="h-[80vh] bg-[var(--bg-base)] rounded-3xl overflow-hidden border border-[var(--border)] flex flex-col items-center justify-center p-8 text-center">
+      <div className="h-[80vh] dash-card bg-[var(--tint-plain)] overflow-hidden border border-[var(--border)] flex flex-col items-center justify-center p-8 text-center">
         <p className="text-red-400 font-mono-sos text-sm mb-4">CONFIGURATION ERROR</p>
         <p className="text-xs text-[var(--text-muted)] max-w-md">
           NEXT_PUBLIC_LIVEKIT_URL is not configured in your environment variables.
@@ -70,7 +70,7 @@ function VideoCallContent() {
   }
 
   return (
-    <div className="h-[80vh] bg-[var(--bg-base)] rounded-3xl overflow-hidden border border-[var(--border)] flex flex-col shadow-[0_30px_60px_rgba(0,0,0,0.4)]">
+    <div className="h-[80vh] dash-card bg-[var(--tint-plain)] overflow-hidden border border-[var(--border)] flex flex-col">
       <header className="p-4 border-b border-[var(--border)] bg-[var(--bg-surface)] backdrop-blur-md flex justify-between items-center z-10 relative">
         <div>
           <h1 className="font-bold text-lg">{sessionName}</h1>

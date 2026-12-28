@@ -24,10 +24,10 @@ export default function TodayCard({ tone, eyebrow, title, status, people = [], a
     <article className={`dash-card relative flex min-h-[176px] flex-col justify-between p-5 sm:p-6 ${toneBg(tone)}`}>
       <div className="flex items-start justify-between gap-3">
         {eyebrow ? (
-          <p className="font-mono-sos text-[9px] tracking-[0.22em] text-[var(--text-muted)]">{eyebrow}</p>
+          <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-muted)]">{eyebrow}</p>
         ) : <span />}
         {status && (
-          <span className="shrink-0 border border-[var(--border-strong)] bg-[var(--bg-base)] px-2.5 py-1 font-mono-sos text-[9px] tracking-[0.18em] text-[var(--text-primary)]">
+          <span className="shrink-0 border border-[var(--border-strong)] bg-[var(--bg-base)] px-2.5 py-1 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-primary)]">
             {status}
           </span>
         )}

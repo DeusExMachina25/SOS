@@ -37,10 +37,10 @@ export function sortForList(list: Session[], now = Date.now()) {
 }
 
 export const dashButton =
-  "inline-flex items-center justify-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-base)] px-4 py-2.5 font-mono-sos text-[9px] tracking-[0.2em] text-[var(--text-primary)] transition-colors hover:border-[var(--color-primary)] disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-base)] px-4 py-2.5 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-primary)] transition-colors hover:border-[var(--color-primary)] disabled:opacity-50";
 
 export const dashButtonFilled =
-  "inline-flex items-center justify-center gap-2 border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 py-2.5 font-mono-sos text-[9px] tracking-[0.2em] text-[var(--bg-base)] transition-opacity hover:opacity-90 disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 py-2.5 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--bg-base)] transition-opacity hover:opacity-90 disabled:opacity-50";
 
 export function PageHeader({
   title,
@@ -62,7 +62,7 @@ export function PageHeader({
       <div>
         {/* The big page title lives in the shared top bar; this is a section label for screen readers. */}
         <h2 className="sr-only">{title}</h2>
-        <p className="font-mono-sos text-[9px] tracking-[0.25em] text-[var(--text-faint)]">{subtitle}</p>
+        <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">{subtitle}</p>
       </div>
       <div className="flex w-full items-stretch gap-3 md:w-auto">
         {onQuery && (
@@ -102,13 +102,13 @@ export function FilterTabs({
           role="tab"
           aria-selected={value === f.value}
           onClick={() => onChange(f.value)}
-          className={`border px-3 py-2 font-mono-sos text-[9px] tracking-[0.2em] transition-colors ${
+          className={`border px-3 py-2 font-mono-sos text-[11px] tracking-[0.12em] transition-colors ${
             value === f.value
               ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-base)]"
               : "border-[var(--border-strong)] bg-[var(--bg-base)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
           }`}
         >
-          {f.label} <span className="tabular-nums opacity-70">({counts[f.value]})</span>
+          {f.label} <span className="tabular-nums opacity-85">({counts[f.value]})</span>
         </button>
       ))}
     </div>
@@ -155,10 +155,10 @@ export function SessionCard({
   return (
     <article className={`dash-card flex flex-col p-5 sm:p-6 ${muted ? "bg-[var(--tint-plain)]" : "bg-[var(--tint-1)]"}`}>
       <div className="flex items-start justify-between gap-3">
-        <p className="font-mono-sos text-[9px] tracking-[0.22em] text-[var(--text-muted)]">
+        <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-muted)]">
           {session.date} • {session.time} • {session.duration}
         </p>
-        <span className="shrink-0 border border-[var(--border-strong)] bg-[var(--bg-base)] px-2.5 py-1 font-mono-sos text-[9px] tracking-[0.18em] text-[var(--text-primary)]">
+        <span className="shrink-0 border border-[var(--border-strong)] bg-[var(--bg-base)] px-2.5 py-1 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-primary)]">
           {status}
         </span>
       </div>

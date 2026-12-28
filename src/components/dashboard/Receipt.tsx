@@ -52,8 +52,8 @@ export default function Receipt({
     >
       <div className="text-center">
         <p className="text-[11px] tracking-[0.35em] font-bold">SOS</p>
-        <p className="mt-1 text-[10px] tracking-[0.25em] uppercase opacity-70">{heading}</p>
-        {reference && <p className="mt-1 text-[9px] tracking-[0.2em] opacity-50">{reference}</p>}
+        <p className="mt-1 text-[11px] tracking-[0.12em] uppercase opacity-70">{heading}</p>
+        {reference && <p className="mt-1 text-[11px] tracking-[0.12em] opacity-50">{reference}</p>}
       </div>
 
       <Divider />
@@ -79,7 +79,7 @@ export default function Receipt({
       </dl>
 
       <div className="mt-3 border-t-2 border-[var(--bg-base)] pt-3 flex justify-between text-sm font-bold">
-        <span className="uppercase tracking-[0.15em]">{total.label}</span>
+        <span className="uppercase tracking-[0.12em]">{total.label}</span>
         <span className="tabular-nums">{total.value}</span>
       </div>
 
@@ -96,7 +96,7 @@ export default function Receipt({
         </div>
       )}
 
-      {note && <p className="mt-5 text-center text-[10px] leading-relaxed opacity-60">{note}</p>}
+      {note && <p className="mt-5 text-center text-[11px] leading-relaxed opacity-60">{note}</p>}
     </motion.div>
   );
 
