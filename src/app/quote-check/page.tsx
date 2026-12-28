@@ -4,7 +4,7 @@ import QuoteCheckForm from "@/components/leads/QuoteCheckForm";
 import { QUOTE_CHECK } from "@/config/offers";
 import { DEFAULT_EXPERTS } from "@/components/blocks/experts/expertsData";
 import { formatInr } from "@/lib/data/format";
-import { SITE } from "@/lib/site";
+import { SITE, whatsappChatUrl } from "@/lib/site";
 
 const price = formatInr(QUOTE_CHECK.priceInr);
 
@@ -155,7 +155,7 @@ export default function QuoteCheckPage() {
             {SITE.whatsapp && (
               <>
                 {" "}or{" "}
-                <a className="underline underline-offset-4" href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hi, I'd like a quote check.")}`} target="_blank" rel="noopener">
+                <a className="underline underline-offset-4" href={whatsappChatUrl("Hi SOS, I'd like a Quote Check on my interior quote.") ?? undefined} target="_blank" rel="noopener">
                   message us on WhatsApp
                 </a>
               </>

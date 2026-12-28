@@ -48,7 +48,7 @@ expert dashboard don't mix.
 | Variable | Value |
 |---|---|
 | `ADMIN_EMAIL` | `admin@your-domain` |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Support number, e.g. `919876543210`. Shows a WhatsApp link in the footer and on `/quote-check` |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Support number, e.g. `919876543210`. Shows the floating "Chat on WhatsApp" button on public pages and WhatsApp links in the footer and on `/quote-check`. Empty hides them all. Redeploy after changing it (it is read at build time) |
 | `NEXT_PUBLIC_LEGAL_NAME` | e.g. `SOS (Second Opinion Studios)` |
 | `NEXT_PUBLIC_LEGAL_FORM` | `a partnership firm of Shravani Reddy and Sudhamshu Reddy` |
 | `NEXT_PUBLIC_GRIEVANCE_OFFICER` | The partner who answers privacy complaints |

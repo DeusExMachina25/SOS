@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { SITE } from "@/lib/site";
+import { SITE, whatsappChatUrl } from "@/lib/site";
 
 const LINKS = [
   { href: "/quote-check", label: "Quote check" },
@@ -34,7 +34,7 @@ export default function SiteFooter() {
           ))}
           {SITE.whatsapp && (
             <a
-              href={`https://wa.me/${SITE.whatsapp}`}
+              href={whatsappChatUrl() ?? undefined}
               target="_blank"
               rel="noopener"
               className="font-mono-sos text-xs tracking-widest uppercase text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors py-2"
