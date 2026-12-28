@@ -48,7 +48,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const card = async (title: string) => (await screen.findByText(title)).closest("div.glass-panel") as HTMLElement;
+const card = async (title: string) => (await screen.findByText(title)).closest("article") as HTMLElement;
 
 describe("Client sessions: badges", () => {
   it("says the money is held only while the session is ahead, and plain Paid afterwards", async () => {
