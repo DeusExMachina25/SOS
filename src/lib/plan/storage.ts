@@ -48,18 +48,55 @@ export function parsePlan(raw: unknown): Plan | null {
   };
 }
 
-export function loadDraft(): Plan | null {
+/** A plan's name and drawing, with ids and kind left out, to compare two plans by what they show. */
+function shape(p: Plan): string {
+  return JSON.stringify([
+    p.name,
+    p.walls.map((w) => [w.a, w.b, w.style]),
+    p.openings.map((o) => [o.kind, p.walls.findIndex((w) => w.id === o.wallId), o.t, o.width]),
+    p.rooms.map((m) => [m.name, m.x, m.y, m.w, m.h]),
+    p.items.map((i) => [i.type, i.x, i.y, i.rotation, i.w, i.h]),
+  ]);
+}
+
+/** True when a plan is still exactly one of the starting examples. */
+export function isUntouchedExample(plan: Plan, examples: Plan[]): boolean {
+  const s = shape(plan);
+  return examples.some((e) => shape(e) === s);
+}
+
+const draftKey = (kind: PlanKind) => `${DRAFT_KEY}.${kind}`;
+
+function read(key: string): Plan | null {
   try {
-    const raw = window.localStorage.getItem(DRAFT_KEY);
+    const raw = window.localStorage.getItem(key);
     return raw ? parsePlan(JSON.parse(raw)) : null;
   } catch {
     return null;
   }
 }
 
+/**
+ * The sketch kept in this browser for one kind of plan (home, garden or plot).
+ * Each kind keeps its own sketch, so switching between them never mixes them up.
+ */
+export function loadDraftFor(kind: PlanKind): Plan | null {
+  const plan = read(draftKey(kind));
+  return plan && plan.kind === kind ? plan : null;
+}
+
+/** Which kind was open last, and its sketch. */
+export function loadDraft(): Plan | null {
+  const last = read(DRAFT_KEY);
+  if (!last) return null;
+  return loadDraftFor(last.kind) ?? last;
+}
+
 export function saveDraft(plan: Plan): void {
   try {
-    window.localStorage.setItem(DRAFT_KEY, JSON.stringify(plan));
+    const text = JSON.stringify(plan);
+    window.localStorage.setItem(draftKey(plan.kind), text);
+    window.localStorage.setItem(DRAFT_KEY, text);
   } catch {
     /* storage full or blocked: the plan still works, it just won't survive a refresh */
   }
