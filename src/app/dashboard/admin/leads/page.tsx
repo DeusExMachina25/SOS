@@ -55,7 +55,7 @@ export default function AdminLeadsPage() {
             className={`text-left dash-card p-5 bg-[var(--tint-plain)] ${filter === s ? "!border-[var(--color-orange)]" : ""}`}
           >
             <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)] mb-4">{STATUS_LABEL[s].toUpperCase()}</p>
-            <p className="font-editorial text-[40px] leading-none tabular-nums text-[var(--text-primary)]">{leads.filter((l) => l.status === s).length}</p>
+            <p className="font-display font-bold text-[30px] tracking-[-0.03em] leading-none tabular-nums text-[var(--text-primary)]">{leads.filter((l) => l.status === s).length}</p>
           </button>
         ))}
       </div>

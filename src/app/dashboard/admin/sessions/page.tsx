@@ -105,7 +105,7 @@ export default function AdminSessionsPage() {
           {visible.map((s) => (
             <li key={s.id} className="dash-card bg-[var(--tint-plain)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="min-w-0">
-                <p className="font-inter text-sm font-semibold text-[var(--text-primary)] truncate">{s.title}</p>
+                <p className="font-inter text-sm font-medium text-[var(--text-primary)] truncate">{s.title}</p>
                 <p className="font-inter text-xs text-[var(--text-muted)] mt-1 truncate">{s.clientName} with {s.expertName}</p>
                 <p className="font-mono-sos text-[11px] text-[var(--text-faint)] mt-1">{s.date} • {s.time} • {s.status}</p>
               </div>

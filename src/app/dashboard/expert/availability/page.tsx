@@ -134,7 +134,7 @@ export default function ExpertAvailabilityPage() {
               <div className="space-y-3">
                 {dayRules.map((rule) => (
                   <div key={rule.id} className="p-4 bg-[var(--bg-surface-2)] border border-[var(--border)] flex items-center justify-between">
-                    <div className="flex items-center gap-3 text-sm font-semibold text-[var(--text-primary)]">
+                    <div className="flex items-center gap-3 text-sm font-medium text-[var(--text-primary)]">
                       <Clock size={14} className="text-[var(--color-primary)]" /> {rule.startTime} – {rule.endTime}
                     </div>
                     <button

@@ -64,7 +64,7 @@ export default function AdminOverviewPage() {
                 <li key={e.id} className="py-3">
                   <Link href="/dashboard/admin/experts" className="flex items-center justify-between gap-3 hover:text-[var(--color-primary)]">
                     <span className="min-w-0">
-                      <span className="block font-inter text-xs font-semibold text-[var(--text-primary)] truncate">{e.fullName}</span>
+                      <span className="block font-inter text-xs font-medium text-[var(--text-primary)] truncate">{e.fullName}</span>
                       <span className="block font-inter text-[11px] text-[var(--text-muted)] truncate">{e.professionalTitle}</span>
                     </span>
                     <span className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--color-orange)] shrink-0">REVIEW</span>
@@ -86,7 +86,7 @@ export default function AdminOverviewPage() {
                 <li key={p.id} className="py-3">
                   <Link href="/dashboard/admin/payouts" className="flex items-center justify-between gap-3 hover:text-[var(--color-primary)]">
                     <span className="min-w-0">
-                      <span className="block font-inter text-xs font-semibold text-[var(--text-primary)] truncate">{p.expertName}</span>
+                      <span className="block font-inter text-xs font-medium text-[var(--text-primary)] truncate">{p.expertName}</span>
                       <span className="block font-inter text-[11px] text-[var(--text-muted)] truncate">{TRANSFER_LABEL[p.type]} · {p.sessionTitle}</span>
                     </span>
                     <span className="font-display text-base text-[var(--text-primary)] shrink-0">{formatInr(p.amountInr)}</span>

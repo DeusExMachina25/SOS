@@ -8,7 +8,7 @@ import type { Session } from "@/lib/data/types";
 
 /**
  * Shared pieces of the client and expert Sessions pages, in the Overview's
- * style: rounded cards (--dash-radius), square chips and buttons, editorial
+ * style: rounded cards (--dash-radius), square chips and buttons, Syne
  * titles, mono labels.
  */
 
@@ -162,7 +162,7 @@ export function SessionCard({
           {status}
         </span>
       </div>
-      <h3 className="mt-4 font-editorial text-[22px] leading-[1.1] tracking-tight text-[var(--text-primary)] sm:text-[26px]">{session.title}</h3>
+      <h3 className="mt-4 font-display font-bold text-[19px] leading-[1.15] tracking-[-0.02em] text-[var(--text-primary)] sm:text-[21px]">{session.title}</h3>
       <p className="mt-1 font-inter text-sm text-[var(--text-muted)]">{person}</p>
       {badge && <div className="mt-4">{badge}</div>}
       {actions && <div className="mt-5 flex flex-wrap gap-2">{actions}</div>}

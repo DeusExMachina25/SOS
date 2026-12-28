@@ -88,7 +88,7 @@ export default function FeedbackPrompt({
           type="button"
           onClick={send}
           disabled={busy}
-          className="px-5 py-2 text-xs font-bold bg-[var(--color-primary)]/10 text-[var(--color-primary)] border border-[var(--color-primary)]/30 hover:bg-[var(--color-primary)] hover:text-[var(--bg-base)] transition-colors disabled:opacity-50"
+          className="dash-action px-5 py-2 bg-[var(--color-primary)]/10 text-[var(--color-primary)] border border-[var(--color-primary)]/30 hover:bg-[var(--color-primary)] hover:text-[var(--bg-base)] transition-colors disabled:opacity-50"
         >
           {busy ? "Sending…" : "Send feedback"}
         </button>

@@ -72,7 +72,7 @@ export default function AdminPayoutsPage() {
         ].map(([label, value, note]) => (
           <div key={label} className="dash-card bg-[var(--tint-plain)] p-5">
             <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)] mb-4">{label}</p>
-            <p className="font-editorial text-[40px] leading-none tabular-nums text-[var(--text-primary)]">{value}</p>
+            <p className="font-display font-bold text-[30px] tracking-[-0.03em] leading-none tabular-nums text-[var(--text-primary)]">{value}</p>
             <p className="font-inter text-[11px] text-[var(--text-muted)] mt-2">{note}</p>
           </div>
         ))}
@@ -115,7 +115,7 @@ export default function AdminPayoutsPage() {
 
                 <div className="min-w-0">
                   <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">PAY TO</p>
-                  <p className="font-inter text-sm font-semibold text-[var(--text-primary)] mt-1 truncate">{p.expertName}</p>
+                  <p className="font-inter text-sm font-medium text-[var(--text-primary)] mt-1 truncate">{p.expertName}</p>
                   {p.expertUpiId ? (
                     <button
                       onClick={() => copy(p.id, p.expertUpiId!)}

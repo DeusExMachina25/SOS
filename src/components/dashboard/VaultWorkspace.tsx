@@ -197,12 +197,12 @@ export default function VaultWorkspace({ role }: { role: "client" | "expert" }) 
       </MagneticDropZone>
 
       {/* TABS */}
-      <div className="flex gap-8 mb-8 border-b border-[var(--border)]">
+      <div className="flex justify-between sm:justify-start gap-3 sm:gap-8 mb-8 border-b border-[var(--border)]">
         {["All Files", "Shared with Me", "My Uploads"].map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`pb-4 text-sm font-bold tracking-wide transition-all border-b-2 ${
+            className={`dash-action max-sm:!text-[11px] max-sm:!tracking-[0.02em] whitespace-nowrap pb-4 transition-all border-b-2 ${
               activeTab === tab
                 ? "text-[var(--text-primary)] border-[var(--color-green)]"
                 : "text-[var(--text-muted)] border-transparent hover:text-[var(--text-primary)] hover:border-[var(--border-strong)]"
@@ -242,14 +242,14 @@ export default function VaultWorkspace({ role }: { role: "client" | "expert" }) 
                 </div>
               </div>
 
-              <h3 className="font-bold text-sm text-[var(--text-primary)] truncate mb-1" title={file.name}>{file.name}</h3>
+              <h3 className="font-medium text-sm text-[var(--text-primary)] truncate mb-1" title={file.name}>{file.name}</h3>
               <p className="text-[11px] text-[var(--text-muted)] font-mono-sos uppercase tracking-widest mb-6">
                 {formatFileSize(file.sizeBytes)} • {new Date(file.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
               </p>
 
               <div className="mt-auto pt-4 border-t border-[var(--border)] flex justify-between items-center">
                 <span className="text-[11px] text-[var(--text-faint)] font-mono-sos uppercase tracking-widest">Added by</span>
-                <span className="text-xs font-bold text-[var(--text-muted)]">{file.uploaderName}</span>
+                <span className="text-xs font-medium text-[var(--text-muted)]">{file.uploaderName}</span>
               </div>
             </div>
           ))}

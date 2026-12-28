@@ -204,7 +204,7 @@ export default function ChatWorkspace() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex justify-between items-center mb-1 gap-2">
-                      <h3 className={`text-sm text-[var(--text-primary)] truncate ${count ? "font-extrabold" : "font-bold"}`}>{thread.counterpartName}</h3>
+                      <h3 className={`text-sm text-[var(--text-primary)] truncate ${count ? "font-medium" : "font-normal"}`}>{thread.counterpartName}</h3>
                       <span className="text-[11px] text-[var(--text-faint)] font-mono-sos shrink-0">{formatMessageTime(thread.lastMessageAt)}</span>
                     </div>
                     <div className="flex items-center justify-between gap-2">
@@ -243,7 +243,7 @@ export default function ChatWorkspace() {
                   {initials(activeThread.counterpartName)}
                 </div>
                 <div>
-                  <h2 className="font-bold text-lg text-[var(--text-primary)]">{activeThread.counterpartName}</h2>
+                  <h2 className="font-editorial text-[24px] leading-tight tracking-tight text-[var(--text-primary)]">{activeThread.counterpartName}</h2>
                 </div>
               </div>
             </div>
@@ -297,7 +297,7 @@ export default function ChatWorkspace() {
                 <button
                   onClick={handleSend}
                   disabled={sending || !messageInput.trim()}
-                  className="bg-[var(--text-primary)] text-[var(--bg-base)] px-8 py-4 text-sm font-bold hover:bg-[var(--color-orange)] hover:text-[var(--bg-base)] transition-colors shadow-md disabled:opacity-50"
+                  className="bg-[var(--text-primary)] text-[var(--bg-base)] dash-action px-8 py-4 hover:bg-[var(--color-orange)] hover:text-[var(--bg-base)] transition-colors shadow-md disabled:opacity-50"
                 >
                   Send
                 </button>

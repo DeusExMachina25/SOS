@@ -149,7 +149,7 @@ export default function AdminExpertsPage() {
               <li key={e.id} className="dash-card bg-[var(--tint-plain)] p-5 flex flex-col gap-4">
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
-                    <h2 className="font-inter text-base font-semibold text-[var(--text-primary)] truncate">{e.fullName}</h2>
+                    <h2 className="font-inter text-base font-medium text-[var(--text-primary)] truncate">{e.fullName}</h2>
                     <p className="font-inter text-xs text-[var(--color-primary)] mt-1">{e.professionalTitle}{e.firm ? ` · ${e.firm}` : ""}</p>
                   </div>
                   <span className={`shrink-0 border px-2 py-1 font-mono-sos text-[11px] tracking-[0.12em] ${STATUS_STYLE[e.status]}`}>

@@ -229,7 +229,7 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
                     min={todayDateInput()}
                     value={sessionDate}
                     onChange={(e) => setSessionDate(e.target.value)}
-                    className="w-full bg-[var(--bg-base)] border border-[var(--border-strong)] px-6 py-4 text-sm outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] [color-scheme:dark] transition-colors shadow-inner font-bold"
+                    className="w-full bg-[var(--bg-base)] border border-[var(--border-strong)] px-6 py-4 text-sm outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] [color-scheme:dark] transition-colors shadow-inner font-medium"
                   />
 
                   <div className="mt-6" aria-live="polite">
@@ -259,7 +259,7 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
                             role="radio"
                             aria-checked={selectedSlot === t.startsAt}
                             onClick={() => setSelectedSlot(t.startsAt)}
-                            className={`py-3 border text-sm font-bold transition-all ${
+                            className={`dash-action py-3 border transition-all ${
                               selectedSlot === t.startsAt
                                 ? "bg-[var(--text-primary)] text-[var(--bg-base)] border-[var(--text-primary)]"
                                 : "bg-[var(--bg-base)] text-[var(--text-primary)] border-[var(--border-strong)] hover:border-[var(--color-primary)]"

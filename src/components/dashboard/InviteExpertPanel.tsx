@@ -92,7 +92,7 @@ export default function InviteExpertPanel({ onInvited }: { onInvited: () => void
     <section aria-label="Invite an expert" className="border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="font-inter text-base font-semibold text-[var(--text-primary)]">Invite an expert</h2>
+          <h2 className="font-inter text-base font-medium text-[var(--text-primary)]">Invite an expert</h2>
           <p className="mt-1 font-inter text-xs text-[var(--text-muted)]">They get a link to set a password and complete their profile. You&apos;ll review it before they&apos;re listed.</p>
         </div>
         <button type="button" onClick={() => { setOpen(false); setError(""); setFieldErrors({}); }} className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-muted)] hover:text-[var(--text-primary)]">

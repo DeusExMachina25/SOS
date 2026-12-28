@@ -37,6 +37,9 @@ import { dashboardRole } from "@/lib/dashboardRole";
 import "./dashboard.css";
 import { totalUnread, badgeText, unreadLabel } from "@/lib/data/unread";
 
+/** Geist, the scroll stories' body font. The root layout doesn't load it, so each area that uses it does (see StoryPage). */
+const BODY_FONT = "https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;700&display=swap";
+
 export default function DashboardLayout({
   children,
 }: {
@@ -268,6 +271,7 @@ export default function DashboardLayout({
      own overflow-y-auto to scroll and for h-full children to resolve. */
   return (
     <div className="dash h-[100dvh] overflow-hidden flex relative">
+      <link rel="stylesheet" href={BODY_FONT} precedence="default" />
       {/* The ruler and scan line from the scroll stories */}
       <div className="dash-rule" aria-hidden="true" />
       <div className="dash-scan" aria-hidden="true" />
@@ -386,12 +390,12 @@ export default function DashboardLayout({
                         autoComplete="name"
                         onChange={(e) => { setNameInput(e.target.value); setNameError(""); }}
                         onKeyDown={(e) => { if (e.key === "Enter" && !nameSaving) handleSaveName(); }}
-                        className="flex-1 min-w-0 bg-[var(--bg-base)] border border-[var(--border-strong)] px-6 py-4 text-lg outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] transition-colors font-bold"
+                        className="flex-1 min-w-0 bg-[var(--bg-base)] border border-[var(--border-strong)] px-6 py-4 text-lg outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] transition-colors font-medium"
                       />
                       <button
                         onClick={handleSaveName}
                         disabled={nameSaving || nameInput.trim() === displayName}
-                        className="px-6 bg-[var(--bg-surface-2)] border border-[var(--border-strong)] text-[var(--text-primary)] text-xs font-bold hover:border-[var(--color-green)] transition-all disabled:opacity-50 flex items-center gap-2"
+                        className="px-6 bg-[var(--bg-surface-2)] border border-[var(--border-strong)] text-[var(--text-primary)] dash-action hover:border-[var(--color-green)] transition-all disabled:opacity-50 flex items-center gap-2"
                       >
                         {nameSaved ? <Check size={14} className="text-[var(--color-green)]" aria-label="Saved" /> : nameSaving ? "..." : "Save"}
                       </button>
@@ -403,8 +407,8 @@ export default function DashboardLayout({
                   <div>
                     <label className="block text-xs font-mono-sos text-[var(--text-faint)] mb-3 tracking-widest flex items-center gap-2"><Moon size={14} className="text-[var(--color-primary)]"/> INTERFACE THEME</label>
                     <div className="flex bg-[var(--bg-base)] border border-[var(--border-strong)] p-1">
-                      <button onClick={() => { setTheme("dark"); document.documentElement.setAttribute("data-theme", "dark"); localStorage.setItem("sos-theme", "dark"); }} aria-pressed={theme === "dark"} className={`flex-1 py-3 text-xs font-bold transition-all ${theme === "dark" ? "bg-[var(--text-primary)] text-[var(--bg-base)]" : "text-[var(--text-muted)]"}`}>Dark</button>
-                      <button onClick={() => { setTheme("light"); document.documentElement.setAttribute("data-theme", "light"); localStorage.setItem("sos-theme", "light"); }} aria-pressed={theme === "light"} className={`flex-1 py-3 text-xs font-bold transition-all ${theme === "light" ? "bg-[var(--text-primary)] text-[var(--bg-base)]" : "text-[var(--text-muted)]"}`}>Light</button>
+                      <button onClick={() => { setTheme("dark"); document.documentElement.setAttribute("data-theme", "dark"); localStorage.setItem("sos-theme", "dark"); }} aria-pressed={theme === "dark"} className={`dash-action flex-1 py-3 transition-all ${theme === "dark" ? "bg-[var(--text-primary)] text-[var(--bg-base)]" : "text-[var(--text-muted)]"}`}>Dark</button>
+                      <button onClick={() => { setTheme("light"); document.documentElement.setAttribute("data-theme", "light"); localStorage.setItem("sos-theme", "light"); }} aria-pressed={theme === "light"} className={`dash-action flex-1 py-3 transition-all ${theme === "light" ? "bg-[var(--text-primary)] text-[var(--bg-base)]" : "text-[var(--text-muted)]"}`}>Light</button>
                     </div>
                   </div>
                 </div>
@@ -421,12 +425,12 @@ export default function DashboardLayout({
                           value={upiId}
                           onChange={(e) => { setUpiId(e.target.value); setUpiError(""); }}
                           placeholder="yourname@upi"
-                          className="flex-1 min-w-0 bg-[var(--bg-base)] border border-[var(--border-strong)] px-6 py-4 text-sm outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] transition-colors font-bold"
+                          className="flex-1 min-w-0 bg-[var(--bg-base)] border border-[var(--border-strong)] px-6 py-4 text-sm outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] transition-colors font-medium"
                         />
                         <button
                           onClick={handleSaveUpi}
                           disabled={upiSaving}
-                          className="px-6 bg-[var(--bg-surface-2)] border border-[var(--border-strong)] text-[var(--text-primary)] text-xs font-bold hover:border-[var(--color-green)] transition-all disabled:opacity-50 flex items-center gap-2"
+                          className="px-6 bg-[var(--bg-surface-2)] border border-[var(--border-strong)] text-[var(--text-primary)] dash-action hover:border-[var(--color-green)] transition-all disabled:opacity-50 flex items-center gap-2"
                         >
                           {upiSaved ? <Check size={14} className="text-[var(--color-green)]" aria-label="Saved" /> : upiSaving ? "..." : "Save"}
                         </button>
@@ -448,7 +452,7 @@ export default function DashboardLayout({
                           value={expertZone}
                           disabled={!expertZone || zoneSaving}
                           onChange={(e) => handleZoneChange(e.target.value)}
-                          className="w-full bg-[var(--bg-base)] border border-[var(--border-strong)] px-6 py-4 text-sm outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] transition-colors appearance-none cursor-pointer font-bold disabled:opacity-60"
+                          className="w-full bg-[var(--bg-base)] border border-[var(--border-strong)] px-6 py-4 text-sm outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] transition-colors appearance-none cursor-pointer font-medium disabled:opacity-60"
                         >
                           {!expertZone && <option value="">Loading…</option>}
                           {[...new Set([...(expertZone ? [expertZone] : []), ...COMMON_TIME_ZONES])]
@@ -461,7 +465,7 @@ export default function DashboardLayout({
                         <p className="text-[11px] text-[var(--text-faint)] mt-2 italic">*Your weekly availability and the dates clients pick are read in this timezone. Clients see your times converted to theirs.</p>
                       </>
                     ) : (
-                      <p className="text-sm text-[var(--text-primary)] font-bold px-1">
+                      <p className="text-sm text-[var(--text-primary)] font-medium px-1">
                         {describeTimeZone(viewerTimeZone())}
                         <span className="block text-[11px] text-[var(--text-faint)] mt-2 italic font-normal">*Taken from this device. Booking times are shown in your expert&apos;s timezone with your own time beside each one.</span>
                       </p>

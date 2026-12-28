@@ -73,7 +73,7 @@ function VideoCallContent() {
     <div className="h-[80vh] dash-card bg-[var(--tint-plain)] overflow-hidden border border-[var(--border)] flex flex-col">
       <header className="p-4 border-b border-[var(--border)] bg-[var(--bg-surface)] backdrop-blur-md flex justify-between items-center z-10 relative">
         <div>
-          <h1 className="font-bold text-lg">{sessionName}</h1>
+          <h1 className="font-medium text-lg">{sessionName}</h1>
           <p className="text-xs text-[var(--text-faint)]">
             Private room · only you and your counterpart can join
           </p>
@@ -85,7 +85,7 @@ function VideoCallContent() {
             }`}
           ></span>
           <span
-            className={`text-xs font-bold ${
+            className={`text-xs font-medium ${
               token ? "text-red-500" : "text-[var(--text-faint)]"
             }`}
           >

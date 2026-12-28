@@ -45,7 +45,7 @@ export default function StatTile({ label, value, unit, icon: Icon, delta, note, 
 
       <div className="mt-4 flex items-end justify-between gap-3">
         <div className="flex items-baseline gap-2 min-w-0">
-          <span className="font-editorial text-[40px] leading-none text-[var(--text-primary)] tracking-tight tabular-nums truncate">
+          <span className="font-display font-bold text-[30px] leading-none text-[var(--text-primary)] tracking-[-0.03em] tabular-nums truncate">
             {value}
           </span>
           {unit && <span className="font-inter text-xs text-[var(--text-muted)] font-light">{unit}</span>}

@@ -48,6 +48,23 @@
   --tint-4: #F0CDB6;
 }
 
+/* ── Type, by the same rules as the scroll stories ──
+   Syne for titles and figures, Bodoni for people's names (as on The Platter),
+   Geist for reading text, Space Mono for labels and buttons.
+   Syne and Bodoni have no rupee sign, so Geist follows them in the stack. */
+.dash, .dash .font-inter { font-family: Geist, Montserrat, "Helvetica Neue", Arial, sans-serif; }
+.dash .font-display { font-family: Syne, Geist, "Arial Black", sans-serif; }
+.dash .font-display, .dash .font-display .tabular-nums { font-variant-numeric: lining-nums; }
+.dash .font-editorial { font-family: "Bodoni Moda", Didot, Geist, Georgia, serif; }
+.dash .dash-action,
+.dash .btn-sos-filled {
+  font-family: "Space Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 /* One solid Ultra Violet card per page, like the violet section on Us. It carries
    its own light-on-violet tokens because it looks the same in both themes. */
 .dash .dash-feature {

@@ -119,7 +119,7 @@ export default function NotificationBell({ role, unreadThreads = [] }: { role: "
                       className={`mt-1.5 h-1.5 w-1.5 shrink-0 ${n.tone === "action" ? "bg-[var(--color-orange)]" : "bg-[var(--text-faint)]"}`}
                     />
                     <span className="min-w-0">
-                      <span className="block font-inter text-[12px] font-semibold text-[var(--text-primary)]">{n.title}</span>
+                      <span className="block font-inter text-[12px] font-medium text-[var(--text-primary)]">{n.title}</span>
                       <span className="block truncate font-inter text-[11px] text-[var(--text-muted)]">{n.detail}</span>
                     </span>
                   </Link>

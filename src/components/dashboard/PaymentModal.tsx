@@ -158,7 +158,7 @@ export default function PaymentModal({
                 <div className="p-6 bg-[var(--bg-surface)] border border-[var(--border-strong)]">
                   <div className="flex items-center gap-3 mb-4">
                     <Smartphone size={20} className="text-[var(--color-green)]" />
-                    <h3 className="font-bold text-[var(--text-primary)]">Pay via UPI</h3>
+                    <h3 className="font-medium text-[var(--text-primary)]">Pay via UPI</h3>
                   </div>
                   {expertUpiId ? (
                     <>
@@ -181,7 +181,7 @@ export default function PaymentModal({
                       <button
                         onClick={handleUpiSent}
                         disabled={loading !== null}
-                        className="w-full py-3 bg-[var(--color-green)]/10 border border-[var(--color-green)]/40 text-[var(--color-green)] text-sm font-bold hover:bg-[var(--color-green)]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                        className="dash-action w-full py-3 bg-[var(--color-green)]/10 border border-[var(--color-green)]/40 text-[var(--color-green)] hover:bg-[var(--color-green)]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                       >
                         {loading === "upi" ? <Loader2 size={16} className="animate-spin" /> : null}
                         I&apos;ve Sent the Payment
@@ -199,7 +199,7 @@ export default function PaymentModal({
                 {PAYMENTS.onlineCheckout && <div className="p-6 bg-[var(--bg-surface)] border border-[var(--border)]">
                   <div className="flex items-center gap-3 mb-2">
                     <CreditCard size={20} className="text-[var(--color-primary)]" />
-                    <h3 className="font-bold text-[var(--text-primary)]">Pay online</h3>
+                    <h3 className="font-medium text-[var(--text-primary)]">Pay online</h3>
                   </div>
                   <p className="text-xs text-[var(--text-muted)] mb-4">
                     Cards, UPI and netbanking via Razorpay. Your payment is held securely and released to your expert around the session.
@@ -207,7 +207,7 @@ export default function PaymentModal({
                   <button
                     onClick={handleRazorpay}
                     disabled={loading !== null}
-                    className="w-full py-3 bg-[var(--color-primary)]/10 border border-[var(--color-primary)]/40 text-[var(--text-primary)] text-sm font-bold hover:bg-[var(--color-primary)]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                    className="dash-action w-full py-3 bg-[var(--color-primary)]/10 border border-[var(--color-primary)]/40 text-[var(--text-primary)] hover:bg-[var(--color-primary)]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                   >
                     {loading === "razorpay" ? <Loader2 size={16} className="animate-spin" /> : null}
                     Pay {formatInr(amountInr)}
