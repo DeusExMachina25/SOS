@@ -89,7 +89,7 @@ export default function AdminOverviewPage() {
                       <span className="block font-inter text-xs font-medium text-[var(--text-primary)] truncate">{p.expertName}</span>
                       <span className="block font-inter text-[12px] text-[var(--text-muted)] truncate">{TRANSFER_LABEL[p.type]} · {p.sessionTitle}</span>
                     </span>
-                    <span className="font-display text-base text-[var(--text-primary)] shrink-0">{formatInr(p.amountInr)}</span>
+                    <span className="dash-title text-base text-[var(--text-primary)] shrink-0">{formatInr(p.amountInr)}</span>
                   </Link>
                 </li>
               ))}

@@ -72,7 +72,7 @@ export default function AdminPayoutsPage() {
         ].map(([label, value, note]) => (
           <div key={label} className="dash-card bg-[var(--tint-plain)] p-5">
             <p className="text-[12px] text-[var(--text-faint)] mb-4">{label}</p>
-            <p className="font-display text-[32px] leading-none tabular-nums text-[var(--text-primary)]">{value}</p>
+            <p className="dash-title text-[32px] leading-none tabular-nums text-[var(--text-primary)]">{value}</p>
             <p className="font-inter text-[12px] text-[var(--text-muted)] mt-2">{note}</p>
           </div>
         ))}
@@ -108,7 +108,7 @@ export default function AdminPayoutsPage() {
               <li key={p.id} className="dash-card bg-[var(--tint-plain)] p-5 grid grid-cols-1 lg:grid-cols-[1.3fr_1fr_1.4fr] gap-5 items-start">
                 <div className="min-w-0">
                   <p className="text-[12px] text-[var(--text-faint)]">{TRANSFER_LABEL[p.type]}</p>
-                  <p className="font-display text-2xl text-[var(--text-primary)] mt-1">{formatInr(p.amountInr)}</p>
+                  <p className="dash-title text-2xl text-[var(--text-primary)] mt-1">{formatInr(p.amountInr)}</p>
                   <p className="font-inter text-xs text-[var(--text-muted)] mt-2 truncate">{p.sessionTitle}</p>
                   <p className="font-inter text-[12px] text-[var(--text-faint)] truncate">Client {p.clientName} · session {p.sessionStatus}</p>
                 </div>

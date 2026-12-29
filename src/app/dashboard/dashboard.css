@@ -48,13 +48,23 @@
   --tint-4: #F0CDB6;
 }
 
-/* ── Type: "Clean and quiet", picked by the owner on 2026-12-28 ──
-   Geist everywhere, in normal case. Size and weight carry the order, so small
-   labels need no class of their own. The logo is the one exception. */
-.dash, .dash .font-inter, .dash .font-display, .dash :is(kbd, code) {
-  font-family: Geist, "Helvetica Neue", Arial, sans-serif;
+/* ── Type: the owner's reference is sarvam.ai (2026-12-29) ──
+   Its fonts, Season Mix and Matter, need a paid licence, so these are the closest
+   free ones: Hedvig Letters Serif for page, section and pop-up headings
+   (`font-display`), Instrument Sans for everything else. `dash-title` is a card
+   title or a figure. Normal case throughout. Instrument Sans has no rupee sign,
+   so Figtree follows it in the stack. */
+.dash, .dash .font-inter, .dash :is(kbd, code) {
+  font-family: "Instrument Sans", Figtree, "Helvetica Neue", Arial, sans-serif;
+  word-spacing: 0.08em; /* its word gaps are narrow: "1 due" read as "1due" */
 }
-.dash .font-display { font-weight: 500; letter-spacing: -0.03em; }
+.dash .font-display {
+  font-family: "Hedvig Letters Serif", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  word-spacing: 0.06em;
+}
+.dash .dash-title { font-weight: 500; letter-spacing: -0.015em; }
 .dash .dash-action,
 .dash .btn-sos-filled { font-size: 14px; font-weight: 500; }
 

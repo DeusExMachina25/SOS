@@ -243,7 +243,7 @@ export default function ChatWorkspace() {
                   {initials(activeThread.counterpartName)}
                 </div>
                 <div>
-                  <h2 className="font-display text-[24px] leading-tight text-[var(--text-primary)]">{activeThread.counterpartName}</h2>
+                  <h2 className="dash-title text-[24px] leading-tight text-[var(--text-primary)]">{activeThread.counterpartName}</h2>
                 </div>
               </div>
             </div>

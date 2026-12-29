@@ -31,7 +31,7 @@ export default function MiniCalendar({ sessionDays, dueDays = new Set(), legend 
   return (
     <div className="dash-card bg-[var(--tint-plain)] p-5">
       <div className="flex items-center justify-between">
-        <p className="font-display text-[18px] text-[var(--text-primary)]" aria-live="polite">{title}</p>
+        <p className="dash-title text-[18px] text-[var(--text-primary)]" aria-live="polite">{title}</p>
         <div className="flex gap-2">
           <button type="button" aria-label="Previous month" className={navBtn} onClick={() => setView((v) => shiftMonth(v.year, v.month, -1))}>
             <ChevronLeft size={14} strokeWidth={1.75} />

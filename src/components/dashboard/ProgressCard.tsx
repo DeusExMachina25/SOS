@@ -39,7 +39,7 @@ export default function ProgressCard({ tone, icon: Icon, category, meta, title, 
       </div>
 
       <p className="mt-5 text-[12px] text-[var(--text-muted)]">{meta}</p>
-      <h3 className="mt-1.5 font-display text-[24px] leading-tight text-[var(--text-primary)] truncate">{title}</h3>
+      <h3 className="mt-1.5 dash-title text-[24px] leading-tight text-[var(--text-primary)] truncate">{title}</h3>
 
       <div className="mt-4 space-y-3">
         {bars.map((bar) => {

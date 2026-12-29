@@ -32,10 +32,11 @@ Realtime), LiveKit video, direct UPI payments (Razorpay is in the code but off),
 Branch `sdzrdycl/project-thread-xjat01`, styling only (no database or payment change):
 - `src/app/dashboard/dashboard.css` re-points the shared colour tokens inside `.dash`, using the values in
   `src/components/story/story.css`. Change dashboard colours there; the public pages and `/sketch` don't read it.
-- Type is the owner's pick from four looks (2026-12-28, "Clean and quiet"): Geist everywhere, normal case, no
-  all-caps labels, 500 at the heaviest. `font-display` marks titles and figures; labels need no class. Don't bring
-  Syne, Bodoni or Space Mono back into `/dashboard` (the owner picked Geist over them); the public pages keep them.
-  `dashboard/layout.tsx` loads Geist, because the root layout doesn't.
+- Type follows the owner's reference, sarvam.ai (2026-12-29). Its fonts (Season Mix, Matter) are commercial, so the
+  dashboard uses the closest free ones: Hedvig Letters Serif (`font-display`) for page, section and pop-up headings,
+  Instrument Sans for everything else, with `dash-title` for card titles and figures. Normal case, no all-caps labels.
+  If the owner buys licences, swap the names in `dashboard.css` and `DASH_FONTS` in `dashboard/layout.tsx`.
+  Tried and replaced: Syne/Bodoni/Space Mono, then Geist alone. The public pages keep their own fonts.
 - Kept from the owner's earlier picks: the layout, rounded cards, square chips.
 - `tone="feature"` is the solid Ultra Violet card. Use it once per page, for what needs the person first.
 - The role in the dashboard shell comes from `dashboardRole(pathname)`. Don't go back to `includes("/expert")`:

@@ -8,7 +8,7 @@ import type { Session } from "@/lib/data/types";
 
 /**
  * Shared pieces of the client and expert Sessions pages, in the Overview's
- * style: rounded cards (--dash-radius), square chips and buttons, Geist
+ * style: rounded cards (--dash-radius), square chips and buttons, sans
  * titles, mono labels.
  */
 
@@ -102,7 +102,7 @@ export function FilterTabs({
           role="tab"
           aria-selected={value === f.value}
           onClick={() => onChange(f.value)}
-          className={`border px-3 py-2 text-[12px] transition-colors ${
+          className={`border px-2.5 sm:px-3 py-2 text-[12px] transition-colors ${
             value === f.value
               ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-base)]"
               : "border-[var(--border-strong)] bg-[var(--bg-base)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -162,7 +162,7 @@ export function SessionCard({
           {status}
         </span>
       </div>
-      <h3 className="mt-4 font-display text-[20px] leading-[1.15] text-[var(--text-primary)] sm:text-[22px]">{session.title}</h3>
+      <h3 className="mt-4 dash-title text-[20px] leading-[1.15] text-[var(--text-primary)] sm:text-[22px]">{session.title}</h3>
       <p className="mt-1 font-inter text-sm text-[var(--text-muted)]">{person}</p>
       {badge && <div className="mt-4">{badge}</div>}
       {actions && <div className="mt-5 flex flex-wrap gap-2">{actions}</div>}

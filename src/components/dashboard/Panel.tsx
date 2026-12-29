@@ -39,7 +39,7 @@ export default function Panel({
     >
       <header className="flex items-start justify-between gap-4 border-b border-[var(--border)] px-5 py-4 shrink-0">
         <div className="min-w-0">
-          <h2 className="font-display text-[18px] text-[var(--text-primary)] leading-tight truncate">
+          <h2 className="dash-title text-[18px] text-[var(--text-primary)] leading-tight truncate">
             {title}
           </h2>
           {subtitle && (

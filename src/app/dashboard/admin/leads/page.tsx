@@ -55,7 +55,7 @@ export default function AdminLeadsPage() {
             className={`text-left dash-card p-5 bg-[var(--tint-plain)] ${filter === s ? "!border-[var(--color-orange)]" : ""}`}
           >
             <p className="text-[12px] text-[var(--text-faint)] mb-4">{STATUS_LABEL[s]}</p>
-            <p className="font-display text-[32px] leading-none tabular-nums text-[var(--text-primary)]">{leads.filter((l) => l.status === s).length}</p>
+            <p className="dash-title text-[32px] leading-none tabular-nums text-[var(--text-primary)]">{leads.filter((l) => l.status === s).length}</p>
           </button>
         ))}
       </div>
@@ -75,7 +75,7 @@ export default function AdminLeadsPage() {
               <div key={l.id} className="dash-card bg-[var(--tint-plain)] p-5 flex flex-col gap-3">
                 <div className="flex flex-wrap justify-between gap-3">
                   <div>
-                    <p className="font-display text-lg text-[var(--text-primary)]">
+                    <p className="dash-title text-lg text-[var(--text-primary)]">
                       {l.fullName}
                       {l.city ? <span className="text-[var(--text-muted)]">, {l.city}</span> : null}
                       {l.livesAbroad ? <span className="ml-2 text-[12px] text-[var(--color-orange)]">Abroad</span> : null}

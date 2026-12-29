@@ -37,8 +37,9 @@ import { dashboardRole } from "@/lib/dashboardRole";
 import "./dashboard.css";
 import { totalUnread, badgeText, unreadLabel } from "@/lib/data/unread";
 
-/** Geist, the dashboard's only font and the scroll stories' body font. The root layout doesn't load it, so each area that uses it does (see StoryPage). */
-const BODY_FONT = "https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap";
+/** The dashboard's fonts (see dashboard.css). The root layout doesn't load them, so the public pages stay lighter. */
+const DASH_FONTS =
+  "https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Instrument+Sans:wght@400..500&family=Figtree:wght@400..500&display=swap";
 
 export default function DashboardLayout({
   children,
@@ -271,7 +272,7 @@ export default function DashboardLayout({
      own overflow-y-auto to scroll and for h-full children to resolve. */
   return (
     <div className="dash h-[100dvh] overflow-hidden flex relative">
-      <link rel="stylesheet" href={BODY_FONT} precedence="default" />
+      <link rel="stylesheet" href={DASH_FONTS} precedence="default" />
       {/* The ruler and scan line from the scroll stories */}
       <div className="dash-rule" aria-hidden="true" />
       <div className="dash-scan" aria-hidden="true" />

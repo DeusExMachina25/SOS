@@ -127,7 +127,7 @@ export default function ExpertAvailabilityPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {rulesByWeekday.map(({ name, rules: dayRules }) => (
           <div key={name} className="dash-card bg-[var(--tint-plain)] p-6 border border-[var(--border-strong)]">
-            <h3 className="font-display text-lg text-[var(--text-primary)] mb-4">{name}</h3>
+            <h3 className="dash-title text-lg text-[var(--text-primary)] mb-4">{name}</h3>
             {dayRules.length === 0 ? (
               <p className="text-xs text-[var(--text-faint)]">No availability set</p>
             ) : (

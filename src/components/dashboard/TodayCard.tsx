@@ -36,7 +36,7 @@ export default function TodayCard({ tone, eyebrow, title, status, people = [], a
       <div className="mt-6">
         <AvatarStack names={people} />
         <div className="mt-3 flex items-end justify-between gap-4">
-          <h3 className="font-display text-[20px] sm:text-[22px] leading-[1.15] text-[var(--text-primary)] line-clamp-3">
+          <h3 className="dash-title text-[20px] sm:text-[22px] leading-[1.15] text-[var(--text-primary)] line-clamp-3">
             {title}
           </h3>
           <ArrowChip label={actionLabel} href={href} onClick={onAction} />

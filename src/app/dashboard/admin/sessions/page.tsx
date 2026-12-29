@@ -111,7 +111,7 @@ export default function AdminSessionsPage() {
               </div>
               <div className="flex items-center gap-4 shrink-0">
                 <div className="text-right">
-                  <p className="font-display text-xl text-[var(--text-primary)]">{formatInr(s.amountInr)}</p>
+                  <p className="dash-title text-xl text-[var(--text-primary)]">{formatInr(s.amountInr)}</p>
                   <p className="text-[12px] text-[var(--text-muted)]">{paymentBadge({ viewer: "admin", session: s, payouts: progress.get(s.id) }).label}</p>
                 </div>
                 {canRefund(s) && (
