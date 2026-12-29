@@ -17,7 +17,7 @@ export interface ScheduleItem {
 export default function ScheduleList({ items, empty }: { items: ScheduleItem[]; empty: string }) {
   if (items.length === 0) {
     return (
-      <p className="dash-card border-dashed px-5 py-6 text-center font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">
+      <p className="dash-card border-dashed px-5 py-6 text-center text-[12px] text-[var(--text-faint)]">
         {empty}
       </p>
     );
@@ -41,7 +41,7 @@ export default function ScheduleList({ items, empty }: { items: ScheduleItem[]; 
               )}
             </span>
             {item.when && (
-              <span className="shrink-0 font-mono-sos text-[10px] tracking-[0.12em] text-[var(--text-muted)]">{item.when}</span>
+              <span className="shrink-0 text-[12px] text-[var(--text-muted)]">{item.when}</span>
             )}
           </Link>
         </li>

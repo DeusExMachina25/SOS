@@ -118,10 +118,10 @@ export default function ExpertSessionsPage() {
 
       <FilterTabs value={activeFilter} onChange={setActiveFilter} counts={filterCounts(searched, now)} />
 
-      {error && <p role="alert" className="font-mono-sos text-xs text-[var(--color-orange)]">{error}</p>}
+      {error && <p role="alert" className="text-xs text-[var(--color-orange)]">{error}</p>}
 
       {loading ? (
-        <p className="font-mono-sos text-xs text-[var(--text-muted)]">Loading consultations…</p>
+        <p className="text-xs text-[var(--text-muted)]">Loading consultations…</p>
       ) : filteredSessions.length === 0 ? (
         <p className="font-inter text-sm text-[var(--text-muted)]">
           {sessions.length === 0 ? "No consultations yet. Clients can book once your weekly hours are set." : "Nothing here."}

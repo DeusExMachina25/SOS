@@ -143,7 +143,7 @@ export default function MagneticDropZone({
       >
         {icon}
       </motion.div>
-      <h2 className="font-display text-2xl font-bold mb-2 text-[var(--text-primary)] group-hover:text-[var(--color-green)] transition-colors pointer-events-none">
+      <h2 className="font-display text-2xl mb-2 text-[var(--text-primary)] group-hover:text-[var(--color-green)] transition-colors pointer-events-none">
         {over ? "Let go to upload" : armed ? "Drop it here" : title}
       </h2>
       <p className="text-sm text-[var(--text-muted)] font-inter mb-6 pointer-events-none">{hint}</p>

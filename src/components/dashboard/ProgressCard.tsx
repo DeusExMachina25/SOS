@@ -38,15 +38,15 @@ export default function ProgressCard({ tone, icon: Icon, category, meta, title, 
         {href && <ArrowChip label={`Open ${title}`} href={href} />}
       </div>
 
-      <p className="mt-5 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-muted)]">{meta}</p>
-      <h3 className="mt-1.5 font-editorial text-[24px] leading-tight tracking-tight text-[var(--text-primary)] truncate">{title}</h3>
+      <p className="mt-5 text-[12px] text-[var(--text-muted)]">{meta}</p>
+      <h3 className="mt-1.5 font-display text-[24px] leading-tight text-[var(--text-primary)] truncate">{title}</h3>
 
       <div className="mt-4 space-y-3">
         {bars.map((bar) => {
           const pct = Math.max(0, Math.min(100, Math.round(bar.pct)));
           return (
             <div key={bar.label}>
-              <div className="flex justify-between font-mono-sos text-[10px] tracking-[0.12em] text-[var(--text-muted)] mb-1.5">
+              <div className="flex justify-between text-[12px] text-[var(--text-muted)] mb-1.5">
                 <span>{bar.label}</span>
                 <span className="tabular-nums">{pct}%</span>
               </div>

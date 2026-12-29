@@ -8,7 +8,7 @@ import type { Session } from "@/lib/data/types";
 
 /**
  * Shared pieces of the client and expert Sessions pages, in the Overview's
- * style: rounded cards (--dash-radius), square chips and buttons, Syne
+ * style: rounded cards (--dash-radius), square chips and buttons, Geist
  * titles, mono labels.
  */
 
@@ -37,10 +37,10 @@ export function sortForList(list: Session[], now = Date.now()) {
 }
 
 export const dashButton =
-  "inline-flex items-center justify-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-base)] px-4 py-2.5 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-primary)] transition-colors hover:border-[var(--color-primary)] disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-base)] px-4 py-2.5 text-[12px] text-[var(--text-primary)] transition-colors hover:border-[var(--color-primary)] disabled:opacity-50";
 
 export const dashButtonFilled =
-  "inline-flex items-center justify-center gap-2 border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 py-2.5 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--bg-base)] transition-opacity hover:opacity-90 disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 border border-[var(--text-primary)] bg-[var(--text-primary)] px-4 py-2.5 text-[12px] text-[var(--bg-base)] transition-opacity hover:opacity-90 disabled:opacity-50";
 
 export function PageHeader({
   title,
@@ -62,7 +62,7 @@ export function PageHeader({
       <div>
         {/* The big page title lives in the shared top bar; this is a section label for screen readers. */}
         <h2 className="sr-only">{title}</h2>
-        <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">{subtitle}</p>
+        <p className="text-[12px] text-[var(--text-faint)]">{subtitle}</p>
       </div>
       <div className="flex w-full items-stretch gap-3 md:w-auto">
         {onQuery && (
@@ -102,7 +102,7 @@ export function FilterTabs({
           role="tab"
           aria-selected={value === f.value}
           onClick={() => onChange(f.value)}
-          className={`border px-3 py-2 font-mono-sos text-[11px] tracking-[0.12em] transition-colors ${
+          className={`border px-3 py-2 text-[12px] transition-colors ${
             value === f.value
               ? "border-[var(--text-primary)] bg-[var(--text-primary)] text-[var(--bg-base)]"
               : "border-[var(--border-strong)] bg-[var(--bg-base)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -155,14 +155,14 @@ export function SessionCard({
   return (
     <article className={`dash-card flex flex-col p-5 sm:p-6 ${muted ? "bg-[var(--tint-plain)]" : "bg-[var(--tint-1)]"}`}>
       <div className="flex items-start justify-between gap-3">
-        <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-muted)]">
+        <p className="text-[12px] text-[var(--text-muted)]">
           {session.date} • {session.time} • {session.duration}
         </p>
-        <span className="shrink-0 border border-[var(--border-strong)] bg-[var(--bg-base)] px-2.5 py-1 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-primary)]">
+        <span className="shrink-0 border border-[var(--border-strong)] bg-[var(--bg-base)] px-2.5 py-1 text-[12px] text-[var(--text-primary)]">
           {status}
         </span>
       </div>
-      <h3 className="mt-4 font-display font-bold text-[19px] leading-[1.15] tracking-[-0.02em] text-[var(--text-primary)] sm:text-[21px]">{session.title}</h3>
+      <h3 className="mt-4 font-display text-[20px] leading-[1.15] text-[var(--text-primary)] sm:text-[22px]">{session.title}</h3>
       <p className="mt-1 font-inter text-sm text-[var(--text-muted)]">{person}</p>
       {badge && <div className="mt-4">{badge}</div>}
       {actions && <div className="mt-5 flex flex-wrap gap-2">{actions}</div>}

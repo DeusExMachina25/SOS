@@ -24,10 +24,10 @@ export default function TodayCard({ tone, eyebrow, title, status, people = [], a
     <article className={`dash-card relative flex min-h-[176px] flex-col justify-between p-5 sm:p-6 ${toneBg(tone)}`}>
       <div className="flex items-start justify-between gap-3">
         {eyebrow ? (
-          <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-muted)]">{eyebrow}</p>
+          <p className="text-[12px] text-[var(--text-muted)]">{eyebrow}</p>
         ) : <span />}
         {status && (
-          <span className="shrink-0 border border-[var(--border-strong)] bg-[var(--bg-base)] px-2.5 py-1 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-primary)]">
+          <span className="shrink-0 border border-[var(--border-strong)] bg-[var(--bg-base)] px-2.5 py-1 text-[12px] text-[var(--text-primary)]">
             {status}
           </span>
         )}
@@ -36,7 +36,7 @@ export default function TodayCard({ tone, eyebrow, title, status, people = [], a
       <div className="mt-6">
         <AvatarStack names={people} />
         <div className="mt-3 flex items-end justify-between gap-4">
-          <h3 className="font-display font-bold text-[19px] sm:text-[21px] leading-[1.15] tracking-[-0.02em] text-[var(--text-primary)] line-clamp-3">
+          <h3 className="font-display text-[20px] sm:text-[22px] leading-[1.15] text-[var(--text-primary)] line-clamp-3">
             {title}
           </h3>
           <ArrowChip label={actionLabel} href={href} onClick={onAction} />

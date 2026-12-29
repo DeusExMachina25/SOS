@@ -165,7 +165,7 @@ export default function ExpertDashboard() {
     <div className="grid grid-cols-1 gap-8 pt-4 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px] lg:gap-10">
       {/* ── Main column ─────────────────────────────── */}
       <div className="flex min-w-0 flex-col gap-10">
-        {loadError && <p className="font-mono-sos text-xs text-[var(--color-orange)]">{loadError}</p>}
+        {loadError && <p className="text-xs text-[var(--color-orange)]">{loadError}</p>}
 
         <section aria-labelledby="today-heading" className="flex flex-col gap-5">
           <SectionHeading id="today-heading" count={plateCount}>On your plate</SectionHeading>
@@ -280,7 +280,7 @@ export default function ExpertDashboard() {
           dueDays={toDays(awaitingClientPay)}
           legend={{ session: "Consultation", due: "Awaiting payment" }}
         />
-        <h3 className="mt-2 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">Coming up</h3>
+        <h3 className="mt-2 text-[12px] text-[var(--text-faint)]">Coming up</h3>
         <ScheduleList
           empty="No upcoming consultations."
           items={upcoming.slice(0, 5).map((s, i) => ({
@@ -293,7 +293,7 @@ export default function ExpertDashboard() {
             tone: toneAt(i),
           }))}
         />
-        <Panel title="Hours consulted" subtitle="LAST 7 DAYS" className="mt-2">
+        <Panel title="Hours consulted" subtitle="Last 7 days" className="mt-2">
           <HoursLineChart data={dayHours} days={dayLabels} />
         </Panel>
       </aside>

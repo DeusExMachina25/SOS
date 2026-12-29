@@ -37,8 +37,8 @@ import { dashboardRole } from "@/lib/dashboardRole";
 import "./dashboard.css";
 import { totalUnread, badgeText, unreadLabel } from "@/lib/data/unread";
 
-/** Geist, the scroll stories' body font. The root layout doesn't load it, so each area that uses it does (see StoryPage). */
-const BODY_FONT = "https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;700&display=swap";
+/** Geist, the dashboard's only font and the scroll stories' body font. The root layout doesn't load it, so each area that uses it does (see StoryPage). */
+const BODY_FONT = "https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap";
 
 export default function DashboardLayout({
   children,
@@ -71,7 +71,7 @@ export default function DashboardLayout({
       const now = new Date();
       const hrs = now.getHours();
       const part = hrs < 12 ? "Good morning" : hrs < 17 ? "Good afternoon" : "Good evening";
-      const time = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
+      const time = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", timeZoneName: "short" }).replace(/\b[ap]m\b/, (m) => m.toUpperCase());
       setGreeting(`${part} • ${time}`);
     };
     update();
@@ -218,7 +218,7 @@ export default function DashboardLayout({
   const isOverview = pathname === basePath;
   const firstName = displayName.trim().split(/\s+/)[0] ?? "";
   const headerTitle = isOverview ? `Welcome back${firstName ? `, ${firstName}` : ""}` : pageName;
-  const headerEyebrow = isOverview ? greeting : `${role} / ${pageName}`;
+  const headerEyebrow = isOverview ? greeting : `${role[0].toUpperCase()}${role.slice(1)} / ${pageName}`;
 
   /* Grouped like a console rail: the work you do daily, the workspace,
      then the account (pinned to the foot of the icon rail). */
@@ -332,13 +332,13 @@ export default function DashboardLayout({
                 {typeof item.badge === "number" && item.badge > 0 && (
                   <span
                     aria-label={unreadLabel(item.badge)}
-                    className="absolute -top-2 -right-3 flex h-3.5 min-w-3.5 items-center justify-center bg-[var(--color-orange)] px-0.5 font-mono-sos text-[10px] leading-none text-[var(--bg-base)] tabular-nums"
+                    className="absolute -top-2 -right-3 flex h-3.5 min-w-3.5 items-center justify-center bg-[var(--color-orange)] px-0.5 text-[10px] leading-none text-[var(--bg-base)] tabular-nums"
                   >
                     {badgeText(item.badge)}
                   </span>
                 )}
               </span>
-              <span className="font-mono-sos text-[9px] tracking-[0.02em]">{item.name}</span>
+              <span className="text-[11px]">{item.name}</span>
             </Link>
           );
         })}
@@ -371,15 +371,15 @@ export default function DashboardLayout({
                 <X size={24} />
               </button>
 
-              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] pr-12 mb-2">Profile Preferences</h2>
-              <p className="text-xs text-[var(--text-muted)] mb-10 font-mono-sos uppercase tracking-widest">Changes save as you make them</p>
+              <h2 className="font-display text-2xl sm:text-3xl pr-12 mb-2">Profile Preferences</h2>
+              <p className="text-xs text-[var(--text-muted)] mb-10">Changes save as you make them</p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                 {/* Left Col: who you are, how it looks */}
                 <div className="space-y-8">
                   <div>
-                    <label htmlFor="pref-name" className="block text-xs font-mono-sos text-[var(--text-faint)] mb-3 tracking-widest flex items-center gap-2">
-                      <UserCircle2 size={14} className="text-[var(--color-primary)]"/> DISPLAY NAME
+                    <label htmlFor="pref-name" className="block text-xs text-[var(--text-faint)] mb-3 flex items-center gap-2">
+                      <UserCircle2 size={14} className="text-[var(--color-primary)]"/> Display name
                     </label>
                     <div className="flex gap-3">
                       <input
@@ -400,12 +400,12 @@ export default function DashboardLayout({
                         {nameSaved ? <Check size={14} className="text-[var(--color-green)]" aria-label="Saved" /> : nameSaving ? "..." : "Save"}
                       </button>
                     </div>
-                    {nameError && <p className="text-[11px] text-[var(--color-orange)] mt-2">{nameError}</p>}
-                    <p className="text-[11px] text-[var(--text-faint)] mt-2 italic">*{role === "expert" ? "Clients see this on your profile and in messages." : "Your expert sees this on bookings and in messages."}</p>
+                    {nameError && <p className="text-[12px] text-[var(--color-orange)] mt-2">{nameError}</p>}
+                    <p className="text-[12px] text-[var(--text-faint)] mt-2 italic">*{role === "expert" ? "Clients see this on your profile and in messages." : "Your expert sees this on bookings and in messages."}</p>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono-sos text-[var(--text-faint)] mb-3 tracking-widest flex items-center gap-2"><Moon size={14} className="text-[var(--color-primary)]"/> INTERFACE THEME</label>
+                    <label className="block text-xs text-[var(--text-faint)] mb-3 flex items-center gap-2"><Moon size={14} className="text-[var(--color-primary)]"/> Interface theme</label>
                     <div className="flex bg-[var(--bg-base)] border border-[var(--border-strong)] p-1">
                       <button onClick={() => { setTheme("dark"); document.documentElement.setAttribute("data-theme", "dark"); localStorage.setItem("sos-theme", "dark"); }} aria-pressed={theme === "dark"} className={`dash-action flex-1 py-3 transition-all ${theme === "dark" ? "bg-[var(--text-primary)] text-[var(--bg-base)]" : "text-[var(--text-muted)]"}`}>Dark</button>
                       <button onClick={() => { setTheme("light"); document.documentElement.setAttribute("data-theme", "light"); localStorage.setItem("sos-theme", "light"); }} aria-pressed={theme === "light"} className={`dash-action flex-1 py-3 transition-all ${theme === "light" ? "bg-[var(--text-primary)] text-[var(--bg-base)]" : "text-[var(--text-muted)]"}`}>Light</button>
@@ -417,7 +417,7 @@ export default function DashboardLayout({
                 <div className="space-y-8">
                   {role === "expert" && (
                     <div>
-                      <label htmlFor="pref-upi" className="block text-xs font-mono-sos text-[var(--text-faint)] mb-3 tracking-widest flex items-center gap-2"><Smartphone size={14} className="text-[var(--color-green)]"/> PAYOUT UPI ID</label>
+                      <label htmlFor="pref-upi" className="block text-xs text-[var(--text-faint)] mb-3 flex items-center gap-2"><Smartphone size={14} className="text-[var(--color-green)]"/> Payout UPI ID</label>
                       <div className="flex gap-3">
                         <input
                           id="pref-upi"
@@ -435,14 +435,14 @@ export default function DashboardLayout({
                           {upiSaved ? <Check size={14} className="text-[var(--color-green)]" aria-label="Saved" /> : upiSaving ? "..." : "Save"}
                         </button>
                       </div>
-                      {upiError && <p className="text-[11px] text-[var(--color-orange)] mt-2">{upiError}</p>}
-                      <p className="text-[11px] text-[var(--text-faint)] mt-2 italic">*Clients see this ID when paying you directly via UPI.</p>
+                      {upiError && <p className="text-[12px] text-[var(--color-orange)] mt-2">{upiError}</p>}
+                      <p className="text-[12px] text-[var(--text-faint)] mt-2 italic">*Clients see this ID when paying you directly via UPI.</p>
                     </div>
                   )}
 
                   <div>
-                    <label htmlFor="pref-timezone" className="block text-xs font-mono-sos text-[var(--text-faint)] mb-3 tracking-widest flex items-center gap-2">
-                      <Globe2 size={14} className="text-[var(--color-primary)]"/> {role === "expert" ? "YOUR TIMEZONE" : "TIMEZONE"}
+                    <label htmlFor="pref-timezone" className="block text-xs text-[var(--text-faint)] mb-3 flex items-center gap-2">
+                      <Globe2 size={14} className="text-[var(--color-primary)]"/> {role === "expert" ? "Your timezone" : "Timezone"}
                       {zoneSaved && <Check size={14} className="text-[var(--color-green)]" aria-label="Saved" />}
                     </label>
                     {role === "expert" ? (
@@ -461,13 +461,13 @@ export default function DashboardLayout({
                               <option key={zone} value={zone}>{describeTimeZone(zone)}</option>
                             ))}
                         </select>
-                        {zoneError && <p className="text-[11px] text-[var(--color-orange)] mt-2">{zoneError}</p>}
-                        <p className="text-[11px] text-[var(--text-faint)] mt-2 italic">*Your weekly availability and the dates clients pick are read in this timezone. Clients see your times converted to theirs.</p>
+                        {zoneError && <p className="text-[12px] text-[var(--color-orange)] mt-2">{zoneError}</p>}
+                        <p className="text-[12px] text-[var(--text-faint)] mt-2 italic">*Your weekly availability and the dates clients pick are read in this timezone. Clients see your times converted to theirs.</p>
                       </>
                     ) : (
                       <p className="text-sm text-[var(--text-primary)] font-medium px-1">
                         {describeTimeZone(viewerTimeZone())}
-                        <span className="block text-[11px] text-[var(--text-faint)] mt-2 italic font-normal">*Taken from this device. Booking times are shown in your expert&apos;s timezone with your own time beside each one.</span>
+                        <span className="block text-[12px] text-[var(--text-faint)] mt-2 italic font-normal">*Taken from this device. Booking times are shown in your expert&apos;s timezone with your own time beside each one.</span>
                       </p>
                     )}
                   </div>
@@ -476,7 +476,7 @@ export default function DashboardLayout({
 
               <button
                 onClick={() => setIsProfileOpen(false)}
-                className="btn-sos-filled w-full py-5 text-lg text-center justify-center tracking-widest mt-10"
+                className="btn-sos-filled w-full py-5 text-lg text-center justify-center mt-10"
               >
                 Done
               </button>

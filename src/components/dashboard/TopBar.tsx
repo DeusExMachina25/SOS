@@ -48,9 +48,9 @@ export default function TopBar({
     <header className="flex items-center justify-between gap-4 px-5 lg:px-8 pt-6 pb-4 lg:pt-8 shrink-0">
       <div className="min-w-0">
         {eyebrow && (
-          <p className="font-mono-sos text-[10px] !tracking-normal sm:text-[11px] sm:!tracking-[0.12em] text-[var(--text-faint)] truncate">{eyebrow}</p>
+          <p className="text-[12px] text-[var(--text-faint)] truncate">{eyebrow}</p>
         )}
-        <h1 className="mt-1.5 font-display font-bold text-[26px] sm:text-[36px] lg:text-[42px] leading-[1.05] tracking-[-0.035em] text-[var(--text-primary)] break-words">
+        <h1 className="mt-1.5 font-display text-[28px] sm:text-[38px] lg:text-[44px] leading-[1.05] text-[var(--text-primary)] break-words">
           {title}
         </h1>
       </div>
@@ -78,7 +78,7 @@ export default function TopBar({
           type="button"
           onClick={onOpenProfile}
           aria-label="Open account settings"
-          className="flex h-10 w-10 items-center justify-center bg-[var(--color-primary-deep)] font-mono-sos text-[11px] tracking-normal text-[#FFDAB9] transition-opacity hover:opacity-85"
+          className="flex h-10 w-10 items-center justify-center bg-[var(--color-primary-deep)] text-[12px] text-[#FFDAB9] transition-opacity hover:opacity-85"
         >
           {name.trim() ? initials(name) : <UserRound size={15} strokeWidth={1.75} />}
         </button>

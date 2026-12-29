@@ -27,7 +27,7 @@ export default function FeedbackPrompt({
 
   if (existing) {
     return (
-      <p className="mt-4 text-xs font-mono-sos uppercase tracking-widest text-[var(--text-muted)] flex items-center gap-2">
+      <p className="mt-4 text-xs text-[var(--text-muted)] flex items-center gap-2">
         Your rating
         <span aria-label={`${existing.rating} out of 5`} className="flex">
           {[1, 2, 3, 4, 5].map((n) => (

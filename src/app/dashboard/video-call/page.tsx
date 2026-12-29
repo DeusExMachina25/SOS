@@ -51,7 +51,7 @@ function VideoCallContent() {
   if (!sessionId) {
     return (
       <div className="h-[80vh] flex items-center justify-center text-center p-8">
-        <p className="text-xs text-[var(--text-muted)] font-mono-sos uppercase tracking-widest">
+        <p className="text-xs text-[var(--text-muted)]">
           Open a session from your dashboard to join its call.
         </p>
       </div>
@@ -61,7 +61,7 @@ function VideoCallContent() {
   if (!livekitUrl) {
     return (
       <div className="h-[80vh] dash-card bg-[var(--tint-plain)] overflow-hidden border border-[var(--border)] flex flex-col items-center justify-center p-8 text-center">
-        <p className="text-red-400 font-mono-sos text-sm mb-4">CONFIGURATION ERROR</p>
+        <p className="text-red-400 text-sm mb-4">Configuration error</p>
         <p className="text-xs text-[var(--text-muted)] max-w-md">
           NEXT_PUBLIC_LIVEKIT_URL is not configured in your environment variables.
         </p>
@@ -97,15 +97,15 @@ function VideoCallContent() {
       <div className="flex-1 relative w-full h-full bg-[var(--bg-base)] overflow-hidden">
         {error && (
           <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-[var(--bg-base)]">
-            <p className="text-red-400 font-mono-sos text-sm mb-4">CONNECTION ERROR</p>
+            <p className="text-red-400 text-sm mb-4">Connection error</p>
             <p className="text-xs text-[var(--text-muted)] max-w-md">{error}</p>
           </div>
         )}
         {!error && !token && (
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-[var(--bg-base)]">
             <div className="w-8 h-8 border-4 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin mb-4"></div>
-            <p className="text-xs text-[var(--text-faint)] font-mono-sos animate-pulse">
-              GENERATING SECURE TOKEN...
+            <p className="text-xs text-[var(--text-faint)] animate-pulse">
+              Generating secure token...
             </p>
           </div>
         )}
@@ -131,8 +131,8 @@ export default function VideoCallPage() {
   return (
     <Suspense
       fallback={
-        <div className="p-8 text-center text-[var(--text-muted)] animate-pulse font-mono-sos text-xs">
-          INITIALIZING SECURE CONNECTION...
+        <div className="p-8 text-center text-[var(--text-muted)] animate-pulse text-xs">
+          Initializing secure connection...
         </div>
       }
     >

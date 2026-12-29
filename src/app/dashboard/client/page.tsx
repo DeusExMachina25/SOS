@@ -178,7 +178,7 @@ export default function ClientDashboard() {
     <div className="grid grid-cols-1 gap-8 pt-4 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px] lg:gap-10">
       {/* ── Main column ─────────────────────────────── */}
       <div className="flex min-w-0 flex-col gap-10">
-        {loadError && <p className="font-mono-sos text-xs text-[var(--color-orange)]">{loadError}</p>}
+        {loadError && <p className="text-xs text-[var(--color-orange)]">{loadError}</p>}
 
         <section aria-labelledby="today-heading" className="flex flex-col gap-5">
           <SectionHeading id="today-heading" count={plateCount}>On your plate</SectionHeading>
@@ -251,7 +251,7 @@ export default function ClientDashboard() {
             action={
               <Link
                 href="/sketch"
-                className="flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-base)] px-3 py-2 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-primary)] transition-colors hover:border-[var(--color-primary)]"
+                className="flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-base)] px-3 py-2 text-[12px] text-[var(--text-primary)] transition-colors hover:border-[var(--color-primary)]"
               >
                 <PencilRuler size={12} strokeWidth={1.75} /> Sketch a plan
               </Link>
@@ -295,7 +295,7 @@ export default function ClientDashboard() {
             <button
               type="button"
               onClick={() => setIsBooking(true)}
-              className="flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-base)] px-3 py-2 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-primary)] transition-colors hover:border-[var(--color-primary)]"
+              className="flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-base)] px-3 py-2 text-[12px] text-[var(--text-primary)] transition-colors hover:border-[var(--color-primary)]"
             >
               <Video size={12} strokeWidth={1.75} /> Book
             </button>
@@ -304,7 +304,7 @@ export default function ClientDashboard() {
           Schedule
         </SectionHeading>
         <MiniCalendar sessionDays={sessionDays} dueDays={dueDays} legend={{ session: "Session", due: "Payment due" }} />
-        <h3 className="mt-2 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">Coming up</h3>
+        <h3 className="mt-2 text-[12px] text-[var(--text-faint)]">Coming up</h3>
         <ScheduleList items={comingUp} empty="Nothing yet. Sessions, messages and shared files appear here." />
       </aside>
 

@@ -97,14 +97,14 @@ describe("Admin / Experts", () => {
     render(<AdminExpertsPage />);
     expect(await screen.findByText("Ravi Menon")).toBeTruthy();
     expect(screen.queryByText("Live Expert")).toBeNull();
-    expect(screen.getByRole("tab", { name: /NEEDS REVIEW \(1\)/ })).toBeTruthy();
+    expect(screen.getByRole("tab", { name: /Needs review \(1\)/ })).toBeTruthy();
   });
 
   it("approves after confirmation and moves the expert out of the review list", async () => {
     admin.listExpertsForReview.mockResolvedValue([expert({ id: "a" })]);
     admin.setExpertStatus.mockResolvedValue(undefined);
     render(<AdminExpertsPage />);
-    fireEvent.click(await screen.findByRole("button", { name: "APPROVE" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Approve" }));
     await waitFor(() => expect(admin.setExpertStatus).toHaveBeenCalledWith("a", "approved"));
     await waitFor(() => expect(screen.queryByText("Ravi Menon")).toBeNull());
     expect(window.confirm).toHaveBeenCalledTimes(1);
@@ -114,7 +114,7 @@ describe("Admin / Experts", () => {
     confirmAnswer = false;
     admin.listExpertsForReview.mockResolvedValue([expert({ id: "a" })]);
     render(<AdminExpertsPage />);
-    fireEvent.click(await screen.findByRole("button", { name: "REJECT" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Reject" }));
     expect(admin.setExpertStatus).not.toHaveBeenCalled();
     expect(screen.getByText("Ravi Menon")).toBeTruthy();
   });
@@ -123,7 +123,7 @@ describe("Admin / Experts", () => {
     admin.listExpertsForReview.mockResolvedValue([expert({ id: "a" })]);
     admin.setExpertStatus.mockRejectedValue(new Error("Only an admin can change expert approval status"));
     render(<AdminExpertsPage />);
-    fireEvent.click(await screen.findByRole("button", { name: "APPROVE" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Approve" }));
     expect((await screen.findByRole("alert")).textContent).toMatch(/Only an admin/);
     expect(screen.getByText("Ravi Menon")).toBeTruthy();
   });
@@ -132,8 +132,8 @@ describe("Admin / Experts", () => {
     admin.listExpertsForReview.mockResolvedValue([expert({ id: "a", upiId: null }), expert({ id: "b", fullName: "Live Expert", status: "approved" })]);
     render(<AdminExpertsPage />);
     expect((await screen.findByText(/Missing: UPI ID/)).textContent).toMatch(/no way to pay them/);
-    fireEvent.click(screen.getByRole("tab", { name: "APPROVED" }));
-    expect(screen.getByRole("button", { name: "SUSPEND" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("tab", { name: "Approved" }));
+    expect(screen.getByRole("button", { name: "Suspend" })).toBeTruthy();
   });
 
   it("explains an empty review queue and surfaces a load failure", async () => {
@@ -156,7 +156,7 @@ describe("Admin / Payouts", () => {
       payout({ id: "p3", status: "transferred", amountInr: 1000, reference: "UTR1" }),
     ]);
     render(<AdminPayoutsPage />);
-    await screen.findByText("BOOKING PAYOUT (60%)");
+    await screen.findByText("Booking payout (60%)");
     expect(screen.getByText("₹5,000")).toBeTruthy(); // owed: 3,000 + 2,000
     expect(screen.getByText("₹1,000")).toBeTruthy(); // sent
   });
@@ -164,7 +164,7 @@ describe("Admin / Payouts", () => {
   it("holds the completion share until the session is completed", async () => {
     admin.listPayouts.mockResolvedValue([payout({ id: "p2", type: "completion_release", sessionStatus: "scheduled" })]);
     render(<AdminPayoutsPage />);
-    const button = (await screen.findByRole("button", { name: "MARK AS SENT" })) as HTMLButtonElement;
+    const button = (await screen.findByRole("button", { name: "Mark as sent" })) as HTMLButtonElement;
     expect(button.disabled).toBe(true);
     expect(screen.getByText(/Wait until the session is marked completed/)).toBeTruthy();
     fireEvent.click(button);
@@ -178,18 +178,18 @@ describe("Admin / Payouts", () => {
     admin.markPayoutSent.mockResolvedValue(undefined);
     render(<AdminPayoutsPage />);
     fireEvent.change(await screen.findByLabelText(/Payment reference for Dr. Sarah Jenkins/), { target: { value: "UTR-9" } });
-    fireEvent.click(screen.getByRole("button", { name: "MARK AS SENT" }));
+    fireEvent.click(screen.getByRole("button", { name: "Mark as sent" }));
     await waitFor(() => expect(admin.markPayoutSent).toHaveBeenCalledWith("p1", "UTR-9"));
     await waitFor(() => expect(admin.listPayouts).toHaveBeenCalledTimes(2));
     // the "To send" tab is now empty, so the row has left it
-    await waitFor(() => expect(screen.queryByRole("button", { name: "MARK AS SENT" })).toBeNull());
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Mark as sent" })).toBeNull());
   });
 
   it("does not record anything when the admin declines", async () => {
     confirmAnswer = false;
     admin.listPayouts.mockResolvedValue([payout({ id: "p1" })]);
     render(<AdminPayoutsPage />);
-    fireEvent.click(await screen.findByRole("button", { name: "MARK AS SENT" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Mark as sent" }));
     expect(admin.markPayoutSent).not.toHaveBeenCalled();
   });
 
@@ -197,9 +197,9 @@ describe("Admin / Payouts", () => {
     admin.listPayouts.mockResolvedValue([payout({ id: "p1" })]);
     admin.markPayoutSent.mockRejectedValue(new Error("That payout is not waiting to be sent"));
     render(<AdminPayoutsPage />);
-    fireEvent.click(await screen.findByRole("button", { name: "MARK AS SENT" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Mark as sent" }));
     expect((await screen.findByRole("alert")).textContent).toMatch(/not waiting to be sent/);
-    expect(screen.getByRole("button", { name: "MARK AS SENT" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Mark as sent" })).toBeTruthy();
   });
 
   it("flags an expert with no UPI ID instead of showing a blank destination", async () => {
@@ -211,7 +211,7 @@ describe("Admin / Payouts", () => {
   it("will not offer to send a payout on a cancelled session", async () => {
     admin.listPayouts.mockResolvedValue([payout({ id: "p1", sessionStatus: "cancelled" })]);
     render(<AdminPayoutsPage />);
-    expect(((await screen.findByRole("button", { name: "MARK AS SENT" })) as HTMLButtonElement).disabled).toBe(true);
+    expect(((await screen.findByRole("button", { name: "Mark as sent" })) as HTMLButtonElement).disabled).toBe(true);
     expect(screen.getByText(/Check whether this should be refunded/)).toBeTruthy();
   });
 });
@@ -225,23 +225,23 @@ describe("Admin / Sessions", () => {
     ]);
     render(<AdminSessionsPage />);
     await screen.findByText("Paid one");
-    expect(screen.getAllByRole("button", { name: "RECORD REFUND" })).toHaveLength(1);
+    expect(screen.getAllByRole("button", { name: "Record refund" })).toHaveLength(1);
   });
 
   it("states plainly that a refund does not move money, then records it and reloads", async () => {
     queries.getMySessions.mockResolvedValueOnce([session({ id: "paid" })]).mockResolvedValueOnce([session({ id: "paid", paymentStatus: "refunded", status: "cancelled" })]);
     admin.recordRefund.mockResolvedValue(undefined);
     render(<AdminSessionsPage />);
-    fireEvent.click(await screen.findByRole("button", { name: "RECORD REFUND" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Record refund" }));
     expect((window.confirm as unknown as ReturnType<typeof vi.fn>).mock.calls[0][0]).toMatch(/does not move money/);
     await waitFor(() => expect(admin.recordRefund).toHaveBeenCalledWith("paid"));
-    await waitFor(() => expect(screen.queryByRole("button", { name: "RECORD REFUND" })).toBeNull());
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Record refund" })).toBeNull());
   });
 
   it("warns that a direct UPI payment is the expert's to return", async () => {
     queries.getMySessions.mockResolvedValue([session({ id: "upi", paymentStatus: "released" })]);
     render(<AdminSessionsPage />);
-    fireEvent.click(await screen.findByRole("button", { name: "RECORD REFUND" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Record refund" }));
     expect((window.confirm as unknown as ReturnType<typeof vi.fn>).mock.calls[0][0]).toMatch(/expert has to return the money/);
   });
 
@@ -260,9 +260,9 @@ describe("Admin / Sessions", () => {
     ]);
     render(<AdminSessionsPage />);
     const row = async (title: string) => (await screen.findByText(title)).closest("li")!;
-    await waitFor(async () => expect(within(await row("All sent")).getByText("PAID OUT")).toBeTruthy());
-    expect(within(await row("Half sent")).getByText("PARTLY PAID OUT")).toBeTruthy();
-    expect(within(await row("Nothing sent")).getByText("PAID · PAYOUT DUE")).toBeTruthy();
+    await waitFor(async () => expect(within(await row("All sent")).getByText("Paid out")).toBeTruthy());
+    expect(within(await row("Half sent")).getByText("Partly paid out")).toBeTruthy();
+    expect(within(await row("Nothing sent")).getByText("Paid · payout due")).toBeTruthy();
     expect(document.body.textContent).not.toMatch(/escrow/i);
   });
 
@@ -271,7 +271,7 @@ describe("Admin / Sessions", () => {
     admin.listPayouts.mockRejectedValue(new Error("boom"));
     render(<AdminSessionsPage />);
     expect(await screen.findByText("Facade options")).toBeTruthy();
-    expect(await screen.findByText("PAID · PAYOUT PENDING")).toBeTruthy();
+    expect(await screen.findByText("Paid · payout pending")).toBeTruthy();
   });
 
   it("filters and searches", async () => {
@@ -281,10 +281,10 @@ describe("Admin / Sessions", () => {
     ]);
     render(<AdminSessionsPage />);
     await screen.findByText("Facade options");
-    fireEvent.click(screen.getByRole("tab", { name: "UNPAID" }));
+    fireEvent.click(screen.getByRole("tab", { name: "Unpaid" }));
     expect(screen.queryByText("Facade options")).toBeNull();
     expect(screen.getByText("Budget review")).toBeTruthy();
-    fireEvent.click(screen.getByRole("tab", { name: "ALL" }));
+    fireEvent.click(screen.getByRole("tab", { name: "All" }));
     fireEvent.change(screen.getByLabelText("Search sessions"), { target: { value: "budget" } });
     expect(screen.queryByText("Facade options")).toBeNull();
   });
@@ -311,6 +311,6 @@ describe("Admin / Overview", () => {
     render(<AdminOverviewPage />);
     expect((await screen.findByText(/Couldn't load experts/))).toBeTruthy();
     const panel = screen.getByText("Payouts ready to send").closest("section")!;
-    expect(await within(panel).findByText("NOTHING TO SEND")).toBeTruthy();
+    expect(await within(panel).findByText("Nothing to send")).toBeTruthy();
   });
 });

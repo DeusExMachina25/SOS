@@ -24,12 +24,12 @@ interface Props {
   onSaved: (notes: SessionNotes) => void;
 }
 
-const label = "font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]";
+const label = "text-[12px] text-[var(--text-faint)]";
 const body = "whitespace-pre-wrap font-inter text-sm leading-relaxed text-[var(--text-primary)]";
 const textarea =
   "w-full resize-y border border-[var(--border-strong)] bg-[var(--bg-base)] px-4 py-3 font-inter text-sm text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--color-primary)] placeholder:text-[var(--text-faint)]";
 const btn =
-  "border border-[var(--border-strong)] bg-[var(--bg-base)] px-4 py-2.5 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-primary)] transition-colors hover:border-[var(--color-primary)] disabled:opacity-50";
+  "border border-[var(--border-strong)] bg-[var(--bg-base)] px-4 py-2.5 text-[12px] text-[var(--text-primary)] transition-colors hover:border-[var(--color-primary)] disabled:opacity-50";
 
 /**
  * The two pieces of writing on a session: the client's brief (what to check)
@@ -200,7 +200,7 @@ function NoteBlock({
           {footer}
         </div>
       )}
-      {error && <p role="alert" className="font-mono-sos text-xs text-[var(--color-orange)]">{error}</p>}
+      {error && <p role="alert" className="text-xs text-[var(--color-orange)]">{error}</p>}
     </section>
   );
 }

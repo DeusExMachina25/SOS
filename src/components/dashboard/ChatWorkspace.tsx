@@ -161,7 +161,7 @@ export default function ChatWorkspace() {
       {/* THREAD SIDEBAR */}
       <div className="w-full md:w-[320px] lg:w-[380px] dash-card bg-[var(--tint-plain)] border border-[var(--border-strong)] flex flex-col overflow-hidden min-h-[300px] md:h-full shrink-0">
         <div className="p-6 border-b border-[var(--border)]">
-          <h2 className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)] mb-4">Conversations</h2>
+          <h2 className="text-[12px] text-[var(--text-faint)] mb-4">Conversations</h2>
           <div className="relative">
             <Search size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
             <input
@@ -177,11 +177,11 @@ export default function ChatWorkspace() {
 
         <div className="flex-1 overflow-y-auto p-4 space-y-2">
           {loadingThreads ? (
-            <p className="text-xs text-[var(--text-muted)] font-mono-sos p-4">Loading…</p>
+            <p className="text-xs text-[var(--text-muted)] p-4">Loading…</p>
           ) : threads.length === 0 ? (
-            <p className="text-xs text-[var(--text-muted)] font-mono-sos p-4">No conversations yet.</p>
+            <p className="text-xs text-[var(--text-muted)] p-4">No conversations yet.</p>
           ) : visibleThreads.length === 0 ? (
-            <p className="text-xs text-[var(--text-muted)] font-mono-sos p-4">No conversations match &ldquo;{query.trim()}&rdquo;.</p>
+            <p className="text-xs text-[var(--text-muted)] p-4">No conversations match &ldquo;{query.trim()}&rdquo;.</p>
           ) : (
             visibleThreads.map(thread => {
               const count = unread.get(thread.id) ?? 0;
@@ -199,13 +199,13 @@ export default function ChatWorkspace() {
                       : "border border-transparent hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-2)]"
                   }`}
                 >
-                  <div className="w-12 h-12 rounded-full bg-[var(--color-primary-deep)] font-mono-sos text-[12px] tracking-normal text-[#FFDAB9] flex items-center justify-center shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-[var(--color-primary-deep)] text-[12px] text-[#FFDAB9] flex items-center justify-center shrink-0">
                     {initials(thread.counterpartName)}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex justify-between items-center mb-1 gap-2">
                       <h3 className={`text-sm text-[var(--text-primary)] truncate ${count ? "font-medium" : "font-normal"}`}>{thread.counterpartName}</h3>
-                      <span className="text-[11px] text-[var(--text-faint)] font-mono-sos shrink-0">{formatMessageTime(thread.lastMessageAt)}</span>
+                      <span className="text-[12px] text-[var(--text-faint)] shrink-0">{formatMessageTime(thread.lastMessageAt)}</span>
                     </div>
                     <div className="flex items-center justify-between gap-2">
                       <p className={`text-xs truncate ${count ? "text-[var(--text-primary)]" : "text-[var(--text-muted)]"}`}>
@@ -214,7 +214,7 @@ export default function ChatWorkspace() {
                       {count > 0 && (
                         <span
                           aria-hidden="true"
-                          className="shrink-0 min-w-5 h-5 px-1.5 flex items-center justify-center bg-[var(--color-orange)] text-[var(--bg-base)] font-mono-sos text-[11px] font-bold tabular-nums rounded-full"
+                          className="shrink-0 min-w-5 h-5 px-1.5 flex items-center justify-center bg-[var(--color-orange)] text-[var(--bg-base)] text-[12px] font-medium tabular-nums rounded-full"
                         >
                           {badgeText(count)}
                         </span>
@@ -231,7 +231,7 @@ export default function ChatWorkspace() {
       {/* CHAT AREA */}
       <div className="flex-1 dash-card bg-[var(--tint-plain)] border border-[var(--border-strong)] flex flex-col overflow-hidden min-h-[400px] md:h-full">
         {!activeThread ? (
-          <div className="flex-1 flex items-center justify-center text-[var(--text-faint)] font-mono-sos text-xs tracking-widest uppercase">
+          <div className="flex-1 flex items-center justify-center text-[var(--text-faint)] text-xs">
             {loadingThreads ? "Loading…" : "Select a conversation"}
           </div>
         ) : (
@@ -239,11 +239,11 @@ export default function ChatWorkspace() {
             {/* Chat Header */}
             <div className="p-6 border-b border-[var(--border)] flex justify-between items-center bg-[var(--bg-surface-2)]/50">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-[var(--color-primary-deep)] font-mono-sos text-[12px] tracking-normal text-[#FFDAB9] flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-[var(--color-primary-deep)] text-[12px] text-[#FFDAB9] flex items-center justify-center">
                   {initials(activeThread.counterpartName)}
                 </div>
                 <div>
-                  <h2 className="font-editorial text-[24px] leading-tight tracking-tight text-[var(--text-primary)]">{activeThread.counterpartName}</h2>
+                  <h2 className="font-display text-[24px] leading-tight text-[var(--text-primary)]">{activeThread.counterpartName}</h2>
                 </div>
               </div>
             </div>
@@ -269,14 +269,14 @@ export default function ChatWorkspace() {
                       }`}>
                         {msg.body}
                       </div>
-                      <span className={`text-[11px] font-mono-sos text-[var(--text-faint)] mt-2 tracking-widest uppercase ${isMine ? 'mr-1' : 'ml-1'}`}>
+                      <span className={`text-[12px] text-[var(--text-faint)] mt-2 ${isMine ? 'mr-1' : 'ml-1'}`}>
                         {formatMessageTime(msg.createdAt)}
                       </span>
                     </div>
                   );
                 })
               ) : (
-                <div className="flex-1 flex items-center justify-center text-[var(--text-faint)] font-mono-sos text-xs tracking-widest uppercase">
+                <div className="flex-1 flex items-center justify-center text-[var(--text-faint)] text-xs">
                   No messages yet. Start the conversation!
                 </div>
               )}
@@ -284,7 +284,7 @@ export default function ChatWorkspace() {
 
             {/* Message Input */}
             <div className="p-6 border-t border-[var(--border)] bg-[var(--bg-surface-2)]/30">
-              {error && <p className="text-xs text-[var(--color-orange)] font-mono-sos mb-3">{error}</p>}
+              {error && <p className="text-xs text-[var(--color-orange)] mb-3">{error}</p>}
               <div className="flex gap-3">
                 <input
                   type="text"

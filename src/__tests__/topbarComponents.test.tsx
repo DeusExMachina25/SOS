@@ -104,7 +104,7 @@ describe("DashboardSearch", () => {
     render(<DashboardSearch role="client" pages={pages} />);
     fireEvent.focus(box());
     fireEvent.change(box(), { target: { value: "zzzzqq" } });
-    expect(await screen.findByText(/NO MATCHES/)).toBeTruthy();
+    expect(await screen.findByText(/No matches/)).toBeTruthy();
   });
 
   it("still searches pages when the data fails to load", async () => {
@@ -112,7 +112,7 @@ describe("DashboardSearch", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     render(<DashboardSearch role="client" pages={pages} />);
     fireEvent.focus(box());
-    expect(await screen.findByText(/COULDN.T LOAD SESSIONS/)).toBeTruthy();
+    expect(await screen.findByText(/Couldn.t load sessions/)).toBeTruthy();
     fireEvent.change(box(), { target: { value: "over" } });
     expect(screen.getByRole("option", { name: /Overview/ })).toBeTruthy();
   });
@@ -151,7 +151,7 @@ describe("NotificationBell", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     render(<NotificationBell role="expert" />);
     fireEvent.click(screen.getByRole("button", { name: /Notifications/ }));
-    expect(await screen.findByText(/COULDN.T LOAD NOTIFICATIONS/)).toBeTruthy();
+    expect(await screen.findByText(/Couldn.t load notifications/)).toBeTruthy();
   });
 
   it("closes on Escape and follows a link", async () => {

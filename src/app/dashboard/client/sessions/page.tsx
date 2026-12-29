@@ -121,10 +121,10 @@ export default function ClientSessionsPage() {
 
       <FilterTabs value={activeFilter} onChange={setActiveFilter} counts={filterCounts(searched, now)} />
 
-      {error && <p role="alert" className="font-mono-sos text-xs text-[var(--color-orange)]">{error}</p>}
+      {error && <p role="alert" className="text-xs text-[var(--color-orange)]">{error}</p>}
 
       {loading ? (
-        <p className="font-mono-sos text-xs text-[var(--text-muted)]">Loading sessions…</p>
+        <p className="text-xs text-[var(--text-muted)]">Loading sessions…</p>
       ) : filteredSessions.length === 0 ? (
         <p className="font-inter text-sm text-[var(--text-muted)]">
           {sessions.length === 0 ? "No sessions yet. Book one from the Overview." : "Nothing here."}
@@ -186,7 +186,7 @@ export default function ClientSessionsPage() {
 
       {/* History sits under the list: the sessions themselves come first. */}
       {!loading && sessions.length > 0 && (
-        <Panel title="Sessions over time" subtitle="LAST 6 MONTHS">
+        <Panel title="Sessions over time" subtitle="Last 6 months">
           <MonthlyBarChart
             data={lastMonths(sessions.filter((s) => s.status !== "cancelled").map((s) => ({ at: s.startsAt, value: 1 })), 6)}
             caption="Sessions booked per month over the last six months"

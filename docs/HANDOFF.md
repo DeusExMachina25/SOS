@@ -32,10 +32,11 @@ Realtime), LiveKit video, direct UPI payments (Razorpay is in the code but off),
 Branch `sdzrdycl/project-thread-xjat01`, styling only (no database or payment change):
 - `src/app/dashboard/dashboard.css` re-points the shared colour tokens inside `.dash`, using the values in
   `src/components/story/story.css`. Change dashboard colours there; the public pages and `/sketch` don't read it.
-- Type follows the scroll stories: Syne (`font-display`, bold) for titles, figures and amounts; Bodoni
-  (`font-editorial`) only for people's names; Geist for reading text, 500 at the heaviest; Space Mono for labels
-  (10px or more) and buttons (`dash-action`). `dashboard/layout.tsx` loads Geist, because the root layout doesn't.
-  Syne and Bodoni have no rupee sign, so keep Geist after them in the font stack. Kept from the owner's earlier picks: the layout, rounded cards, square chips.
+- Type is the owner's pick from four looks (2026-12-28, "Clean and quiet"): Geist everywhere, normal case, no
+  all-caps labels, 500 at the heaviest. `font-display` marks titles and figures; labels need no class. Don't bring
+  Syne, Bodoni or Space Mono back into `/dashboard` (the owner picked Geist over them); the public pages keep them.
+  `dashboard/layout.tsx` loads Geist, because the root layout doesn't.
+- Kept from the owner's earlier picks: the layout, rounded cards, square chips.
 - `tone="feature"` is the solid Ultra Violet card. Use it once per page, for what needs the person first.
 - The role in the dashboard shell comes from `dashboardRole(pathname)`. Don't go back to `includes("/expert")`:
   it matched `/dashboard/admin/experts` and showed admins the expert menu.

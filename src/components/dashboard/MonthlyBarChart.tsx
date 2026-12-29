@@ -57,7 +57,7 @@ export default function MonthlyBarChart({
                 textAnchor="middle"
                 fontSize="9"
                 fill="var(--text-muted)"
-                className="font-mono-sos"
+               
               >
                 {d.value}
               </text>
@@ -67,11 +67,10 @@ export default function MonthlyBarChart({
               y={top + plotHeight + 13}
               textAnchor="middle"
               fontSize="8"
-              letterSpacing="0.8"
               fill={isNow ? "var(--text-primary)" : "var(--text-faint)"}
-              className="font-mono-sos"
+             
             >
-              {d.label.toUpperCase()}
+              {d.label}
             </text>
           </g>
         );

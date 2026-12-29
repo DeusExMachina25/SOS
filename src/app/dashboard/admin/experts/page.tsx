@@ -106,7 +106,7 @@ export default function AdminExpertsPage() {
     <div className="w-full flex flex-col gap-5">
       <div>
         <h2 className="sr-only">Experts</h2>
-        <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">REVIEW APPLICATIONS · CONTROL WHO CAN BE BOOKED</p>
+        <p className="text-[12px] text-[var(--text-faint)]">Review applications · control who can be booked</p>
       </div>
 
       <InviteExpertPanel onInvited={() => { setFilter("invited"); load(); }} />
@@ -118,21 +118,21 @@ export default function AdminExpertsPage() {
             role="tab"
             aria-selected={filter === t.id}
             onClick={() => setFilter(t.id)}
-            className={`px-4 py-2 font-mono-sos text-[11px] tracking-[0.12em] border transition-colors ${
+            className={`px-4 py-2 text-[12px] border transition-colors ${
               filter === t.id ? "border-[var(--color-primary)] text-[var(--text-primary)] bg-[var(--bg-surface-2)]" : "border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--border-strong)]"
             }`}
           >
-            {t.label.toUpperCase()}
+            {t.label}
           </button>
         ))}
       </div>
 
-      {error && <p role="alert" className="text-sm text-[var(--color-orange)] font-mono-sos">{error}</p>}
+      {error && <p role="alert" className="text-sm text-[var(--color-orange)]">{error}</p>}
 
       {loading ? (
-        <p className="text-sm text-[var(--text-muted)] font-mono-sos">Loading experts…</p>
+        <p className="text-sm text-[var(--text-muted)]">Loading experts…</p>
       ) : visible.length === 0 ? (
-        <p className="text-sm text-[var(--text-muted)] font-mono-sos">
+        <p className="text-sm text-[var(--text-muted)]">
           {filter === "review"
             ? "No applications waiting. New ones appear here once an invited expert submits their profile."
             : filter === "invited"
@@ -152,8 +152,8 @@ export default function AdminExpertsPage() {
                     <h2 className="font-inter text-base font-medium text-[var(--text-primary)] truncate">{e.fullName}</h2>
                     <p className="font-inter text-xs text-[var(--color-primary)] mt-1">{e.professionalTitle}{e.firm ? ` · ${e.firm}` : ""}</p>
                   </div>
-                  <span className={`shrink-0 border px-2 py-1 font-mono-sos text-[11px] tracking-[0.12em] ${STATUS_STYLE[e.status]}`}>
-                    {EXPERT_STATUS_LABEL[e.status].toUpperCase()}
+                  <span className={`shrink-0 border px-2 py-1 text-[12px] ${STATUS_STYLE[e.status]}`}>
+                    {EXPERT_STATUS_LABEL[e.status]}
                   </span>
                 </div>
 
@@ -162,11 +162,11 @@ export default function AdminExpertsPage() {
                     <p>Invited {new Date(e.createdAt).toLocaleDateString()}. They haven&apos;t submitted a profile yet, so there is nothing to review.</p>
                     {links[e.id] && <CopyLink link={links[e.id]} />}
                     <div className="mt-4 flex flex-wrap gap-2">
-                      <button onClick={() => relink(e)} disabled={busy === e.id} className="flex items-center gap-2 border border-[var(--border-strong)] px-4 py-2.5 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] disabled:opacity-50">
-                        {busy === e.id && <Loader2 size={12} className="animate-spin" />} NEW SIGN-IN LINK
+                      <button onClick={() => relink(e)} disabled={busy === e.id} className="flex items-center gap-2 border border-[var(--border-strong)] px-4 py-2.5 text-[12px] text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] disabled:opacity-50">
+                        {busy === e.id && <Loader2 size={12} className="animate-spin" />} New sign-in link
                       </button>
-                      <button onClick={() => cancel(e)} disabled={busy === e.id} className="border border-[var(--border-strong)] px-4 py-2.5 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-muted)] transition-colors hover:border-[var(--color-orange)] hover:text-[var(--color-orange)] disabled:opacity-50">
-                        CANCEL INVITATION
+                      <button onClick={() => cancel(e)} disabled={busy === e.id} className="border border-[var(--border-strong)] px-4 py-2.5 text-[12px] text-[var(--text-muted)] transition-colors hover:border-[var(--color-orange)] hover:text-[var(--color-orange)] disabled:opacity-50">
+                        Cancel invitation
                       </button>
                     </div>
                   </div>
@@ -183,7 +183,7 @@ export default function AdminExpertsPage() {
                     ["Payout UPI", e.upiId],
                   ].map(([k, v]) => (
                     <div key={k as string} className="min-w-0">
-                      <dt className="font-mono-sos text-[10px] tracking-[0.12em] text-[var(--text-faint)]">{(k as string).toUpperCase()}</dt>
+                      <dt className="text-[12px] text-[var(--text-faint)]">{k}</dt>
                       <dd className="text-[var(--text-primary)] truncate">{v || <span className="text-[var(--text-faint)]">Not provided</span>}</dd>
                     </div>
                   ))}
@@ -196,16 +196,16 @@ export default function AdminExpertsPage() {
                     {e.bio.length > 180 && (
                       <button
                         onClick={() => setOpen((prev) => { const n = new Set(prev); if (n.has(e.id)) n.delete(e.id); else n.add(e.id); return n; })}
-                        className="mt-1 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--color-primary)] hover:underline"
+                        className="mt-1 text-[12px] text-[var(--color-primary)] hover:underline"
                       >
-                        {expanded ? "SHOW LESS" : "READ MORE"}
+                        {expanded ? "Show less" : "Read more"}
                       </button>
                     )}
                   </div>
                 )}
 
                 {e.status === "profile_submitted" && missing.length > 0 && (
-                  <p className="font-inter text-[11px] text-[var(--color-orange)]">Missing: {missing.join(", ")}. {!e.upiId ? "Without a UPI ID, clients have no way to pay them." : ""}</p>
+                  <p className="font-inter text-[12px] text-[var(--color-orange)]">Missing: {missing.join(", ")}. {!e.upiId ? "Without a UPI ID, clients have no way to pay them." : ""}</p>
                 )}
 
                 {actions.length > 0 && (
@@ -215,7 +215,7 @@ export default function AdminExpertsPage() {
                         key={a.to}
                         onClick={() => change(e, a.to, a.confirm, a.label)}
                         disabled={busy === e.id}
-                        className={`flex items-center gap-2 px-4 py-2.5 font-mono-sos text-[11px] tracking-[0.12em] border transition-colors disabled:opacity-50 ${
+                        className={`flex items-center gap-2 px-4 py-2.5 text-[12px] border transition-colors disabled:opacity-50 ${
                           a.tone === "primary"
                             ? "border-[var(--color-primary)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-2)]"
                             : a.tone === "danger"
@@ -224,7 +224,7 @@ export default function AdminExpertsPage() {
                         }`}
                       >
                         {busy === e.id && <Loader2 size={12} className="animate-spin" />}
-                        {a.label.toUpperCase()}
+                        {a.label}
                       </button>
                     ))}
                   </div>

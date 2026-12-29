@@ -6,7 +6,7 @@ import Link from "next/link";
 
 interface PanelProps {
   title: string;
-  /** Small uppercase line under the title */
+  /** Small line under the title */
   subtitle?: string;
   /** Right-hand control slot — a period selector, a toggle, a count */
   action?: React.ReactNode;
@@ -39,11 +39,11 @@ export default function Panel({
     >
       <header className="flex items-start justify-between gap-4 border-b border-[var(--border)] px-5 py-4 shrink-0">
         <div className="min-w-0">
-          <h2 className="font-display font-bold text-[17px] text-[var(--text-primary)] tracking-[-0.02em] leading-tight truncate">
+          <h2 className="font-display text-[18px] text-[var(--text-primary)] leading-tight truncate">
             {title}
           </h2>
           {subtitle && (
-            <p className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)] mt-1">
+            <p className="text-[12px] text-[var(--text-faint)] mt-1">
               {subtitle}
             </p>
           )}

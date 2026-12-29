@@ -27,14 +27,14 @@ export function CopyLink({ link }: { link: string }) {
   return (
     <div className="mt-3">
       <div className="flex gap-2">
-        <input readOnly value={link} aria-label="Sign-in link" onFocus={(e) => e.currentTarget.select()} className={`${inputClass} font-mono-sos text-[11px]`} />
-        <button type="button" onClick={copy} className="flex shrink-0 items-center gap-2 border border-[var(--color-primary)] px-4 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-primary)] hover:bg-[var(--bg-surface-2)]">
+        <input readOnly value={link} aria-label="Sign-in link" onFocus={(e) => e.currentTarget.select()} className={`${inputClass}  text-[12px]`} />
+        <button type="button" onClick={copy} className="flex shrink-0 items-center gap-2 border border-[var(--color-primary)] px-4 text-[12px] text-[var(--text-primary)] hover:bg-[var(--bg-surface-2)]">
           {copied ? <Check size={13} className="text-[var(--color-green)]" /> : <Copy size={13} />}
-          {copied ? "COPIED" : "COPY"}
+          {copied ? "Copied" : "Copy"}
         </button>
       </div>
-      {failed && <p className="mt-2 font-inter text-[11px] text-[var(--color-orange)]">Couldn&apos;t copy automatically. Select the link and copy it by hand.</p>}
-      <p className="mt-2 font-inter text-[11px] text-[var(--text-muted)]">
+      {failed && <p className="mt-2 font-inter text-[12px] text-[var(--color-orange)]">Couldn&apos;t copy automatically. Select the link and copy it by hand.</p>}
+      <p className="mt-2 font-inter text-[12px] text-[var(--text-muted)]">
         Send this only to them, privately. Anyone who opens it can sign in as this expert, and it works once.
       </p>
     </div>
@@ -79,9 +79,9 @@ export default function InviteExpertPanel({ onInvited }: { onInvited: () => void
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="flex items-center gap-2 border border-[var(--color-primary)] px-5 py-3 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-2)]"
+          className="flex items-center gap-2 border border-[var(--color-primary)] px-5 py-3 text-[12px] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-2)]"
         >
-          <UserPlus size={14} /> INVITE AN EXPERT
+          <UserPlus size={14} /> Invite an expert
         </button>
         {result && <ResultNote result={result} />}
       </div>
@@ -95,35 +95,35 @@ export default function InviteExpertPanel({ onInvited }: { onInvited: () => void
           <h2 className="font-inter text-base font-medium text-[var(--text-primary)]">Invite an expert</h2>
           <p className="mt-1 font-inter text-xs text-[var(--text-muted)]">They get a link to set a password and complete their profile. You&apos;ll review it before they&apos;re listed.</p>
         </div>
-        <button type="button" onClick={() => { setOpen(false); setError(""); setFieldErrors({}); }} className="font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-muted)] hover:text-[var(--text-primary)]">
-          CLOSE
+        <button type="button" onClick={() => { setOpen(false); setError(""); setFieldErrors({}); }} className="text-[12px] text-[var(--text-muted)] hover:text-[var(--text-primary)]">
+          Close
         </button>
       </div>
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="invite-name" className="mb-2 block font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">FULL NAME</label>
+          <label htmlFor="invite-name" className="mb-2 block text-[12px] text-[var(--text-faint)]">Full name</label>
           <input id="invite-name" value={fullName} onChange={(e) => { setFullName(e.target.value); setFieldErrors((f) => ({ ...f, fullName: undefined })); }} autoComplete="off" className={inputClass} aria-invalid={!!fieldErrors.fullName} aria-describedby={fieldErrors.fullName ? "invite-name-error" : undefined} />
-          {fieldErrors.fullName && <p id="invite-name-error" role="alert" className="mt-2 font-inter text-[11px] text-[var(--color-orange)]">{fieldErrors.fullName}</p>}
+          {fieldErrors.fullName && <p id="invite-name-error" role="alert" className="mt-2 font-inter text-[12px] text-[var(--color-orange)]">{fieldErrors.fullName}</p>}
         </div>
         <div>
-          <label htmlFor="invite-email" className="mb-2 block font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-faint)]">EMAIL</label>
+          <label htmlFor="invite-email" className="mb-2 block text-[12px] text-[var(--text-faint)]">Email</label>
           <input id="invite-email" type="email" value={email} onChange={(e) => { setEmail(e.target.value); setFieldErrors((f) => ({ ...f, email: undefined })); }} autoComplete="off" className={inputClass} aria-invalid={!!fieldErrors.email} aria-describedby={fieldErrors.email ? "invite-email-error" : undefined} />
-          {fieldErrors.email && <p id="invite-email-error" role="alert" className="mt-2 font-inter text-[11px] text-[var(--color-orange)]">{fieldErrors.email}</p>}
+          {fieldErrors.email && <p id="invite-email-error" role="alert" className="mt-2 font-inter text-[12px] text-[var(--color-orange)]">{fieldErrors.email}</p>}
         </div>
       </div>
 
       {error && <p role="alert" className="mt-4 font-inter text-sm text-[var(--color-orange)]">{error}</p>}
 
       <div className="mt-5 flex flex-wrap gap-3">
-        <button type="button" onClick={() => send("email")} disabled={busy !== null} className="flex items-center gap-2 border border-[var(--color-primary)] px-5 py-3 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-2)] disabled:opacity-50">
-          {busy === "email" && <Loader2 size={13} className="animate-spin" />} SEND INVITATION EMAIL
+        <button type="button" onClick={() => send("email")} disabled={busy !== null} className="flex items-center gap-2 border border-[var(--color-primary)] px-5 py-3 text-[12px] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-2)] disabled:opacity-50">
+          {busy === "email" && <Loader2 size={13} className="animate-spin" />} Send invitation email
         </button>
-        <button type="button" onClick={() => send("link")} disabled={busy !== null} className="flex items-center gap-2 border border-[var(--border-strong)] px-5 py-3 font-mono-sos text-[11px] tracking-[0.12em] text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] disabled:opacity-50">
-          {busy === "link" && <Loader2 size={13} className="animate-spin" />} CREATE LINK INSTEAD
+        <button type="button" onClick={() => send("link")} disabled={busy !== null} className="flex items-center gap-2 border border-[var(--border-strong)] px-5 py-3 text-[12px] text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] disabled:opacity-50">
+          {busy === "link" && <Loader2 size={13} className="animate-spin" />} Create link instead
         </button>
       </div>
-      <p className="mt-3 font-inter text-[11px] text-[var(--text-faint)]">
+      <p className="mt-3 font-inter text-[12px] text-[var(--text-faint)]">
         Use &ldquo;create link&rdquo; if email isn&apos;t set up yet or hit its limit: you send the link yourself.
       </p>
 
