@@ -13,6 +13,9 @@ function friendlyAuthError(err: unknown, fallback: string): string {
     return "We can't reach the server. Check your connection and try again.";
   if (/rate limit|too many|for security purposes/i.test(msg))
     return "Too many attempts. Please wait a minute and try again.";
+  // Supabase's built-in email only reaches the project's own team until custom SMTP is on (docs/LAUNCH-SETUP.md).
+  if (/not authorized|error sending/i.test(msg))
+    return "We couldn't send your sign-in email just now. Please try again later.";
   if (/invalid login credentials/i.test(msg)) return "That email and password don't match.";
   if (/expired|otp.*invalid|invalid.*otp|token.*invalid/i.test(msg))
     return "That code is wrong or has expired. Request a new one.";
@@ -44,7 +47,9 @@ export default function LoginPage() {
   const startsWithNumbers = /^\d{6,}/.test(cleanDigits);
   const hasAtSign = trimmedInput.includes("@");
 
-  const inputType = (startsWithNumbers && !hasAtSign) ? "phone" : "email";
+  // Text-message codes need an SMS provider, so phone sign-in stays off until one is set up.
+  const phoneSignIn = process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_PHONE_SIGNIN === "true";
+  const inputType = (phoneSignIn && startsWithNumbers && !hasAtSign) ? "phone" : "email";
   
   // Verification States
   const [otp, setOtp] = useState("");
@@ -79,6 +84,11 @@ export default function LoginPage() {
 
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let val = e.target.value;
+    if (!phoneSignIn) {
+      setClientInput(val);
+      if (error) setError("");
+      return;
+    }
     const cleanedVal = val.trim();
     
     // Automatically strip leading +91 or 91 if it starts with it, so it aligns with the visual +91 prefix!
@@ -397,7 +407,7 @@ export default function LoginPage() {
               <form onSubmit={handleClientSubmit} className="space-y-14">
                 <div className="relative group">
                   <label className="block text-[10px] font-mono-sos font-bold tracking-[0.3em] uppercase mb-6 text-[var(--text-muted)] group-focus-within:text-[var(--text-primary)] transition-colors">
-                    Email or Mobile Number
+                    {phoneSignIn ? "Email or Mobile Number" : "Email"}
                   </label>
                   <div className="flex items-center border-b border-[var(--border)] group-focus-within:border-[var(--text-primary)] transition-colors pb-6">
                     {inputType === "phone" && (
@@ -406,14 +416,15 @@ export default function LoginPage() {
                       </span>
                     )}
                     <input 
-                      type="text"
+                      type={phoneSignIn ? "text" : "email"}
+                      autoComplete="email"
                       required
                       value={clientInput}
                       onChange={handlePhoneChange}
                       maxLength={inputType === "phone" ? 10 : undefined}
                       className="flex-1 bg-transparent outline-none font-inter text-lg font-light tracking-wide text-[var(--text-primary)] placeholder-[var(--text-faint)]"
-                      aria-label="Phone number or email"
-                      placeholder="phone number or email"
+                      aria-label={phoneSignIn ? "Phone number or email" : "Email"}
+                      placeholder={phoneSignIn ? "phone number or email" : "you@example.com"}
                     />
                   </div>
                 </div>
