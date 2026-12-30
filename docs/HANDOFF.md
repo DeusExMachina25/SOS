@@ -40,6 +40,10 @@ Merged and live on 2026-12-30.
   project `sos` (Production), followed by a redeploy.
 - **Address:** https://sos-xi-eight.vercel.app. The owner wants `sopinions.app`; it was not registered yet. Every new
   address also needs `https://<address>/auth/accept` in Supabase's Redirect URLs.
+- **Email:** nothing is set up yet, so new clients can't get a sign-in link (Supabase's own sender only reaches its team).
+  The plan is a Gmail account now, Resend once there is a domain: `docs/LAUNCH-SETUP.md`, section 3.
+  `src/lib/email/send.ts` uses Resend when it is set, otherwise the mailbox in `SMTP_USER` / `SMTP_PASSWORD`.
+- **Phone sign-in:** hidden until an SMS provider exists (`NEXT_PUBLIC_PHONE_SIGNIN=true` shows it).
 - **Not tested live yet:** a real booking, chat, a vault upload and a call.
 
 ## Logging out

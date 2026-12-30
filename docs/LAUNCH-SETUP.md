@@ -19,7 +19,21 @@ The site runs only on preview links today, with no production database.
 4. Supabase → **Authentication → URL Configuration**: Site URL = your domain; add `https://your-domain.com/auth/accept` and `https://your-domain.com/**` to Redirect URLs.
 
 ## 3. Email: sign-in links, expert invites, booking confirmations and reminders
-One Resend account covers all of them.
+
+### Quick start: a Gmail account (free, no domain needed)
+Good for a draft or a small pilot. Until custom SMTP is on, Supabase only emails members of your own Supabase team, so
+real clients can't sign in.
+
+1. Create a Gmail account for SOS (clients see its address), turn on 2-Step Verification, then create an
+   [app password](https://myaccount.google.com/apppasswords). Use it below, never the account's own password.
+2. **Sign-in emails:** Supabase → **Authentication → Emails → SMTP Settings** → enable custom SMTP: host `smtp.gmail.com`,
+   port `465`, username and sender email = the Gmail address, sender name `SOS`, password = the app password.
+3. **Booking emails:** Vercel → project → **Settings → Environment Variables** (Production): `SMTP_USER` = the Gmail
+   address, `SMTP_PASSWORD` = the app password, `NEXT_PUBLIC_CONTACT_EMAIL` = the address to show on the site. Redeploy.
+4. Do steps 5, 7 and 8 below (reminders, email wording, test).
+
+### Long term: Resend with your own domain
+One Resend account covers all of them. Once `RESEND_API_KEY` and `EMAIL_FROM` are set, the site uses Resend instead of Gmail.
 
 1. Sign up at resend.com (free plan: 3,000 emails a month, 100 a day).
 2. **Domains → Add domain** → add the DNS records it shows (SPF, DKIM) at your domain provider. Wait for "Verified" (minutes to a few hours).
@@ -37,7 +51,7 @@ Clients can also sign in with a phone number. That needs an SMS provider:
 
 1. Supabase → **Authentication → Providers → Phone** → enable it, pick a provider (Twilio, Twilio Verify, MessageBird, Vonage or TextLocal) and paste its keys.
 2. Texts to Indian numbers fall under TRAI's DLT rules. Either register your business, a sender ID and the code message template on a DLT portal (often a few days), or choose a provider that handles DLT for you.
-3. Until this is set up, phone sign-in shows an error and email sign-in still works. The form accepts Indian (+91) numbers only, so clients abroad should use email.
+3. Until this is set up the login page only offers email. When it works, set `NEXT_PUBLIC_PHONE_SIGNIN=true` in Vercel and redeploy to show the mobile option. The form accepts Indian (+91) numbers only, so clients abroad should use email.
 
 ## 5. Razorpay live keys (skip: not used)
 Clients pay experts directly by UPI, so launch needs no Razorpay account. Instead, check that **every approved expert has a UPI ID** (Admin → Experts flags anyone without one).
