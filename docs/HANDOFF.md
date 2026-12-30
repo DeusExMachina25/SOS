@@ -42,6 +42,14 @@ Branch `sdzrdycl/project-thread-xjat01`, styling only (no database or payment ch
 - The role in the dashboard shell comes from `dashboardRole(pathname)`. Don't go back to `includes("/expert")`:
   it matched `/dashboard/admin/experts` and showed admins the expert menu.
 
+## Latest fix (2026-12-28): sketch keeps one plan per kind
+Branch `sdzrdycl/project-thread-vk2boe`. Picking Garden or Plot on `/sketch` used to relabel the open plan, so the
+two-room flat stayed on screen. Now Home, Garden and Plot each keep their own sketch: the first visit shows that kind's
+example (`src/lib/plan/examples.ts`), edits are kept per kind in memory and in this browser (`sos.plan.draft.<kind>`,
+plus `sos.plan.draft` for the one open last), and undo stays within a kind. A stored draft that is still an untouched
+example (`isUntouchedExample` in `src/lib/plan/storage.ts`) is redrawn for its own kind, which repairs browsers that
+saved the old mislabelled flat. Opening a saved plan of another kind parks the current sketch.
+
 ## Earlier state (2026-12-27): dashboards finished
 Branch `sdzrdycl/project-thread-ox4ksf`:
 - **Session notes** (`0025_session_notes.sql`, `src/lib/data/sessionNotes.ts`, `SessionNotesPanel.tsx`). The client

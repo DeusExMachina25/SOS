@@ -5,7 +5,7 @@ import { addItem, addOpening, addRoom, addWall, commit, duplicateItem, move, red
 import { examplePlan } from "@/lib/plan/examples";
 import { formatLength, nearestWall, snap, straighten } from "@/lib/plan/geometry";
 import { GUEST_LIMITS, blockedReason } from "@/lib/plan/limits";
-import { parsePlan } from "@/lib/plan/storage";
+import { isUntouchedExample, loadDraft, loadDraftFor, parsePlan, saveDraft } from "@/lib/plan/storage";
 import { emptyPlan } from "@/lib/plan/types";
 
 describe("plan geometry", () => {
@@ -167,5 +167,36 @@ describe("resizing and copying", () => {
 
   it("every library item sits on a known shelf", () => {
     for (const i of ITEMS) expect(Object.keys(CATEGORIES)).toContain(i.category);
+  });
+});
+
+describe("one sketch per kind", () => {
+  const examples = (["interior", "garden", "plot"] as const).map(examplePlan);
+
+  it("gives garden and plot their own example layouts", () => {
+    const [home, garden, plot] = examples;
+    expect(garden.items.map((i) => i.type)).toContain("tree");
+    expect(plot.items.map((i) => i.type)).toContain("house");
+    expect(isUntouchedExample(garden, [home])).toBe(false);
+    expect(isUntouchedExample(plot, [home, garden])).toBe(false);
+  });
+
+  it("spots an untouched example, even relabelled, but not an edited one", () => {
+    const relabelled = { ...examplePlan("interior"), kind: "garden" as const };
+    expect(isUntouchedExample(relabelled, examples)).toBe(true);
+    const edited = addItem(relabelled, "tree", { x: 1, y: 1 });
+    expect(isUntouchedExample(edited, examples)).toBe(false);
+  });
+
+  it("keeps each kind's draft apart and remembers the last one open", () => {
+    window.localStorage.clear();
+    const home = addItem(examplePlan("interior"), "sofa", { x: 1, y: 1 });
+    const garden = addItem(examplePlan("garden"), "tree", { x: 3, y: 3 });
+    saveDraft(home);
+    saveDraft(garden);
+    expect(loadDraftFor("interior")?.items.length).toBe(home.items.length);
+    expect(loadDraftFor("garden")?.kind).toBe("garden");
+    expect(loadDraftFor("plot")).toBeNull();
+    expect(loadDraft()?.kind).toBe("garden");
   });
 });
