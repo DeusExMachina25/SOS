@@ -11,7 +11,6 @@ import {
   FolderLock,
   MessageSquare,
   Video,
-  LogOut,
   Settings,
   Moon,
   X,
@@ -28,6 +27,7 @@ import {
 import { getMyExpertProfile, getMyProfile, setMyUpiId, setMyTimezone, setMyDisplayName } from "@/lib/data/queries";
 import { COMMON_TIME_ZONES, describeTimeZone, resolveTimeZone, viewerTimeZone } from "@/lib/data/slots";
 import IconRail, { type NavGroup } from "@/components/dashboard/IconRail";
+import SignOutButton from "@/components/dashboard/SignOutButton";
 import TopBar from "@/components/dashboard/TopBar";
 import { useUnreadThreads } from "@/components/dashboard/useUnreadThreads";
 import { ConfirmProvider } from "@/components/ui/ConfirmDialog";
@@ -280,14 +280,10 @@ export default function DashboardLayout({
       <IconRail
         groups={navGroups}
         footer={
-          <Link
-            href="/login"
-            aria-label="Sign out"
-            title="Sign out"
-            className="flex h-12 w-12 items-center justify-center text-[var(--text-faint)] transition-colors hover:bg-[var(--bg-surface-2)] hover:text-[var(--color-orange)]"
-          >
-            <LogOut size={17} strokeWidth={1.75} />
-          </Link>
+          <SignOutButton
+            iconOnly
+            className="h-12 w-12 text-[var(--text-faint)] hover:bg-[var(--bg-surface-2)] hover:text-[var(--color-orange)]"
+          />
         }
       />
 
@@ -481,6 +477,8 @@ export default function DashboardLayout({
               >
                 Done
               </button>
+
+              <SignOutButton className="mt-3 w-full border border-[var(--border-strong)] py-4 text-[var(--text-primary)] dash-action hover:border-[var(--color-orange)] hover:text-[var(--color-orange)]" />
             </motion.div>
           </motion.div>
         )}
