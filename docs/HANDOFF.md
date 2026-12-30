@@ -2,7 +2,7 @@
 
 Read this first if you are picking up SOS work (human or agent). Update it after every big change.
 
-_Last updated: 2026-12-28_
+_Last updated: 2026-12-30_
 
 ## What SOS is
 An expert second-opinion marketplace for home design: clients book paid video sessions with independent
@@ -28,6 +28,10 @@ Realtime), LiveKit video, direct UPI payments (Razorpay is in the code but off),
 | `docs/marketing/ad-launch-kit.md` | Ad links with utm tags, audiences, messages, budget, what to measure |
 | `src/config/offers.ts` | Quote Check price, length and what's included (one place) |
 
+## Release bundle (2026-12-30)
+PR 20 now carries PRs 19 (sketch), 20 (dashboard look) and 21 (WhatsApp button), so one merge ships all three. No new
+migration. Close 19 and 21 if GitHub doesn't mark them merged, and #6, which #15 replaced.
+
 ## Current state (2026-12-28): dashboard matches the site
 Branch `sdzrdycl/project-thread-xjat01`, styling only (no database or payment change):
 - `src/app/dashboard/dashboard.css` re-points the shared colour tokens inside `.dash`, using the values in
@@ -49,6 +53,14 @@ example (`src/lib/plan/examples.ts`), edits are kept per kind in memory and in t
 plus `sos.plan.draft` for the one open last), and undo stays within a kind. A stored draft that is still an untouched
 example (`isUntouchedExample` in `src/lib/plan/storage.ts`) is redrawn for its own kind, which repairs browsers that
 saved the old mislabelled flat. Opening a saved plan of another kind parks the current sketch.
+
+## WhatsApp chat button (2026-12-28)
+- `src/components/layout/WhatsAppButton.tsx`, mounted in `SiteChrome`: floating "Chat on WhatsApp" on public pages
+  (icon only on phones), with a first message that depends on the page. Off on `/dashboard`, `/sketch`, `/login`, `/auth`.
+- The number is the existing `NEXT_PUBLIC_WHATSAPP_NUMBER` (digits with country code). Empty means no button and no
+  footer or Quote Check WhatsApp links. All WhatsApp links go through `whatsappChatUrl()` in `src/lib/site.ts`.
+- Not done: sending messages from SOS (booking confirmations, reminders). That needs the WhatsApp Business API or a
+  gateway such as WavePost on its own server; a normal number used for automated sending can be banned.
 
 ## Earlier state (2026-12-27): dashboards finished
 Branch `sdzrdycl/project-thread-ox4ksf`:
@@ -116,7 +128,7 @@ Branch `claude/project-thread-q1p8c5` (PR "Finish pilot weak spots for homeowner
 Merging that PR merges #10 to #13 too; close those after. #6 is still superseded.
 
 ## Next steps
-1. Owner: `docs/LAUNCH-SETUP.md` (domain, Resend, Vercel env) then `docs/PILOT-SETUP.md` (mailboxes, logins, new env vars, run migrations to 0025).
+1. Owner: `docs/LAUNCH-SETUP.md` (domain, Resend, Vercel env) then `docs/PILOT-SETUP.md` (mailboxes, logins, new env vars, run migrations to 0025). Set `NEXT_PUBLIC_WHATSAPP_NUMBER` in Vercel to turn on the WhatsApp button.
 2. Owner: start free channels and a small paid test per `docs/marketing/ad-launch-kit.md`.
 3. Owner: send the real articles, expert photos, and confirm every expert has a UPI ID.
 4. Next code: email the client when the follow-up is posted; reschedule for both sides; 45-minute Quote Check slots.
