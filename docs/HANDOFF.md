@@ -29,8 +29,11 @@ Realtime), LiveKit video, direct UPI payments (Razorpay is in the code but off),
 | `src/config/offers.ts` | Quote Check price, length and what's included (one place) |
 
 ## Release bundle (2026-12-30)
-PR 20 now carries PRs 19 (sketch), 20 (dashboard look) and 21 (WhatsApp button), so one merge ships all three. No new
-migration. Close 19 and 21 if GitHub doesn't mark them merged, and #6, which #15 replaced.
+PR 20 now carries PRs 19 (sketch), 20 (dashboard look) and 21 (WhatsApp button), so one merge ships all three. It adds
+migration 0026 (vault bucket and explicit table access) and `supabase/deploy/draft_logins.sql` (admin + first expert).
+**Blocked on 2026-12-30:** the live site's Supabase address does not respond (project paused or deleted), and Vercel has
+no LiveKit keys. Until the owner fixes both, sign-in, booking, vault, chat and video calls don't work on the live site.
+Close 19 and 21 if GitHub doesn't mark them merged, and #6, which #15 replaced.
 
 ## Current state (2026-12-28): dashboard matches the site
 Branch `sdzrdycl/project-thread-xjat01`, styling only (no database or payment change):
@@ -128,7 +131,7 @@ Branch `claude/project-thread-q1p8c5` (PR "Finish pilot weak spots for homeowner
 Merging that PR merges #10 to #13 too; close those after. #6 is still superseded.
 
 ## Next steps
-1. Owner: `docs/LAUNCH-SETUP.md` (domain, Resend, Vercel env) then `docs/PILOT-SETUP.md` (mailboxes, logins, new env vars, run migrations to 0025). Set `NEXT_PUBLIC_WHATSAPP_NUMBER` in Vercel to turn on the WhatsApp button.
+1. Owner: `docs/LAUNCH-SETUP.md` (domain, Resend, Vercel env) then `docs/PILOT-SETUP.md` (mailboxes, logins, new env vars, run migrations to 0026). Set `NEXT_PUBLIC_WHATSAPP_NUMBER` in Vercel to turn on the WhatsApp button.
 2. Owner: start free channels and a small paid test per `docs/marketing/ad-launch-kit.md`.
 3. Owner: send the real articles, expert photos, and confirm every expert has a UPI ID.
 4. Next code: email the client when the follow-up is posted; reschedule for both sides; 45-minute Quote Check slots.

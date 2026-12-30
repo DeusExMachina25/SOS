@@ -30,9 +30,10 @@ For a step-by-step launch checklist (domain, email, LiveKit keys, Sentry, expert
 ### 1. Supabase
 1. Create a project. In **Authentication → Providers** enable Email and Phone (OTP) as needed; set **Site URL** and **Redirect URLs** to your production domain.
 2. Run every file in `supabase/migrations/` **in order** (`0000` onwards, oldest first) in the SQL editor, or run `supabase/deploy/all_migrations.sql` once. They are idempotent and run from an empty database.
-3. Create the private storage bucket: `node scripts/setup-storage.mjs` (needs `SUPABASE_SERVICE_ROLE_KEY` in `.env.local`).
+3. That file also makes the private `vault` storage bucket (migration `0026`).
 4. Make yourself an admin (the only way to get the `admin` role; the API cannot do it):
    `update public.profiles set role = 'admin' where id = '<your auth user id>';`
+   Or create the admin and first expert together with `supabase/deploy/draft_logins.sql`.
    Then sign in on the **Expert** tab of `/login` with that email and password; admins land on `/dashboard/admin`.
 5. Experts are **invite-only**, and you invite them from the admin console (see below). Add these to **Authentication → URL Configuration → Redirect URLs**, or invitation links will be refused:
    `https://<domain>/auth/accept` (and `http://localhost:3000/auth/accept` for development).
