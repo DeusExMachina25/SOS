@@ -74,16 +74,16 @@ export default function ExpertAvailabilityPage() {
       <header className="mb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-[var(--border)] pb-8">
         <div>
           {/* The page title is in the top bar; this line only says what the page is for. */}
-          <p className="font-mono-sos text-[9px] tracking-[0.25em] text-[var(--text-faint)]">Set your weekly consultation hours</p>
+          <p className="text-[12px] text-[var(--text-faint)]">Set your weekly consultation hours</p>
         </div>
       </header>
 
       {/* ADD RULE FORM */}
       <div className="dash-card bg-[var(--tint-plain)] p-8 border border-[var(--border-strong)] shadow-lg mb-12">
-        <h3 className="text-xs font-mono-sos text-[var(--text-faint)] tracking-widest uppercase mb-6">Add Weekly Slot</h3>
+        <h3 className="text-xs text-[var(--text-faint)] mb-6">Add Weekly Slot</h3>
         <div className="flex flex-col md:flex-row gap-4 items-end">
           <div className="flex-1 w-full">
-            <label className="block text-xs font-mono-sos text-[var(--text-faint)] mb-3 tracking-widest">DAY</label>
+            <label className="block text-xs text-[var(--text-faint)] mb-3">Day</label>
             <select
               value={weekday}
               onChange={(e) => setWeekday(Number(e.target.value))}
@@ -95,7 +95,7 @@ export default function ExpertAvailabilityPage() {
             </select>
           </div>
           <div className="flex-1 w-full">
-            <label className="block text-xs font-mono-sos text-[var(--text-faint)] mb-3 tracking-widest">START TIME</label>
+            <label className="block text-xs text-[var(--text-faint)] mb-3">Start time</label>
             <input
               type="time"
               value={startTime}
@@ -104,7 +104,7 @@ export default function ExpertAvailabilityPage() {
             />
           </div>
           <div className="flex-1 w-full">
-            <label className="block text-xs font-mono-sos text-[var(--text-faint)] mb-3 tracking-widest">END TIME</label>
+            <label className="block text-xs text-[var(--text-faint)] mb-3">End time</label>
             <input
               type="time"
               value={endTime}
@@ -115,26 +115,26 @@ export default function ExpertAvailabilityPage() {
           <button
             onClick={handleAdd}
             disabled={submitting}
-            className="btn-sos-filled px-8 py-4 text-sm tracking-widest w-full md:w-auto disabled:opacity-50"
+            className="btn-sos-filled px-8 py-4 text-sm w-full md:w-auto disabled:opacity-50"
           >
             <Plus size={16} className="mr-2 inline" /> Add
           </button>
         </div>
-        {error && <p className="text-sm text-[var(--color-orange)] font-mono-sos mt-4">{error}</p>}
+        {error && <p className="text-sm text-[var(--color-orange)] mt-4">{error}</p>}
       </div>
 
       {/* WEEKLY SCHEDULE */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {rulesByWeekday.map(({ name, rules: dayRules }) => (
           <div key={name} className="dash-card bg-[var(--tint-plain)] p-6 border border-[var(--border-strong)]">
-            <h3 className="font-display text-lg font-bold text-[var(--text-primary)] mb-4">{name}</h3>
+            <h3 className="dash-title text-lg text-[var(--text-primary)] mb-4">{name}</h3>
             {dayRules.length === 0 ? (
-              <p className="text-xs text-[var(--text-faint)] font-mono-sos uppercase tracking-widest">No availability set</p>
+              <p className="text-xs text-[var(--text-faint)]">No availability set</p>
             ) : (
               <div className="space-y-3">
                 {dayRules.map((rule) => (
                   <div key={rule.id} className="p-4 bg-[var(--bg-surface-2)] border border-[var(--border)] flex items-center justify-between">
-                    <div className="flex items-center gap-3 text-sm font-semibold text-[var(--text-primary)]">
+                    <div className="flex items-center gap-3 text-sm font-medium text-[var(--text-primary)]">
                       <Clock size={14} className="text-[var(--color-primary)]" /> {rule.startTime} – {rule.endTime}
                     </div>
                     <button

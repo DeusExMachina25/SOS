@@ -115,7 +115,7 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
               transition={{ type: "spring", damping: 26, stiffness: 300 }}
               className="glass-panel w-full max-w-md border border-[var(--border-strong)] p-7"
             >
-              <h2 id="confirm-title" className="font-display text-2xl font-bold text-[var(--text-primary)]">
+              <h2 id="confirm-title" className="font-display text-2xl text-[var(--text-primary)]">
                 {opts.title}
               </h2>
               {opts.message && (
@@ -130,7 +130,7 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
                     ref={cancelRef}
                     type="button"
                     onClick={() => finish(false)}
-                    className="border border-[var(--border)] px-5 py-3 font-mono-sos text-[10px] tracking-[0.2em] uppercase text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
+                    className="border border-[var(--border)] px-5 py-3 text-[11px] text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
                   >
                     Cancel
                   </button>
@@ -139,14 +139,14 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
               ) : (
                 <div className="mt-7" aria-live="polite">
                   <div className="flex items-center justify-between gap-4">
-                    <p className="font-mono-sos text-[10px] tracking-[0.2em] uppercase text-[var(--text-muted)]">
+                    <p className="text-[11px] text-[var(--text-muted)]">
                       {opts.action} in {undoLeft}s
                     </p>
                     <button
                       type="button"
                       autoFocus
                       onClick={() => finish(false)}
-                      className="border border-[var(--color-primary)] px-5 py-2.5 font-mono-sos text-[10px] tracking-[0.2em] uppercase text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-2)]"
+                      className="border border-[var(--color-primary)] px-5 py-2.5 text-[11px] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-2)]"
                     >
                       Undo
                     </button>

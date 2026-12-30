@@ -4,7 +4,7 @@ export default function PaymentBadgeChip({ badge, className = "" }: { badge: Pay
   return (
     <div
       title={badge.hint}
-      className={`inline-block border px-2.5 py-1 font-mono-sos text-[9px] tracking-[0.18em] ${BADGE_CLASS[badge.tone]} ${className}`}
+      className={`inline-block border px-2.5 py-1 text-[12px] ${BADGE_CLASS[badge.tone]} ${className}`}
     >
       {badge.label}
     </div>

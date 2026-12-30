@@ -19,13 +19,12 @@ await db.exec(`
     raw_user_meta_data jsonb default '{}', raw_app_meta_data jsonb default '{}');
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
-  create table storage.buckets (id text primary key, name text, public boolean);
+  create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint);
   create table storage.objects (id uuid default gen_random_uuid(), bucket_id text, name text, owner uuid);
   alter table storage.objects enable row level security;
   create function storage.foldername(name text) returns text[] language sql as
     $$ select string_to_array(name, '/') $$;
   create publication supabase_realtime;
-  alter default privileges in schema public grant all on tables to authenticated, service_role;
 `);
 
 // --- Run every migration in order ------------------------------------------
@@ -405,6 +404,22 @@ const notesC = (await as(C, `select count(*)::int n from public.session_notes`))
 const notesE = (await as(E, `select count(*)::int n from public.session_notes`)).rows[0].n;
 const notesC2 = (await as(C2, `select count(*)::int n from public.session_notes`)).rows[0].n;
 if (notesC !== 2 || notesE !== 2 || notesC2 !== 0) { console.log("FAIL: notes visibility wrong", notesC, notesE, notesC2); failures++; } else console.log("allowed   : both participants read the notes; a stranger sees none");
+
+// --- Setup files the owner pastes into a new project (no default table access here, like new Supabase projects) ---
+const vault = (await db.query(`select public, file_size_limit from storage.buckets where id='vault'`)).rows[0];
+if (!vault || vault.public !== false) { console.log("FAIL: vault bucket missing or public", vault); failures++; } else console.log("allowed   : private vault bucket exists");
+try {
+  await db.exec(`set role service_role; select count(*) from public.payments; select count(*) from public.email_log; reset role;`);
+  console.log("allowed   : server code reads its tables");
+} catch (e) { await db.exec("reset role"); console.log("UNEXPECTED FAILURE: server code reads its tables ->", e.message); failures++; }
+await db.exec(`insert into auth.users (email) values ('boss@x.com'), ('pro@x.com')`);
+const logins = readFileSync(new URL("../supabase/deploy/draft_logins.sql", import.meta.url), "utf8")
+  .replace("ADMIN_EMAIL_HERE", "Boss@x.com").replace("EXPERT_EMAIL_HERE", "pro@x.com");
+await db.exec(logins);
+await db.exec(logins); // safe to run twice
+const made = (await db.query(`select p.role::text, e.status::text from public.profiles p left join public.expert_profiles e on e.profile_id = p.id
+  where p.id in (select id from auth.users where email in ('boss@x.com','pro@x.com')) order by p.role::text`)).rows;
+if (JSON.stringify(made) !== JSON.stringify([{ role: "admin", status: null }, { role: "expert", status: "invited" }])) { console.log("FAIL: draft logins", made); failures++; } else console.log("allowed   : draft_logins.sql makes one admin and one invited expert");
 
 console.log(failures ? `\n${failures} PROBLEM(S)` : "\nALL CHECKS PASSED");
 process.exit(failures ? 1 : 0);

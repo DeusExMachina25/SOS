@@ -172,17 +172,17 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 250 }}
-              className="glass-panel p-10 max-w-lg w-full relative border-organic shadow-[0_40px_80px_rgba(0,0,0,0.8)] backdrop-blur-2xl"
+              className="glass-panel p-6 sm:p-10 max-w-lg w-full relative"
             >
               <button 
                 onClick={() => setIsBooking(false)}
-                className="absolute top-8 right-8 text-[var(--text-muted)] hover:text-white transition-colors p-2 hover:bg-[var(--bg-surface-2)] z-50"
+                className="absolute top-4 right-4 sm:top-8 sm:right-8 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors p-2 hover:bg-[var(--bg-surface-2)] z-50"
               >
                 <X size={24} />
               </button>
               
-              <h2 className="font-inter text-3xl font-light tracking-[0.10em] uppercase mb-4 text-embossed">Book a Session</h2>
-              <p className="text-xs text-[var(--text-muted)] mb-10 uppercase font-mono-sos tracking-widest">
+              <h2 className="font-display text-2xl sm:text-3xl pr-12 mb-4">Book a Session</h2>
+              <p className="text-xs text-[var(--text-muted)] mb-10">
                 {(() => {
                   const ex = dbExperts.find((e) => e.id === selectedExpertId);
                   return ex ? `${formatInr(ex.sessionRateInr)} per 60-minute session · paid after you book` : "Choose an expert to see the session fee";
@@ -205,7 +205,7 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
               <>
               <div className="space-y-6 mb-10">
                 <div>
-                  <label className="block text-xs font-mono-sos text-[var(--text-faint)] mb-3 tracking-widest">SESSION TYPE</label>
+                  <label className="block text-xs text-[var(--text-faint)] mb-3">Session type</label>
                   <select value={sessionType} onChange={(e) => setSessionType(e.target.value)} className="w-full bg-[var(--bg-base)] border border-[var(--border-strong)] px-6 py-4 text-lg outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] transition-colors shadow-inner appearance-none cursor-pointer">
                     <option>{QUOTE_CHECK.name}</option>
                     <option>Architecture Review</option>
@@ -214,7 +214,7 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
                   </select>
                 </div>
                  <div>
-                  <label className="block text-xs font-mono-sos text-[var(--text-faint)] mb-3 tracking-widest">ASSIGNED EXPERT</label>
+                  <label className="block text-xs text-[var(--text-faint)] mb-3">Assigned expert</label>
                   <select value={selectedExpertId} onChange={(e) => setSelectedExpertId(e.target.value)} className="w-full bg-[var(--bg-base)] border border-[var(--border-strong)] px-6 py-4 text-lg outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] transition-colors shadow-inner appearance-none cursor-pointer">
                     {dbExperts.map(exp => (
                       <option key={exp.id} value={exp.id}>{exp.fullName}</option>
@@ -222,19 +222,19 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="booking-date" className="block text-xs font-mono-sos text-[var(--text-faint)] mb-3 tracking-widest">DATE</label>
+                  <label htmlFor="booking-date" className="block text-xs text-[var(--text-faint)] mb-3">Date</label>
                   <input
                     id="booking-date"
                     type="date"
                     min={todayDateInput()}
                     value={sessionDate}
                     onChange={(e) => setSessionDate(e.target.value)}
-                    className="w-full bg-[var(--bg-base)] border border-[var(--border-strong)] px-6 py-4 text-sm outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] [color-scheme:dark] transition-colors shadow-inner font-bold"
+                    className="w-full bg-[var(--bg-base)] border border-[var(--border-strong)] px-6 py-4 text-sm outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] [color-scheme:dark] transition-colors shadow-inner font-medium"
                   />
 
                   <div className="mt-6" aria-live="polite">
-                    <span className="block text-xs font-mono-sos text-[var(--text-faint)] mb-1 tracking-widest">AVAILABLE TIMES</span>
-                    <span className="block text-[11px] text-[var(--text-faint)] mb-3">
+                    <span className="block text-xs text-[var(--text-faint)] mb-1">Available times</span>
+                    <span className="block text-[12px] text-[var(--text-faint)] mb-3">
                       The date and times are in {describeTimeZone(expertZone)}, your expert&apos;s timezone.
                     </span>
                     {slotsState === "loading" && (
@@ -259,7 +259,7 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
                             role="radio"
                             aria-checked={selectedSlot === t.startsAt}
                             onClick={() => setSelectedSlot(t.startsAt)}
-                            className={`py-3 border text-sm font-bold transition-all ${
+                            className={`dash-action py-3 border transition-all ${
                               selectedSlot === t.startsAt
                                 ? "bg-[var(--text-primary)] text-[var(--bg-base)] border-[var(--text-primary)]"
                                 : "bg-[var(--bg-base)] text-[var(--text-primary)] border-[var(--border-strong)] hover:border-[var(--color-primary)]"
@@ -267,7 +267,7 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
                           >
                             {t.label}
                             {t.viewerLabel && (
-                              <span className="block text-[10px] font-normal opacity-70 mt-0.5">{t.viewerLabel} for you</span>
+                              <span className="block text-[12px] font-normal opacity-70 mt-0.5">{t.viewerLabel} for you</span>
                             )}
                           </button>
                         ))}
@@ -278,7 +278,7 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
               </div>
 
               <div className="mb-6">
-                <label htmlFor="booking-brief" className="block text-xs font-mono-sos text-[var(--text-faint)] mb-3 tracking-widest">WHAT SHOULD THE EXPERT LOOK AT? (OPTIONAL)</label>
+                <label htmlFor="booking-brief" className="block text-xs text-[var(--text-faint)] mb-3">What should the expert look at? (optional)</label>
                 <textarea
                   id="booking-brief"
                   value={brief}
@@ -288,17 +288,17 @@ export default function BookingModal({ open, onClose, experts: dbExperts, defaul
                   placeholder="e.g. The interior firm's kitchen and wardrobe quote. The hardware line looks high."
                   className="w-full resize-y bg-[var(--bg-base)] border border-[var(--border-strong)] px-6 py-4 text-sm outline-none focus:border-[var(--color-primary)] text-[var(--text-primary)] transition-colors shadow-inner placeholder:text-[var(--text-faint)]"
                 />
-                <span className="block text-[11px] text-[var(--text-faint)] mt-2">After booking, put the quote itself in your vault so your expert can read it before the call.</span>
+                <span className="block text-[12px] text-[var(--text-faint)] mt-2">After booking, put the quote itself in your vault so your expert can read it before the call.</span>
               </div>
 
               {bookingError && (
-                <p className="text-sm text-[var(--color-orange)] font-mono-sos mb-4 text-center">{bookingError}</p>
+                <p className="text-sm text-[var(--color-orange)] mb-4 text-center">{bookingError}</p>
               )}
 
               <button
                 onClick={handleReviewBooking}
                 disabled={slotsState !== "ready"}
-                className="btn-sos-filled w-full py-5 text-lg text-center justify-center tracking-widest mt-8 shadow-lg disabled:opacity-50"
+                className="btn-sos-filled w-full py-5 text-lg text-center justify-center mt-8 shadow-lg disabled:opacity-50"
               >
                 Review Booking
               </button>
@@ -361,14 +361,14 @@ function BookingReview({
         />
       </div>
 
-      {error && <p className="text-sm text-[var(--color-orange)] font-mono-sos mt-6 text-center">{error}</p>}
+      {error && <p className="text-sm text-[var(--color-orange)] mt-6 text-center">{error}</p>}
 
       <div className="mt-8 flex gap-3">
         <button
           type="button"
           onClick={onBack}
           disabled={submitting}
-          className="flex-1 border border-[var(--border-strong)] py-4 font-mono-sos text-xs tracking-widest uppercase text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors disabled:opacity-50"
+          className="flex-1 border border-[var(--border-strong)] py-4 text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors disabled:opacity-50"
         >
           Back
         </button>
@@ -376,7 +376,7 @@ function BookingReview({
           type="button"
           onClick={onConfirm}
           disabled={submitting}
-          className="btn-sos-filled flex-[2] py-4 text-sm text-center justify-center tracking-widest disabled:opacity-50"
+          className="btn-sos-filled flex-[2] py-4 text-sm text-center justify-center disabled:opacity-50"
         >
           {submitting ? "Booking…" : "Confirm & pay"}
         </button>

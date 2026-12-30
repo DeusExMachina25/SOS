@@ -9,11 +9,11 @@ interface SectionHeadingProps {
   id?: string;
 }
 
-/** A large editorial section title, the "Your activities today (5)" of the reference. */
+/** A section title in the dashboard's display size, the "Your activities today (5)" of the reference. */
 export default function SectionHeading({ children, count, action, id }: SectionHeadingProps) {
   return (
-    <div className="flex items-end justify-between gap-4">
-      <h2 id={id} className="font-editorial text-[28px] sm:text-[32px] leading-none tracking-tight text-[var(--text-primary)]">
+    <div className="flex min-h-[38px] items-center justify-between gap-4">
+      <h2 id={id} className="font-display text-[23px] sm:text-[27px] leading-none text-[var(--text-primary)]">
         {children}
         {typeof count === "number" && (
           <span className="ml-2 text-[var(--text-faint)] tabular-nums">({count})</span>

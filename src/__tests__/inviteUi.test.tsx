@@ -157,7 +157,7 @@ function fillValidProfile() {
   fill("Rate per session", "3,500");
 }
 
-const submitBtn = (name = /SUBMIT FOR REVIEW/) => screen.getByRole("button", { name });
+const submitBtn = (name = /Submit for review/) => screen.getByRole("button", { name });
 
 describe("Onboarding: first time", () => {
   beforeEach(() => {
@@ -170,7 +170,7 @@ describe("Onboarding: first time", () => {
   it("opens blank, asks for a password, and doesn't show the invitation's placeholder values", async () => {
     render(<ExpertOnboardingPage />);
     expect(await screen.findByRole("form", { name: "Expert profile" })).toBeTruthy();
-    expect(screen.getByLabelText(/^PASSWORD/)).toBeTruthy();
+    expect(screen.getByLabelText(/^Password/)).toBeTruthy();
     expect((screen.getByLabelText(/Rate per session/i) as HTMLInputElement).value).toBe(""); // not "1"
     expect(screen.getByText(/ravi@example\.com/)).toBeTruthy();
   });
@@ -191,7 +191,7 @@ describe("Onboarding: first time", () => {
     fireEvent.click(submitBtn());
     await waitFor(() => expect(document.activeElement?.id).toBe("ob-password"));
 
-    fireEvent.change(screen.getByLabelText(/^PASSWORD/), { target: { value: "correct horse battery" } });
+    fireEvent.change(screen.getByLabelText(/^Password/), { target: { value: "correct horse battery" } });
     fireEvent.change(screen.getByLabelText(/Confirm password/i), { target: { value: "correct horse battery" } });
     fireEvent.click(submitBtn());
     await waitFor(() => expect(document.activeElement?.id).toBe("ob-title"));
@@ -201,7 +201,7 @@ describe("Onboarding: first time", () => {
     render(<ExpertOnboardingPage />);
     await screen.findByRole("form");
     fillValidProfile();
-    fireEvent.change(screen.getByLabelText(/^PASSWORD/), { target: { value: "correct horse battery" } });
+    fireEvent.change(screen.getByLabelText(/^Password/), { target: { value: "correct horse battery" } });
     fireEvent.change(screen.getByLabelText(/Confirm password/i), { target: { value: "something else entirely" } });
     fireEvent.click(submitBtn());
     await waitFor(() => expect(document.activeElement?.id).toBe("ob-confirm"));
@@ -211,7 +211,7 @@ describe("Onboarding: first time", () => {
     render(<ExpertOnboardingPage />);
     await screen.findByRole("form");
     fillValidProfile();
-    fireEvent.change(screen.getByLabelText(/^PASSWORD/), { target: { value: "correct horse battery" } });
+    fireEvent.change(screen.getByLabelText(/^Password/), { target: { value: "correct horse battery" } });
     fireEvent.change(screen.getByLabelText(/Confirm password/i), { target: { value: "correct horse batterX" } });
     fireEvent.click(submitBtn());
     expect(await screen.findByText(/don't match/)).toBeTruthy();
@@ -223,7 +223,7 @@ describe("Onboarding: first time", () => {
     render(<ExpertOnboardingPage />);
     await screen.findByRole("form");
     fillValidProfile();
-    fireEvent.change(screen.getByLabelText(/^PASSWORD/), { target: { value: "correct horse battery" } });
+    fireEvent.change(screen.getByLabelText(/^Password/), { target: { value: "correct horse battery" } });
     fireEvent.change(screen.getByLabelText(/Confirm password/i), { target: { value: "correct horse battery" } });
     fireEvent.click(submitBtn());
 
@@ -233,7 +233,7 @@ describe("Onboarding: first time", () => {
       expect.objectContaining({ professionalTitle: "Landscape Architect", sessionRateInr: 3500, yearsExperience: 15, location: "Goa" })
     );
     expect(queries.setMyPassword.mock.invocationCallOrder[0]).toBeLessThan(queries.submitExpertApplication.mock.invocationCallOrder[0]);
-    expect(screen.getByRole("link", { name: /SET YOUR WEEKLY HOURS/ }).getAttribute("href")).toBe("/dashboard/expert/availability");
+    expect(screen.getByRole("link", { name: /Set your weekly hours/ }).getAttribute("href")).toBe("/dashboard/expert/availability");
   });
 
   it("keeps their answers and doesn't ask for the password twice when saving the profile fails", async () => {
@@ -241,13 +241,13 @@ describe("Onboarding: first time", () => {
     render(<ExpertOnboardingPage />);
     await screen.findByRole("form");
     fillValidProfile();
-    fireEvent.change(screen.getByLabelText(/^PASSWORD/), { target: { value: "correct horse battery" } });
+    fireEvent.change(screen.getByLabelText(/^Password/), { target: { value: "correct horse battery" } });
     fireEvent.change(screen.getByLabelText(/Confirm password/i), { target: { value: "correct horse battery" } });
     fireEvent.click(submitBtn());
 
     expect((await screen.findByRole("alert")).textContent).toMatch(/Failed to save your profile/);
     expect((screen.getByLabelText(/Professional title/i) as HTMLInputElement).value).toBe("Landscape Architect");
-    expect(screen.queryByLabelText(/^PASSWORD/)).toBeNull(); // already chosen
+    expect(screen.queryByLabelText(/^Password/)).toBeNull(); // already chosen
 
     fireEvent.click(submitBtn());
     expect(await screen.findByText(/Your profile is with us/)).toBeTruthy();
@@ -287,8 +287,8 @@ describe("Onboarding: later visits", () => {
     expect((await screen.findByLabelText(/Professional title/i) as HTMLInputElement).value).toBe("Landscape Architect");
     expect((screen.getByLabelText(/Rate per session/i) as HTMLInputElement).value).toBe("3500");
     expect((screen.getByLabelText(/UPI ID/i) as HTMLInputElement).value).toBe("ravi@okbank");
-    expect(screen.queryByLabelText(/^PASSWORD/)).toBeNull();
-    expect(submitBtn(/SAVE CHANGES/)).toBeTruthy();
+    expect(screen.queryByLabelText(/^Password/)).toBeNull();
+    expect(submitBtn(/Save changes/)).toBeTruthy();
   });
 
   it("does not offer a form to an approved, rejected or suspended expert", async () => {
@@ -296,7 +296,7 @@ describe("Onboarding: later visits", () => {
     for (const status of ["approved", "rejected", "suspended"]) {
       queries.getMyExpertProfile.mockResolvedValue({ ...submitted, status });
       const { unmount } = render(<ExpertOnboardingPage />);
-      await screen.findByRole("link", { name: "BACK TO DASHBOARD" });
+      await screen.findByRole("link", { name: "Back to dashboard" });
       expect(screen.queryByRole("form"), status).toBeNull();
       unmount();
     }
@@ -313,7 +313,7 @@ describe("Onboarding: later visits", () => {
 describe("Application banner", () => {
   it("guides an invited expert to finish, and stays quiet once approved", () => {
     const { rerender } = render(<ExpertApplicationBanner status="invited" />);
-    expect(screen.getByRole("link", { name: "COMPLETE PROFILE" }).getAttribute("href")).toBe("/dashboard/expert/onboarding");
+    expect(screen.getByRole("link", { name: "Complete profile" }).getAttribute("href")).toBe("/dashboard/expert/onboarding");
     rerender(<ExpertApplicationBanner status="approved" />);
     expect(screen.queryByRole("status")).toBeNull();
     rerender(<ExpertApplicationBanner status={null} />);
@@ -345,18 +345,18 @@ describe("Admin: inviting experts", () => {
 
   const openPanel = async () => {
     render(<AdminExpertsPage />);
-    fireEvent.click(await screen.findByRole("button", { name: /INVITE AN EXPERT/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /Invite an expert/ }));
     return screen.getByRole("region", { name: "Invite an expert" });
   };
   const type = (panel: HTMLElement, name: string, email: string) => {
-    fireEvent.change(within(panel).getByLabelText("FULL NAME"), { target: { value: name } });
-    fireEvent.change(within(panel).getByLabelText("EMAIL"), { target: { value: email } });
+    fireEvent.change(within(panel).getByLabelText("Full name"), { target: { value: name } });
+    fireEvent.change(within(panel).getByLabelText("Email"), { target: { value: email } });
   };
 
   it("rejects a bad email or name before calling the server", async () => {
     const panel = await openPanel();
     type(panel, "R", "nope");
-    fireEvent.click(within(panel).getByRole("button", { name: /SEND INVITATION EMAIL/ }));
+    fireEvent.click(within(panel).getByRole("button", { name: /Send invitation email/ }));
     expect(await within(panel).findAllByRole("alert")).toHaveLength(2);
     expect(admin.inviteExpert).not.toHaveBeenCalled();
   });
@@ -366,25 +366,25 @@ describe("Admin: inviting experts", () => {
     const panel = await openPanel();
     admin.listExpertsForReview.mockResolvedValue([adminExpert({ id: "new" })]);
     type(panel, "  Ravi   Menon ", " Ravi@Example.com ");
-    fireEvent.click(within(panel).getByRole("button", { name: /SEND INVITATION EMAIL/ }));
+    fireEvent.click(within(panel).getByRole("button", { name: /Send invitation email/ }));
 
     expect(await screen.findByText(/Invitation sent to/)).toBeTruthy();
     expect(admin.inviteExpert).toHaveBeenCalledWith({ email: "ravi@example.com", fullName: "Ravi Menon", deliver: "email" });
     expect(await screen.findByText(/haven't submitted a profile yet/)).toBeTruthy();
-    expect((within(panel).getByLabelText("EMAIL") as HTMLInputElement).value).toBe(""); // ready for the next one
+    expect((within(panel).getByLabelText("Email") as HTMLInputElement).value).toBe(""); // ready for the next one
   });
 
   it("can create a link instead, and copies it with a warning about who may see it", async () => {
     admin.inviteExpert.mockResolvedValue({ link: "https://supabase.test/verify?token=abc", emailed: false });
     const panel = await openPanel();
     type(panel, "Ravi Menon", "ravi@example.com");
-    fireEvent.click(within(panel).getByRole("button", { name: /CREATE LINK INSTEAD/ }));
+    fireEvent.click(within(panel).getByRole("button", { name: /Create link instead/ }));
 
     const link = (await screen.findByLabelText("Sign-in link")) as HTMLInputElement;
     expect(link.value).toBe("https://supabase.test/verify?token=abc");
     expect(admin.inviteExpert).toHaveBeenCalledWith(expect.objectContaining({ deliver: "link" }));
     expect(screen.getByText(/Anyone who opens it can sign in as this expert/)).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: /COPY/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Copy/ }));
     await waitFor(() => expect(navigator.clipboard.writeText).toHaveBeenCalledWith("https://supabase.test/verify?token=abc"));
   });
 
@@ -392,28 +392,28 @@ describe("Admin: inviting experts", () => {
     admin.inviteExpert.mockRejectedValue(new Error("Someone with that email already has an account."));
     const panel = await openPanel();
     type(panel, "Ravi Menon", "ravi@example.com");
-    fireEvent.click(within(panel).getByRole("button", { name: /SEND INVITATION EMAIL/ }));
+    fireEvent.click(within(panel).getByRole("button", { name: /Send invitation email/ }));
     expect((await within(panel).findByRole("alert")).textContent).toMatch(/already has an account/);
-    expect((within(panel).getByLabelText("EMAIL") as HTMLInputElement).value).toBe("ravi@example.com");
+    expect((within(panel).getByLabelText("Email") as HTMLInputElement).value).toBe("ravi@example.com");
   });
 
   it("offers a new sign-in link and cancellation on an open invitation, but not on anyone else", async () => {
     admin.listExpertsForReview.mockResolvedValue([adminExpert({ id: "a" }), adminExpert({ id: "b", fullName: "Live Expert", status: "approved", professionalTitle: "Architect" })]);
     render(<AdminExpertsPage />);
-    fireEvent.click(await screen.findByRole("tab", { name: /^INVITED/ }));
-    expect(await screen.findByRole("button", { name: /NEW SIGN-IN LINK/ })).toBeTruthy();
-    expect(screen.getByRole("button", { name: /CANCEL INVITATION/ })).toBeTruthy();
+    fireEvent.click(await screen.findByRole("tab", { name: /^Invited/ }));
+    expect(await screen.findByRole("button", { name: /New sign-in link/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Cancel invitation/ })).toBeTruthy();
     expect(screen.queryByText("Live Expert")).toBeNull();
-    fireEvent.click(screen.getByRole("tab", { name: "APPROVED" }));
-    expect(screen.queryByRole("button", { name: /CANCEL INVITATION/ })).toBeNull();
+    fireEvent.click(screen.getByRole("tab", { name: "Approved" }));
+    expect(screen.queryByRole("button", { name: /Cancel invitation/ })).toBeNull();
   });
 
   it("makes a new link for an open invitation", async () => {
     admin.listExpertsForReview.mockResolvedValue([adminExpert({ id: "a" })]);
     admin.newInviteLink.mockResolvedValue("https://supabase.test/verify?token=new");
     render(<AdminExpertsPage />);
-    fireEvent.click(await screen.findByRole("tab", { name: /^INVITED/ }));
-    fireEvent.click(await screen.findByRole("button", { name: /NEW SIGN-IN LINK/ }));
+    fireEvent.click(await screen.findByRole("tab", { name: /^Invited/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /New sign-in link/ }));
     expect(((await screen.findByLabelText("Sign-in link")) as HTMLInputElement).value).toBe("https://supabase.test/verify?token=new");
     expect(admin.newInviteLink).toHaveBeenCalledWith("a");
   });
@@ -422,13 +422,13 @@ describe("Admin: inviting experts", () => {
     admin.listExpertsForReview.mockResolvedValue([adminExpert({ id: "a" })]);
     admin.cancelInvite.mockResolvedValue(undefined);
     render(<AdminExpertsPage />);
-    fireEvent.click(await screen.findByRole("tab", { name: /^INVITED/ }));
+    fireEvent.click(await screen.findByRole("tab", { name: /^Invited/ }));
 
     (window.confirm as unknown as ReturnType<typeof vi.fn>).mockReturnValueOnce(false);
-    fireEvent.click(await screen.findByRole("button", { name: /CANCEL INVITATION/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /Cancel invitation/ }));
     expect(admin.cancelInvite).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole("button", { name: /CANCEL INVITATION/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Cancel invitation/ }));
     await waitFor(() => expect(admin.cancelInvite).toHaveBeenCalledWith("a"));
     await waitFor(() => expect(screen.queryByText("Ravi Menon")).toBeNull());
   });
@@ -437,15 +437,15 @@ describe("Admin: inviting experts", () => {
     admin.listExpertsForReview.mockResolvedValue([adminExpert({ id: "a" })]);
     admin.cancelInvite.mockRejectedValue(new Error("They have already signed in, so this can't be cancelled."));
     render(<AdminExpertsPage />);
-    fireEvent.click(await screen.findByRole("tab", { name: /^INVITED/ }));
-    fireEvent.click(await screen.findByRole("button", { name: /CANCEL INVITATION/ }));
+    fireEvent.click(await screen.findByRole("tab", { name: /^Invited/ }));
+    fireEvent.click(await screen.findByRole("button", { name: /Cancel invitation/ }));
     expect((await screen.findByRole("alert")).textContent).toMatch(/already signed in/);
     expect(screen.getByText("Ravi Menon")).toBeTruthy();
   });
 
   it("explains an empty Invited tab", async () => {
     render(<AdminExpertsPage />);
-    fireEvent.click(await screen.findByRole("tab", { name: /^INVITED/ }));
+    fireEvent.click(await screen.findByRole("tab", { name: /^Invited/ }));
     expect(await screen.findByText(/No open invitations/)).toBeTruthy();
   });
 });

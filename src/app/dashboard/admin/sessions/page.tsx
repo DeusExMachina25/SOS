@@ -61,8 +61,8 @@ export default function AdminSessionsPage() {
   return (
     <div className="w-full flex flex-col gap-5">
       <div>
-        <h1 className="font-display text-3xl font-bold text-[var(--text-primary)]">Sessions</h1>
-        <p className="font-mono-sos text-[10px] tracking-[0.25em] text-[var(--text-faint)] mt-2">EVERY BOOKING ON THE PLATFORM · RECORD REFUNDS</p>
+        <h2 className="sr-only">Sessions</h2>
+        <p className="text-[12px] text-[var(--text-faint)]">Every booking on the platform · record refunds</p>
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
@@ -73,11 +73,11 @@ export default function AdminSessionsPage() {
               role="tab"
               aria-selected={filter === id}
               onClick={() => setFilter(id)}
-              className={`px-4 py-2 font-mono-sos text-[10px] tracking-[0.2em] border transition-colors ${
+              className={`px-4 py-2 text-[12px] border transition-colors ${
                 filter === id ? "border-[var(--color-primary)] text-[var(--text-primary)] bg-[var(--bg-surface-2)]" : "border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--border-strong)]"
               }`}
             >
-              {label.toUpperCase()}
+              {label}
             </button>
           ))}
         </div>
@@ -94,34 +94,34 @@ export default function AdminSessionsPage() {
         </label>
       </div>
 
-      {error && <p role="alert" className="text-sm text-[var(--color-orange)] font-mono-sos">{error}</p>}
+      {error && <p role="alert" className="text-sm text-[var(--color-orange)]">{error}</p>}
 
       {loading ? (
-        <p className="text-sm text-[var(--text-muted)] font-mono-sos">Loading sessions…</p>
+        <p className="text-sm text-[var(--text-muted)]">Loading sessions…</p>
       ) : visible.length === 0 ? (
-        <p className="text-sm text-[var(--text-muted)] font-mono-sos">No sessions match.</p>
+        <p className="text-sm text-[var(--text-muted)]">No sessions match.</p>
       ) : (
         <ul className="flex flex-col gap-3">
           {visible.map((s) => (
-            <li key={s.id} className="border border-[var(--border)] bg-[var(--bg-surface)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <li key={s.id} className="dash-card bg-[var(--tint-plain)] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="min-w-0">
-                <p className="font-inter text-sm font-semibold text-[var(--text-primary)] truncate">{s.title}</p>
+                <p className="font-inter text-sm font-medium text-[var(--text-primary)] truncate">{s.title}</p>
                 <p className="font-inter text-xs text-[var(--text-muted)] mt-1 truncate">{s.clientName} with {s.expertName}</p>
-                <p className="font-mono-sos text-[10px] text-[var(--text-faint)] mt-1">{s.date} • {s.time} • {s.status}</p>
+                <p className="text-[12px] text-[var(--text-faint)] mt-1">{s.date} • {s.time} • {s.status}</p>
               </div>
               <div className="flex items-center gap-4 shrink-0">
                 <div className="text-right">
-                  <p className="font-display text-xl text-[var(--text-primary)]">{formatInr(s.amountInr)}</p>
-                  <p className="font-mono-sos text-[9px] tracking-[0.15em] text-[var(--text-muted)]">{paymentBadge({ viewer: "admin", session: s, payouts: progress.get(s.id) }).label.toUpperCase()}</p>
+                  <p className="dash-title text-xl text-[var(--text-primary)]">{formatInr(s.amountInr)}</p>
+                  <p className="text-[12px] text-[var(--text-muted)]">{paymentBadge({ viewer: "admin", session: s, payouts: progress.get(s.id) }).label}</p>
                 </div>
                 {canRefund(s) && (
                   <button
                     onClick={() => refund(s)}
                     disabled={busy === s.id}
-                    className="flex items-center gap-2 border border-[var(--border-strong)] px-4 py-2.5 font-mono-sos text-[10px] tracking-[0.2em] text-[var(--text-muted)] transition-colors hover:border-[var(--color-orange)] hover:text-[var(--color-orange)] disabled:opacity-50"
+                    className="flex items-center gap-2 border border-[var(--border-strong)] px-4 py-2.5 text-[12px] text-[var(--text-muted)] transition-colors hover:border-[var(--color-orange)] hover:text-[var(--color-orange)] disabled:opacity-50"
                   >
                     {busy === s.id && <Loader2 size={12} className="animate-spin" />}
-                    RECORD REFUND
+                    Record refund
                   </button>
                 )}
               </div>

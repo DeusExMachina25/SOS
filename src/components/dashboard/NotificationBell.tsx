@@ -75,11 +75,11 @@ export default function NotificationBell({ role, unreadThreads = [] }: { role: "
         aria-label={`Notifications${count ? `, ${count} need${count === 1 ? "s" : ""} your attention` : ""}`}
         aria-expanded={open}
         aria-haspopup="true"
-        className="relative flex h-9 w-9 items-center justify-center border border-[var(--border)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+        className="relative flex h-10 w-10 items-center justify-center border border-[var(--border)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
       >
         <Bell size={14} strokeWidth={1.75} />
         {count > 0 && (
-          <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center bg-[var(--color-orange)] px-1 font-mono-sos text-[8px] text-[var(--bg-base)] tabular-nums">
+          <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center bg-[var(--color-orange)] px-1 text-[10px] text-[var(--bg-base)] tabular-nums">
             {count > 9 ? "9+" : count}
           </span>
         )}
@@ -89,17 +89,17 @@ export default function NotificationBell({ role, unreadThreads = [] }: { role: "
         <div
           role="region"
           aria-label="Notifications"
-          className="absolute right-0 top-full z-50 mt-2 w-[340px] max-w-[92vw] border border-[var(--border-strong)] bg-[var(--bg-surface)] shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+          className="absolute right-0 top-full z-50 mt-2 w-[340px] max-w-[92vw] border border-[var(--border-strong)] bg-[var(--panel)] shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
         >
-          <p className="border-b border-[var(--border)] px-4 py-3 font-mono-sos text-[9px] tracking-[0.25em] text-[var(--text-faint)]">
-            NEEDS YOUR ATTENTION
+          <p className="border-b border-[var(--border)] px-4 py-3 text-[12px] text-[var(--text-faint)]">
+            Needs your attention
           </p>
 
           {status === "loading" && notices.length === 0 && (
-            <p className="px-4 py-5 font-mono-sos text-[10px] tracking-[0.15em] text-[var(--text-faint)]">LOADING…</p>
+            <p className="px-4 py-5 text-[12px] text-[var(--text-faint)]">Loading…</p>
           )}
           {status === "error" && (
-            <p className="px-4 py-5 font-mono-sos text-[10px] tracking-[0.15em] text-[var(--color-orange)]">COULDN&apos;T LOAD NOTIFICATIONS. TRY AGAIN SHORTLY.</p>
+            <p className="px-4 py-5 text-[12px] text-[var(--color-orange)]">Couldn&apos;t load notifications. Try again shortly.</p>
           )}
           {status === "ready" && notices.length === 0 && (
             <p className="px-4 py-5 font-inter text-[12px] text-[var(--text-muted)]">You&apos;re all caught up.</p>
@@ -119,8 +119,8 @@ export default function NotificationBell({ role, unreadThreads = [] }: { role: "
                       className={`mt-1.5 h-1.5 w-1.5 shrink-0 ${n.tone === "action" ? "bg-[var(--color-orange)]" : "bg-[var(--text-faint)]"}`}
                     />
                     <span className="min-w-0">
-                      <span className="block font-inter text-[12px] font-semibold text-[var(--text-primary)]">{n.title}</span>
-                      <span className="block truncate font-inter text-[11px] text-[var(--text-muted)]">{n.detail}</span>
+                      <span className="block font-inter text-[12px] font-medium text-[var(--text-primary)]">{n.title}</span>
+                      <span className="block truncate font-inter text-[12px] text-[var(--text-muted)]">{n.detail}</span>
                     </span>
                   </Link>
                 </li>

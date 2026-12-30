@@ -26,7 +26,7 @@ import {
 import { examplePlan } from "@/lib/plan/examples";
 import { formatArea, formatLength, nearestEnd, nearestWall, projectOnWall, snap, straighten, wallLength } from "@/lib/plan/geometry";
 import { GUEST_LIMITS, MEMBER_PERKS, blockedReason, type Countable, type Tier } from "@/lib/plan/limits";
-import { deletePlan, listPlans, loadDraft, loadPlan, saveDraft, savePlan, type SavedPlan } from "@/lib/plan/storage";
+import { deletePlan, isUntouchedExample, listPlans, loadDraft, loadDraftFor, loadPlan, saveDraft, savePlan, type SavedPlan } from "@/lib/plan/storage";
 import type { Plan, PlanKind, Point, Selection } from "@/lib/plan/types";
 import Inspector, { NumberInput, PanelTitle } from "./Inspector";
 import LibraryPanel, { ITEM_DRAG_TYPE } from "./LibraryPanel";
@@ -65,6 +65,10 @@ interface DimEdit {
 
 const isPhone = () => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
 
+const KINDS = Object.keys(PLAN_KINDS) as PlanKind[];
+/** The first item a guest can place in this kind of plan. */
+const firstItem = (kind: PlanKind) => itemsFor(kind).find((i) => i.guest)?.type ?? "sofa";
+
 export default function PlanEditor() {
   const [history, setHistory] = useState<History>(() => startHistory(examplePlan("interior")));
   const plan = history.present;
@@ -97,13 +101,19 @@ export default function PlanEditor() {
   const pointers = useRef(new Map<number, Point>());
   const pinch = useRef<{ dist: number; view: View; mid: Point } | null>(null);
   const loaded = useRef(false);
+  /** The sketch of each kind not on screen, so Home, Garden and Plot each keep their own. */
+  const parked = useRef<Partial<Record<PlanKind, { history: History; savedId: string | null }>>>({});
 
   // ---- setup: restore the draft, learn who is signed in -------------------
   useEffect(() => {
-    const draft = loadDraft();
+    const stored = loadDraft();
+    // An untouched example is redrawn for its own kind. Older versions only
+    // relabelled the flat when Garden or Plot was picked, so a "garden" could
+    // still be the two-room flat.
+    const draft = stored && isUntouchedExample(stored, KINDS.map(examplePlan)) ? examplePlan(stored.kind) : stored;
     // The draft lives in this browser, so it can only be read after mounting
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (draft) setHistory(startHistory(draft));
+    if (draft) { setHistory(startHistory(draft)); setItemType(firstItem(draft.kind)); }
     loaded.current = true;
     setMounted(true);
     requestAnimationFrame(() => fitTo(draft ?? examplePlan("interior")));
@@ -434,11 +444,23 @@ export default function PlanEditor() {
   }, [chooseTool, deleteSelection, finishChain]);
 
   // ---- plan-level actions --------------------------------------------------
+  /** Puts the current sketch aside and shows the chosen kind's own sketch (its example the first time). */
   function changeKind(kind: PlanKind) {
     if (kind === plan.kind) return;
-    apply({ ...plan, kind });
-    const first = itemsFor(kind).find((i) => i.guest);
-    if (first) setItemType(first.type);
+    parked.current[plan.kind] = { history, savedId };
+    saveDraft(plan); // now, not after the usual pause, so a refresh keeps the last edit
+    const back = parked.current[kind];
+    delete parked.current[kind];
+    const stored = back ? null : loadDraftFor(kind);
+    const next = back ?? { history: startHistory(stored && !isUntouchedExample(stored, KINDS.map(examplePlan)) ? stored : examplePlan(kind)), savedId: null };
+    setHistory(next.history);
+    setSavedId(next.savedId);
+    setSelection(null);
+    setChainStart(null);
+    setRoomDraft(null);
+    setDimEdit(null);
+    setItemType(firstItem(kind));
+    requestAnimationFrame(() => fitTo(next.history.present));
   }
 
   function startFresh(kind: PlanKind, example: boolean) {
@@ -471,6 +493,8 @@ export default function PlanEditor() {
     setBusy(true);
     try {
       const p = await loadPlan(supabase, id);
+      if (p.kind !== plan.kind) parked.current[plan.kind] = { history, savedId };
+      delete parked.current[p.kind];
       setHistory(startHistory(p));
       setSavedId(id);
       setSelection(null);

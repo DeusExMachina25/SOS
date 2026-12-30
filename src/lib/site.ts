@@ -22,3 +22,13 @@ export const SITE = {
   /** Last time the legal pages were materially revised. */
   legalUpdated: "24 December 2026",
 } as const;
+
+/**
+ * A wa.me link that opens a chat with the SOS WhatsApp number, with an optional
+ * first message typed in for the visitor. Returns null while no number is set,
+ * so every WhatsApp link on the site hides itself until NEXT_PUBLIC_WHATSAPP_NUMBER is filled in.
+ */
+export function whatsappChatUrl(text?: string, number: string = SITE.whatsapp): string | null {
+  if (!number) return null;
+  return text ? `https://wa.me/${number}?text=${encodeURIComponent(text)}` : `https://wa.me/${number}`;
+}

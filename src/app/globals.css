@@ -725,6 +725,7 @@ html.sos-seen .sos-preloader { display: none !important; }
    distinct colours (the reference's pastels) without a new hue.
    Rounded cards, square chips: --dash-radius is for cards only;
    buttons, chips and inputs inside them stay hard-edged.
+   The dashboard re-points these fills in app/dashboard/dashboard.css.
 ════════════════════════════════════════════════════════*/
 :root,
 [data-theme="dark"] {

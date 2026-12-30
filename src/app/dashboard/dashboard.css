@@ -1,0 +1,115 @@
+/* The dashboard in the look of the public site: the scroll stories' violet glow,
+   ruler and scan line, their panel colour and their text strengths.
+   Everything is scoped to `.dash` (the dashboard layout's root), so the public
+   pages and the sketch tool keep the tokens in globals.css.
+   Still true from the earlier redesign: rounded cards, square chips. */
+
+.dash {
+  --glow: #28203B;
+  --bg-surface: rgba(165, 150, 204, 0.05);
+  --bg-surface-2: rgba(165, 150, 204, 0.10);
+  --panel: #1D1729;                          /* same as .story --panel */
+  --text-muted: rgba(255, 218, 185, 0.78);
+  --text-faint: rgba(255, 218, 185, 0.60);   /* labels are small, so they stay above 4.5:1 */
+  --border: rgba(255, 218, 185, 0.12);
+  --border-strong: rgba(255, 218, 185, 0.24);
+  --color-orange: #A596CC;                   /* the stories' violet */
+  --rule: rgba(255, 218, 185, 0.22);
+
+  /* Card fills: Obsidian and Ultra Violet steps, with one warm clay */
+  --tint-plain: var(--panel);
+  --tint-1: #251D36;
+  --tint-2: #33284D;
+  --tint-3: #30222F;
+  --tint-4: #2A2340;
+
+  color: var(--text-primary);
+  background:
+    radial-gradient(70vw 60vh at 78% 8%, var(--glow), transparent 70%),
+    radial-gradient(60vw 60vh at 12% 100%, var(--glow), transparent 70%),
+    var(--bg-base);
+}
+
+[data-theme="light"] .dash {
+  --glow: #F5C9A3;
+  --bg-surface: rgba(95, 75, 139, 0.05);
+  --bg-surface-2: rgba(95, 75, 139, 0.10);
+  --panel: #FFE9D5;
+  --text-muted: rgba(19, 15, 28, 0.78);
+  --text-faint: rgba(19, 15, 28, 0.66);
+  --border: rgba(19, 15, 28, 0.14);
+  --border-strong: rgba(19, 15, 28, 0.30);
+  --color-orange: #5F4B8B;
+  --rule: rgba(19, 15, 28, 0.30);
+
+  --tint-1: #FFF1E3;
+  --tint-2: #E5C3B2;
+  --tint-3: #F9D9BC;
+  --tint-4: #F0CDB6;
+}
+
+/* ── Type: the owner's reference is sarvam.ai (2026-12-29) ──
+   Its fonts, Season Mix and Matter, need a paid licence, so these are the closest
+   free ones: Hedvig Letters Serif for page, section and pop-up headings
+   (`font-display`), Instrument Sans for everything else. `dash-title` is a card
+   title or a figure. Normal case throughout. Instrument Sans has no rupee sign,
+   so Figtree follows it in the stack. */
+.dash, .dash .font-inter, .dash :is(kbd, code) {
+  font-family: "Instrument Sans", Figtree, "Helvetica Neue", Arial, sans-serif;
+  word-spacing: 0.08em; /* its word gaps are narrow: "1 due" read as "1due" */
+}
+.dash .font-display {
+  font-family: "Hedvig Letters Serif", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  word-spacing: 0.06em;
+}
+.dash .dash-title { font-weight: 500; letter-spacing: -0.015em; }
+.dash .dash-action,
+.dash .btn-sos-filled { font-size: 14px; font-weight: 500; }
+
+/* One solid Ultra Violet card per page, like the violet section on Us. It carries
+   its own light-on-violet tokens because it looks the same in both themes. */
+.dash .dash-feature {
+  --bg-base: #130F1C;
+  --text-primary: #FFDAB9;
+  --text-muted: rgba(255, 230, 210, 0.92);
+  --text-faint: rgba(255, 230, 210, 0.86);
+  --border-strong: rgba(255, 218, 185, 0.34);
+  --color-primary: #FFDAB9;
+  --color-primary-deep: #42375F;
+  background: #5F4B8B;
+  color: var(--text-primary);
+}
+
+/* "Motion becomes measurement": the stories' ruler and scan line. */
+.dash-rule {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 14px;
+  pointer-events: none;
+  background: repeating-linear-gradient(var(--rule) 0 1px, transparent 1px 16px);
+}
+.dash-scan {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--color-orange), var(--border) 30%, transparent);
+}
+
+/* Pop-ups: a solid panel that scrolls inside itself instead of running off a short screen. */
+.dash .glass-panel {
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  background: var(--panel);
+  border-color: var(--border-strong);
+  border-radius: var(--dash-radius);
+  box-shadow: 0 40px 80px -24px rgba(19, 15, 28, 0.6);
+}
+
+.dash :focus-visible { outline: 2px solid var(--color-orange); outline-offset: 3px; }
+
+@media (max-width: 1023px) {
+  .dash-rule { width: 8px; }
+}

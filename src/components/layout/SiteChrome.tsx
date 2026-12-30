@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 import SiteFooter from "./SiteFooter";
+import WhatsAppButton from "./WhatsAppButton";
 
 /** The scroll stories fill the screen from the very top, so the navbar floats over them. */
 const isStory = (path: string) => ["/", "/us", "/platter"].includes(path) || path.startsWith("/editorial/");
@@ -33,6 +34,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
         {children}
       </main>
       <SiteFooter />
+      <WhatsAppButton />
     </>
   );
 }

@@ -115,7 +115,7 @@ export default function DashboardSearch({
 
   return (
     <div ref={rootRef} className="relative hidden md:block">
-      <label className="flex items-center gap-2 border border-[var(--border)] bg-[var(--bg-base)] px-3 h-9 w-[200px] xl:w-[260px] focus-within:border-[var(--border-strong)] transition-colors">
+      <label className="flex items-center gap-2 border border-[var(--border)] bg-[var(--bg-base)] px-3 h-10 w-[200px] xl:w-[260px] focus-within:border-[var(--border-strong)] transition-colors">
         <Search size={13} className="text-[var(--text-faint)] shrink-0" strokeWidth={1.75} />
         <input
           ref={inputRef}
@@ -141,7 +141,7 @@ export default function DashboardSearch({
           onKeyDown={onKeyDown}
           className="w-full bg-transparent font-inter text-[12px] text-[var(--text-primary)] placeholder:text-[var(--text-faint)] focus:outline-none"
         />
-        <kbd className="hidden xl:block shrink-0 border border-[var(--border)] px-1 font-mono-sos text-[8px] text-[var(--text-faint)]">Ctrl K</kbd>
+        <kbd className="hidden xl:block shrink-0 border border-[var(--border)] px-1 text-[12px] text-[var(--text-faint)]">Ctrl K</kbd>
       </label>
 
       {showPanel && (
@@ -153,7 +153,7 @@ export default function DashboardSearch({
               return (
                 <li key={hit.id} role="presentation">
                   {header && (
-                    <p className="px-4 pt-3 pb-1 font-mono-sos text-[8px] tracking-[0.25em] text-[var(--text-faint)]">
+                    <p className="px-4 pt-3 pb-1 text-[12px] text-[var(--text-faint)]">
                       {query.trim() ? header : "Jump to"}
                     </p>
                   )}
@@ -169,7 +169,7 @@ export default function DashboardSearch({
                     <Icon size={14} strokeWidth={1.75} className="shrink-0 text-[var(--text-faint)]" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-inter text-[12px] text-[var(--text-primary)]">{hit.title}</span>
-                      {hit.detail && <span className="block truncate font-inter text-[11px] text-[var(--text-muted)]">{hit.detail}</span>}
+                      {hit.detail && <span className="block truncate font-inter text-[12px] text-[var(--text-muted)]">{hit.detail}</span>}
                     </span>
                   </div>
                 </li>
@@ -178,13 +178,13 @@ export default function DashboardSearch({
           </ul>
 
           {query.trim() && hits.length === 0 && status !== "loading" && (
-            <p className="px-4 py-4 font-mono-sos text-[10px] tracking-[0.15em] text-[var(--text-faint)]">NO MATCHES FOR &ldquo;{query.trim()}&rdquo;</p>
+            <p className="px-4 py-4 text-[12px] text-[var(--text-faint)]">No matches for &ldquo;{query.trim()}&rdquo;</p>
           )}
           {status === "loading" && (
-            <p className="px-4 py-2 font-mono-sos text-[9px] tracking-[0.15em] text-[var(--text-faint)]" aria-live="polite">LOADING YOUR SESSIONS, FILES AND MESSAGES…</p>
+            <p className="px-4 py-2 text-[12px] text-[var(--text-faint)]" aria-live="polite">Loading your sessions, files and messages…</p>
           )}
           {status === "error" && (
-            <p className="px-4 py-2 font-mono-sos text-[9px] tracking-[0.15em] text-[var(--color-orange)]" aria-live="polite">COULDN&apos;T LOAD SESSIONS AND FILES. PAGES ARE STILL SEARCHABLE.</p>
+            <p className="px-4 py-2 text-[12px] text-[var(--color-orange)]" aria-live="polite">Couldn&apos;t load sessions and files. Pages are still searchable.</p>
           )}
         </div>
       )}

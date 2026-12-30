@@ -129,28 +129,28 @@ export default function PaymentModal({
           initial={{ scale: 0.95, opacity: 0, y: 20 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.95, opacity: 0, y: 20 }}
-          className="glass-panel p-10 max-w-lg w-full relative border-organic shadow-[0_40px_80px_rgba(0,0,0,0.8)]"
+          className="glass-panel p-6 sm:p-10 max-w-lg w-full relative"
         >
           <button
             onClick={onClose}
             aria-label="Close"
-            className="absolute top-8 right-8 text-[var(--text-muted)] hover:text-white transition-colors p-2 hover:bg-[var(--bg-surface-2)] z-50"
+            className="absolute top-4 right-4 sm:top-8 sm:right-8 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors p-2 hover:bg-[var(--bg-surface-2)] z-50"
           >
             <X size={24} />
           </button>
 
           {mode === "choose" ? (
             <>
-              <h2 className="font-display text-4xl font-bold mb-4 text-embossed">Complete Payment</h2>
+              <h2 className="font-display text-2xl sm:text-3xl pr-12 mb-4">Complete Payment</h2>
               <p className="text-lg text-[var(--text-muted)] mb-2">
                 {formatInr(amountInr)} to {expertName}
               </p>
-              <p className="text-xs text-[var(--text-faint)] font-mono-sos uppercase tracking-widest mb-10">
+              <p className="text-xs text-[var(--text-faint)] mb-10">
                 {PAYMENTS.onlineCheckout ? "Choose how you'd like to pay" : "Paid directly, by UPI"}
               </p>
 
               {error && (
-                <p className="text-sm text-[var(--color-orange)] font-mono-sos mb-6 text-center">{error}</p>
+                <p className="text-sm text-[var(--color-orange)] mb-6 text-center">{error}</p>
               )}
 
               <div className="space-y-4">
@@ -158,7 +158,7 @@ export default function PaymentModal({
                 <div className="p-6 bg-[var(--bg-surface)] border border-[var(--border-strong)]">
                   <div className="flex items-center gap-3 mb-4">
                     <Smartphone size={20} className="text-[var(--color-green)]" />
-                    <h3 className="font-bold text-[var(--text-primary)]">Pay via UPI</h3>
+                    <h3 className="font-medium text-[var(--text-primary)]">Pay via UPI</h3>
                   </div>
                   {expertUpiId ? (
                     <>
@@ -166,7 +166,7 @@ export default function PaymentModal({
                         Send {formatInr(amountInr)} directly to your expert&apos;s UPI ID, then confirm below.
                       </p>
                       <div className="flex items-center gap-3 mb-4">
-                        <code className="flex-1 bg-[var(--bg-base)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text-primary)] font-mono-sos">
+                        <code className="flex-1 bg-[var(--bg-base)] border border-[var(--border)] px-4 py-3 text-sm text-[var(--text-primary)]">
                           {expertUpiId}
                         </code>
                         <button
@@ -181,7 +181,7 @@ export default function PaymentModal({
                       <button
                         onClick={handleUpiSent}
                         disabled={loading !== null}
-                        className="w-full py-3 bg-[var(--color-green)]/10 border border-[var(--color-green)]/40 text-[var(--color-green)] text-sm font-bold hover:bg-[var(--color-green)]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                        className="dash-action w-full py-3 bg-[var(--color-green)]/10 border border-[var(--color-green)]/40 text-[var(--color-green)] hover:bg-[var(--color-green)]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                       >
                         {loading === "upi" ? <Loader2 size={16} className="animate-spin" /> : null}
                         I&apos;ve Sent the Payment
@@ -199,7 +199,7 @@ export default function PaymentModal({
                 {PAYMENTS.onlineCheckout && <div className="p-6 bg-[var(--bg-surface)] border border-[var(--border)]">
                   <div className="flex items-center gap-3 mb-2">
                     <CreditCard size={20} className="text-[var(--color-primary)]" />
-                    <h3 className="font-bold text-[var(--text-primary)]">Pay online</h3>
+                    <h3 className="font-medium text-[var(--text-primary)]">Pay online</h3>
                   </div>
                   <p className="text-xs text-[var(--text-muted)] mb-4">
                     Cards, UPI and netbanking via Razorpay. Your payment is held securely and released to your expert around the session.
@@ -207,7 +207,7 @@ export default function PaymentModal({
                   <button
                     onClick={handleRazorpay}
                     disabled={loading !== null}
-                    className="w-full py-3 bg-[var(--color-primary)]/10 border border-[var(--color-primary)]/40 text-[var(--text-primary)] text-sm font-bold hover:bg-[var(--color-primary)]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+                    className="dash-action w-full py-3 bg-[var(--color-primary)]/10 border border-[var(--color-primary)]/40 text-[var(--text-primary)] hover:bg-[var(--color-primary)]/20 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
                   >
                     {loading === "razorpay" ? <Loader2 size={16} className="animate-spin" /> : null}
                     Pay {formatInr(amountInr)}
@@ -216,7 +216,7 @@ export default function PaymentModal({
                     <button
                       onClick={handleMockRazorpay}
                       disabled={loading !== null}
-                      className="mt-3 w-full py-2 border border-dashed border-[var(--border-strong)] text-[var(--text-faint)] text-xs font-mono-sos uppercase tracking-widest hover:text-[var(--text-primary)] transition-all disabled:opacity-50"
+                      className="mt-3 w-full py-2 border border-dashed border-[var(--border-strong)] text-[var(--text-faint)] text-xs hover:text-[var(--text-primary)] transition-all disabled:opacity-50"
                     >
                       Dev only: simulate payment
                     </button>
@@ -269,7 +269,7 @@ function PaidReceipt({
 
   return (
     <div>
-      <h2 className="font-display text-3xl font-bold mb-2 text-[var(--text-primary)]">
+      <h2 className="font-display text-3xl mb-2 text-[var(--text-primary)]">
         {confirmed ? "Payment received" : "Payment recorded"}
       </h2>
       <p className="text-sm text-[var(--text-muted)] leading-relaxed mb-6">
@@ -310,14 +310,14 @@ function PaidReceipt({
         <button
           type="button"
           onClick={() => window.print()}
-          className="flex-1 flex items-center justify-center gap-2 border border-[var(--border-strong)] py-4 font-mono-sos text-xs tracking-widest uppercase text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
+          className="flex-1 flex items-center justify-center gap-2 border border-[var(--border-strong)] py-4 text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
         >
           <Printer size={14} /> Print / PDF
         </button>
         <button
           type="button"
           onClick={onClose}
-          className="btn-sos-filled flex-1 py-4 text-sm text-center justify-center tracking-widest"
+          className="btn-sos-filled flex-1 py-4 text-sm text-center justify-center"
         >
           Done
         </button>

@@ -29,8 +29,8 @@ export default function HoursLineChart({ data, days }: { data: number[]; days: s
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex justify-between items-center text-[9px] font-mono-sos text-[var(--text-faint)] tracking-widest uppercase">
-        <span>Last 7 Days (hrs)</span>
+      <div className="flex justify-between items-center text-[12px] text-[var(--text-faint)]">
+        <span>Last 7 days (hrs)</span>
         <span>Peak: {Math.max(...data, 0).toFixed(1)}h</span>
       </div>
       <svg
@@ -82,9 +82,8 @@ export default function HoursLineChart({ data, days }: { data: number[]; days: s
               y={plotAreaHeight + 8}
               textAnchor="middle"
               fontSize="8"
-              letterSpacing="0.8"
               fill="var(--text-muted)"
-              className="font-mono-sos"
+             
             >
               {days[i]}
             </text>

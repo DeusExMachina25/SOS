@@ -27,7 +27,7 @@ export default function FeedbackPrompt({
 
   if (existing) {
     return (
-      <p className="mt-4 text-xs font-mono-sos uppercase tracking-widest text-[var(--text-muted)] flex items-center gap-2">
+      <p className="mt-4 text-xs text-[var(--text-muted)] flex items-center gap-2">
         Your rating
         <span aria-label={`${existing.rating} out of 5`} className="flex">
           {[1, 2, 3, 4, 5].map((n) => (
@@ -88,7 +88,7 @@ export default function FeedbackPrompt({
           type="button"
           onClick={send}
           disabled={busy}
-          className="px-5 py-2 text-xs font-bold bg-[var(--color-primary)]/10 text-[var(--color-primary)] border border-[var(--color-primary)]/30 hover:bg-[var(--color-primary)] hover:text-[var(--bg-base)] transition-colors disabled:opacity-50"
+          className="dash-action px-5 py-2 bg-[var(--color-primary)]/10 text-[var(--color-primary)] border border-[var(--color-primary)]/30 hover:bg-[var(--color-primary)] hover:text-[var(--bg-base)] transition-colors disabled:opacity-50"
         >
           {busy ? "Sending…" : "Send feedback"}
         </button>

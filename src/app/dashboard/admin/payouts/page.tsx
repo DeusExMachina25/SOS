@@ -59,21 +59,21 @@ export default function AdminPayoutsPage() {
   return (
     <div className="w-full flex flex-col gap-5">
       <div>
-        <h1 className="font-display text-3xl font-bold text-[var(--text-primary)]">Payouts</h1>
-        <p className="font-mono-sos text-[10px] tracking-[0.25em] text-[var(--text-faint)] mt-2">MONEY YOU HOLD FOR EXPERTS · SEND IT, THEN RECORD IT HERE</p>
+        <h2 className="sr-only">Payouts</h2>
+        <p className="text-[12px] text-[var(--text-faint)]">Money you hold for experts · send it, then record it here</p>
       </div>
 
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
         {[
-          ["OWED TO EXPERTS", formatInr(summary.owedInr), `${summary.owedCount} payout${summary.owedCount === 1 ? "" : "s"}`],
-          ["READY TO SEND", String(summary.readyCount), "booking share paid, or session completed"],
-          ["SENT SO FAR", formatInr(summary.sentInr), "recorded as sent"],
-          ["HELD", String(summary.owedCount - summary.readyCount), "waiting on completion"],
+          ["Owed to experts", formatInr(summary.owedInr), `${summary.owedCount} payout${summary.owedCount === 1 ? "" : "s"}`],
+          ["Ready to send", String(summary.readyCount), "booking share paid, or session completed"],
+          ["Sent so far", formatInr(summary.sentInr), "recorded as sent"],
+          ["Held", String(summary.owedCount - summary.readyCount), "waiting on completion"],
         ].map(([label, value, note]) => (
-          <div key={label} className="border border-[var(--border)] bg-[var(--bg-surface)] p-5">
-            <p className="font-mono-sos text-[9px] tracking-[0.25em] text-[var(--text-faint)] mb-4">{label}</p>
-            <p className="font-display text-3xl text-[var(--text-primary)]">{value}</p>
-            <p className="font-inter text-[11px] text-[var(--text-muted)] mt-2">{note}</p>
+          <div key={label} className="dash-card bg-[var(--tint-plain)] p-5">
+            <p className="text-[12px] text-[var(--text-faint)] mb-4">{label}</p>
+            <p className="dash-title text-[32px] leading-none tabular-nums text-[var(--text-primary)]">{value}</p>
+            <p className="font-inter text-[12px] text-[var(--text-muted)] mt-2">{note}</p>
           </div>
         ))}
       </div>
@@ -85,47 +85,47 @@ export default function AdminPayoutsPage() {
             role="tab"
             aria-selected={filter === id}
             onClick={() => setFilter(id)}
-            className={`px-4 py-2 font-mono-sos text-[10px] tracking-[0.2em] border transition-colors ${
+            className={`px-4 py-2 text-[12px] border transition-colors ${
               filter === id ? "border-[var(--color-primary)] text-[var(--text-primary)] bg-[var(--bg-surface-2)]" : "border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--border-strong)]"
             }`}
           >
-            {label.toUpperCase()}
+            {label}
           </button>
         ))}
       </div>
 
-      {error && <p role="alert" className="text-sm text-[var(--color-orange)] font-mono-sos">{error}</p>}
+      {error && <p role="alert" className="text-sm text-[var(--color-orange)]">{error}</p>}
 
       {loading ? (
-        <p className="text-sm text-[var(--text-muted)] font-mono-sos">Loading payouts…</p>
+        <p className="text-sm text-[var(--text-muted)]">Loading payouts…</p>
       ) : visible.length === 0 ? (
-        <p className="text-sm text-[var(--text-muted)] font-mono-sos">{filter === "owed" ? "Nothing to send. Payouts appear here when a client pays online." : "Nothing in this view."}</p>
+        <p className="text-sm text-[var(--text-muted)]">{filter === "owed" ? "Nothing to send. Payouts appear here when a client pays online." : "Nothing in this view."}</p>
       ) : (
         <ul className="flex flex-col gap-3">
           {visible.map((p) => {
             const ready = payoutReadiness(p);
             return (
-              <li key={p.id} className="border border-[var(--border)] bg-[var(--bg-surface)] p-5 grid grid-cols-1 lg:grid-cols-[1.3fr_1fr_1.4fr] gap-5 items-start">
+              <li key={p.id} className="dash-card bg-[var(--tint-plain)] p-5 grid grid-cols-1 lg:grid-cols-[1.3fr_1fr_1.4fr] gap-5 items-start">
                 <div className="min-w-0">
-                  <p className="font-mono-sos text-[9px] tracking-[0.2em] text-[var(--text-faint)]">{TRANSFER_LABEL[p.type].toUpperCase()}</p>
-                  <p className="font-display text-2xl text-[var(--text-primary)] mt-1">{formatInr(p.amountInr)}</p>
+                  <p className="text-[12px] text-[var(--text-faint)]">{TRANSFER_LABEL[p.type]}</p>
+                  <p className="dash-title text-2xl text-[var(--text-primary)] mt-1">{formatInr(p.amountInr)}</p>
                   <p className="font-inter text-xs text-[var(--text-muted)] mt-2 truncate">{p.sessionTitle}</p>
-                  <p className="font-inter text-[11px] text-[var(--text-faint)] truncate">Client {p.clientName} · session {p.sessionStatus}</p>
+                  <p className="font-inter text-[12px] text-[var(--text-faint)] truncate">Client {p.clientName} · session {p.sessionStatus}</p>
                 </div>
 
                 <div className="min-w-0">
-                  <p className="font-mono-sos text-[9px] tracking-[0.2em] text-[var(--text-faint)]">PAY TO</p>
-                  <p className="font-inter text-sm font-semibold text-[var(--text-primary)] mt-1 truncate">{p.expertName}</p>
+                  <p className="text-[12px] text-[var(--text-faint)]">Pay to</p>
+                  <p className="font-inter text-sm font-medium text-[var(--text-primary)] mt-1 truncate">{p.expertName}</p>
                   {p.expertUpiId ? (
                     <button
                       onClick={() => copy(p.id, p.expertUpiId!)}
-                      className="mt-1 flex items-center gap-2 font-mono-sos text-[11px] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                      className="mt-1 flex items-center gap-2 text-[12px] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                       aria-label={`Copy ${p.expertName}'s UPI ID`}
                     >
                       {p.expertUpiId} {copied === p.id ? <Check size={12} className="text-[var(--color-green)]" /> : <Copy size={12} />}
                     </button>
                   ) : (
-                    <p className="mt-1 font-inter text-[11px] text-[var(--color-orange)]">No UPI ID on file. Ask the expert to add one in Preferences.</p>
+                    <p className="mt-1 font-inter text-[12px] text-[var(--color-orange)]">No UPI ID on file. Ask the expert to add one in Preferences.</p>
                   )}
                 </div>
 
@@ -133,7 +133,7 @@ export default function AdminPayoutsPage() {
                   {p.status === "transferred" ? (
                     <p className="font-inter text-xs text-[var(--color-green)]">
                       Sent{p.transferredAt ? ` ${new Date(p.transferredAt).toLocaleDateString()}` : ""}
-                      {p.reference ? <span className="block font-mono-sos text-[10px] text-[var(--text-muted)] mt-1">Ref {p.reference}</span> : null}
+                      {p.reference ? <span className="block text-[12px] text-[var(--text-muted)] mt-1">Ref {p.reference}</span> : null}
                     </p>
                   ) : p.status === "cancelled" ? (
                     <p className="font-inter text-xs text-[var(--text-muted)]">Cancelled (the payment was refunded)</p>
@@ -152,12 +152,12 @@ export default function AdminPayoutsPage() {
                         onClick={() => send(p)}
                         disabled={!ready.ready || busy === p.id}
                         title={ready.reason}
-                        className="flex items-center justify-center gap-2 border border-[var(--color-primary)] px-4 py-2.5 font-mono-sos text-[10px] tracking-[0.2em] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-2)] disabled:border-[var(--border)] disabled:text-[var(--text-faint)] disabled:hover:bg-transparent"
+                        className="flex items-center justify-center gap-2 border border-[var(--color-primary)] px-4 py-2.5 text-[12px] text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface-2)] disabled:border-[var(--border)] disabled:text-[var(--text-faint)] disabled:hover:bg-transparent"
                       >
                         {busy === p.id && <Loader2 size={12} className="animate-spin" />}
-                        MARK AS SENT
+                        Mark as sent
                       </button>
-                      {!ready.ready && ready.reason && <p className="font-inter text-[11px] text-[var(--text-muted)]">{ready.reason}</p>}
+                      {!ready.ready && ready.reason && <p className="font-inter text-[12px] text-[var(--text-muted)]">{ready.reason}</p>}
                     </div>
                   )}
                 </div>

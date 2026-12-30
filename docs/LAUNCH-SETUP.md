@@ -8,7 +8,7 @@ Every "set X" below means: Vercel → your project → **Settings → Environmen
 The site runs only on preview links today, with no production database.
 
 1. Create a Supabase project for SOS. Pick the **Mumbai** region so pages load fast in India.
-2. Follow **Deploying → 1. Supabase** in the README: run `supabase/deploy/all_migrations.sql` once in the SQL editor, create the storage bucket, and make yourself an admin.
+2. Follow **Deploying → 1. Supabase** in the README: run `supabase/deploy/all_migrations.sql` once in the SQL editor (it also makes the storage bucket), then make the admin and first expert with `supabase/deploy/draft_logins.sql`.
 3. Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SERVICE_ROLE_KEY` (Supabase → **Project Settings → API**).
 4. The free plan pauses a project after a week without activity, which takes the site down. Move to the Pro plan before you take real bookings.
 

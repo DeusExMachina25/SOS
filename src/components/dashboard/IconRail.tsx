@@ -53,14 +53,14 @@ export default function IconRail({ groups, footer }: IconRailProps) {
         {typeof item.badge === "number" && item.badge > 0 && (
           <span
             aria-label={unreadLabel(item.badge)}
-            className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center bg-[var(--color-orange)] px-1 font-mono-sos text-[8px] leading-none tracking-normal text-[var(--bg-base)] tabular-nums"
+            className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center bg-[var(--color-orange)] px-1 text-[10px] leading-none text-[var(--bg-base)] tabular-nums"
           >
             {badgeText(item.badge)}
           </span>
         )}
         <span
           role="tooltip"
-          className="pointer-events-none absolute left-full top-1/2 z-50 ml-3 -translate-y-1/2 whitespace-nowrap border border-[var(--border-strong)] bg-[var(--bg-base)] px-2.5 py-1.5 font-mono-sos text-[9px] tracking-[0.18em] text-[var(--text-primary)] opacity-0 transition-opacity duration-150 group-hover/rail:opacity-100 group-focus-visible/rail:opacity-100"
+          className="pointer-events-none absolute left-full top-1/2 z-50 ml-3 -translate-y-1/2 whitespace-nowrap border border-[var(--border-strong)] bg-[var(--bg-base)] px-2.5 py-1.5 text-[12px] text-[var(--text-primary)] opacity-0 transition-opacity duration-150 group-hover/rail:opacity-100 group-focus-visible/rail:opacity-100"
         >
           {item.name}
         </span>

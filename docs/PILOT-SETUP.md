@@ -16,6 +16,7 @@ Migration `0025_session_notes.sql` adds the client's brief and the expert's writ
 In the Supabase SQL editor, run `supabase/deploy/all_migrations.sql` again (every migration is safe to re-run),
 or run just the newer files in order: `0022_plans.sql`, `0023_email_log.sql`, `0024_leads_and_feedback.sql`,
 `0025_session_notes.sql` if the project predates them. Until 0025 runs, the dashboard simply hides the notes.
+Migration `0026_bucket_and_grants.sql` makes the private file storage and spells out table access; run it on every project.
 
 ## 2. Mailboxes and a free support helpdesk
 Sending (sign-in links, booking emails, alerts) goes through Resend, which can't *receive* mail. For receiving:
@@ -48,7 +49,7 @@ expert dashboard don't mix.
 | Variable | Value |
 |---|---|
 | `ADMIN_EMAIL` | `admin@your-domain` |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Support number, e.g. `919876543210`. Shows a WhatsApp link in the footer and on `/quote-check` |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Support number, e.g. `919876543210`. Shows the floating "Chat on WhatsApp" button on public pages and WhatsApp links in the footer and on `/quote-check`. Empty hides them all. Redeploy after changing it (it is read at build time) |
 | `NEXT_PUBLIC_LEGAL_NAME` | e.g. `SOS (Second Opinion Studios)` |
 | `NEXT_PUBLIC_LEGAL_FORM` | `a partnership firm of Shravani Reddy and Sudhamshu Reddy` |
 | `NEXT_PUBLIC_GRIEVANCE_OFFICER` | The partner who answers privacy complaints |
