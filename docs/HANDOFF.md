@@ -31,9 +31,20 @@ Realtime), LiveKit video, direct UPI payments (Razorpay is in the code but off),
 ## Release bundle (2026-12-30)
 PR 20 now carries PRs 19 (sketch), 20 (dashboard look) and 21 (WhatsApp button), so one merge ships all three. It adds
 migration 0026 (vault bucket and explicit table access) and `supabase/deploy/draft_logins.sql` (admin + first expert).
-**Blocked on 2026-12-30:** the live site's Supabase address does not respond (project paused or deleted), and Vercel has
-no LiveKit keys. Until the owner fixes both, sign-in, booking, vault, chat and video calls don't work on the live site.
-Close 19 and 21 if GitHub doesn't mark them merged, and #6, which #15 replaced.
+Merged and live on 2026-12-30.
+
+## Live setup (2026-12-30)
+- **Database:** resumed, migrations 0000 to 0026 applied and compared with the repo. The admin and first expert logins
+  exist; the expert still has to complete a profile, be approved in Admin, and add hours before anyone can book.
+- **Video:** built, but off until `NEXT_PUBLIC_LIVEKIT_URL`, `LIVEKIT_API_KEY` and `LIVEKIT_API_SECRET` are in the Vercel
+  project `sos` (Production), followed by a redeploy.
+- **Address:** https://sos-xi-eight.vercel.app. The owner wants `sopinions.app`; it was not registered yet. Every new
+  address also needs `https://<address>/auth/accept` in Supabase's Redirect URLs.
+- **Not tested live yet:** a real booking, chat, a vault upload and a call.
+
+## Logging out
+`src/components/dashboard/SignOutButton.tsx` is the only way out of the dashboard: in Profile preferences on every screen
+size, and as the icon at the foot of the desktop menu. It ends the session on this device only.
 
 ## Current state (2026-12-28): dashboard matches the site
 Branch `sdzrdycl/project-thread-xjat01`, styling only (no database or payment change):

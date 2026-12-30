@@ -54,6 +54,7 @@ payment (mock + UPI), vault round trip, chat, brand-new accounts with no data, p
 
 **Accounts and access**
 - Real sign-up for client (email link and phone OTP) and the expert invite flow; expired/reused links.
+- Log out from Profile preferences on a phone, then open `/dashboard`: it must ask for a login.
 - Sign out in one tab while another is open; a session expiring mid-booking.
 - Admin: approve/reject expert; a pending expert must not appear in the carousel or be bookable.
 
